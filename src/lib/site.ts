@@ -10,6 +10,11 @@ export const site = {
     whatsappMessage: "¡Hola Axeliron! Vi su web y quiero mi landing de USD 300. ¿Me cuentan cómo empezamos?",
     calendlyUrl: "https://calendly.com/axeliron/reunion-axeliron-team",
     email: "hola@axeliron.com",
+    // Servicio de callbots (página /callbots)
+    callbots: {
+        pilotWeeks: 2,
+        whatsappMessage: "¡Hola Axeliron! Vi su web y me interesa un callbot con IA para mi negocio. ¿Me cuentan cómo funciona?",
+    },
 };
 
 export function whatsappLink(message: string = site.whatsappMessage) {

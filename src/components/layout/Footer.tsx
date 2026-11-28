@@ -10,18 +10,27 @@ export function Footer() {
                 <div className="max-w-xs space-y-3">
                     <Logo />
                     <p className="text-sm leading-relaxed text-muted-foreground">
-                        Landing pages que convierten visitas en clientes. Online en {site.deliveryDays} días, por USD {site.price}.
+                        Landing pages que convierten visitas en clientes y callbots con IA que atienden tus llamadas 24/7.
                     </p>
                 </div>
 
-                <nav className="flex gap-12 text-sm" aria-label="Pie de página">
+                <nav className="flex flex-wrap gap-x-12 gap-y-8 text-sm" aria-label="Pie de página">
                     <ul className="space-y-2.5 text-muted-foreground">
+                        <li className="pb-1 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground">Landings</li>
                         <li><Link href="/#proceso" className="hover:text-foreground">Proceso</Link></li>
                         <li><Link href="/#disenos" className="hover:text-foreground">Diseños</Link></li>
                         <li><Link href="/#precio" className="hover:text-foreground">Precio</Link></li>
                         <li><Link href="/#faq" className="hover:text-foreground">FAQ</Link></li>
                     </ul>
                     <ul className="space-y-2.5 text-muted-foreground">
+                        <li className="pb-1 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground">Callbots</li>
+                        <li><Link href="/callbots/#demo" className="hover:text-foreground">Demo</Link></li>
+                        <li><Link href="/callbots/#casos" className="hover:text-foreground">Casos de uso</Link></li>
+                        <li><Link href="/callbots/#precio" className="hover:text-foreground">Cómo cobramos</Link></li>
+                        <li><Link href="/callbots/#faq" className="hover:text-foreground">FAQ</Link></li>
+                    </ul>
+                    <ul className="space-y-2.5 text-muted-foreground">
+                        <li className="pb-1 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground">Contacto</li>
                         <li>
                             <a href={`mailto:${site.email}`} className="flex items-center gap-2 hover:text-foreground">
                                 <Mail className="h-4 w-4" /> {site.email}

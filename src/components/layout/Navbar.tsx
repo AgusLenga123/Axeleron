@@ -3,17 +3,33 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { LayoutTemplate, Menu, PhoneCall, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { CtaButton } from "@/components/landing/ui";
 
-const navLinks = [
-    { name: "Proceso", href: "/#proceso" },
-    { name: "Diseños", href: "/#disenos" },
-    { name: "Precio", href: "/#precio" },
-    { name: "FAQ", href: "/#faq" },
+type Service = "landings" | "callbots";
+
+const services: { id: Service; name: string; href: string; icon: React.ElementType }[] = [
+    { id: "landings", name: "Landings", href: "/", icon: LayoutTemplate },
+    { id: "callbots", name: "Callbots", href: "/callbots/", icon: PhoneCall },
 ];
+
+const navLinks: Record<Service, { name: string; href: string }[]> = {
+    landings: [
+        { name: "Proceso", href: "/#proceso" },
+        { name: "Diseños", href: "/#disenos" },
+        { name: "Precio", href: "/#precio" },
+        { name: "FAQ", href: "/#faq" },
+    ],
+    callbots: [
+        { name: "Demo", href: "/callbots/#demo" },
+        { name: "Casos", href: "/callbots/#casos" },
+        { name: "Proceso", href: "/callbots/#proceso" },
+        { name: "FAQ", href: "/callbots/#faq" },
+    ],
+};
 
 export function Logo({ className }: { className?: string }) {
     return (
@@ -24,9 +40,46 @@ export function Logo({ className }: { className?: string }) {
     );
 }
 
+/** Selector de servicio: Landings / Callbots. */
+function ServiceSwitch({ active, layoutId, className, onNavigate }: { active: Service; layoutId: string; className?: string; onNavigate?: () => void }) {
+    return (
+        <div className={cn("flex items-center rounded-full border border-white/10 bg-white/[0.03] p-1", className)} role="tablist" aria-label="Elegí un servicio">
+            {services.map((s) => {
+                const isActive = s.id === active;
+                return (
+                    <Link
+                        key={s.id}
+                        href={s.href}
+                        onClick={onNavigate}
+                        role="tab"
+                        aria-selected={isActive}
+                        className={cn(
+                            "relative flex flex-1 items-center justify-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors",
+                            isActive ? "text-black" : "text-muted-foreground hover:text-foreground"
+                        )}
+                    >
+                        {isActive && (
+                            <motion.span
+                                layoutId={layoutId}
+                                className="absolute inset-0 rounded-full bg-white shadow-[0_4px_20px_-4px_rgba(139,92,246,0.7)]"
+                                transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                            />
+                        )}
+                        <s.icon className="relative h-3.5 w-3.5" />
+                        <span className="relative">{s.name}</span>
+                    </Link>
+                );
+            })}
+        </div>
+    );
+}
+
 export function Navbar() {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isOpen, setIsOpen] = useState(false);
+    const pathname = usePathname() ?? "/";
+    const active: Service = pathname.startsWith("/callbots") ? "callbots" : "landings";
+    const links = navLinks[active];
 
     useEffect(() => {
         const onScroll = () => setIsScrolled(window.scrollY > 24);
@@ -39,20 +92,23 @@ export function Navbar() {
         <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4">
             <nav
                 className={cn(
-                    "mx-auto flex h-14 max-w-5xl items-center justify-between rounded-full border px-3 pl-5 transition-all duration-500",
+                    "mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 rounded-full border px-3 pl-5 transition-all duration-500",
                     isScrolled || isOpen
                         ? "border-white/10 bg-[#0b0b10]/75 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.8)] backdrop-blur-xl"
                         : "border-transparent bg-transparent"
                 )}
             >
-                <Logo />
+                <div className="flex items-center gap-4">
+                    <Logo />
+                    <ServiceSwitch active={active} layoutId="service-pill" className="hidden md:flex" />
+                </div>
 
-                <div className="hidden items-center gap-1 md:flex">
-                    {navLinks.map((link) => (
+                <div className="hidden items-center gap-0.5 lg:flex">
+                    {links.map((link) => (
                         <Link
                             key={link.name}
                             href={link.href}
-                            className="rounded-full px-4 py-2 text-sm text-muted-foreground transition-colors hover:bg-white/[0.05] hover:text-foreground"
+                            className="rounded-full px-3.5 py-2 text-sm text-muted-foreground transition-colors hover:bg-white/[0.05] hover:text-foreground"
                         >
                             {link.name}
                         </Link>
@@ -61,7 +117,7 @@ export function Navbar() {
 
                 <div className="hidden md:block">
                     <CtaButton href="#agendar" className="h-10 px-5 text-sm">
-                        Agendar llamada
+                        {active === "callbots" ? "Agendar demo" : "Agendar llamada"}
                     </CtaButton>
                 </div>
 
@@ -84,7 +140,9 @@ export function Navbar() {
                         transition={{ duration: 0.2 }}
                         className="mx-auto mt-2 max-w-5xl rounded-3xl border border-white/10 bg-[#0b0b10]/95 p-3 backdrop-blur-xl md:hidden"
                     >
-                        {navLinks.map((link) => (
+                        <p className="px-2 pb-2 pt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">Servicio</p>
+                        <ServiceSwitch active={active} layoutId="service-pill-mobile" className="mb-2" onNavigate={() => setIsOpen(false)} />
+                        {links.map((link) => (
                             <Link
                                 key={link.name}
                                 href={link.href}
@@ -96,7 +154,7 @@ export function Navbar() {
                         ))}
                         <div onClick={() => setIsOpen(false)} className="p-1 pt-2">
                             <CtaButton href="#agendar" className="w-full">
-                                Agendar llamada gratis
+                                {active === "callbots" ? "Agendar demo gratis" : "Agendar llamada gratis"}
                             </CtaButton>
                         </div>
                     </motion.div>

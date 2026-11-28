@@ -7,14 +7,28 @@ import { Eyebrow, Reveal, Serif } from "./ui";
 
 const calendlySrc = `${site.calendlyUrl}?hide_gdpr_banner=1&background_color=0e0e13&text_color=f5f5f7&primary_color=8b5cf6`;
 
-const agenda = [
+const defaultAgenda = [
     "Entendemos tu negocio y a tu cliente ideal",
     "Te mostramos ideas concretas para tu landing",
-    "Definimos fecha de entrega (máximo 7 días hábiles)",
+    `Definimos fecha de entrega (máximo ${site.deliveryDays} días hábiles)`,
     "Sin compromiso: si no es para vos, no pasa nada",
 ];
 
-export function Booking() {
+type BookingProps = {
+    title?: React.ReactNode;
+    subtitle?: React.ReactNode;
+    agenda?: string[];
+};
+
+export function Booking({
+    title = (
+        <>
+            Elegí un horario. <Serif className="text-brand">Arrancamos mañana.</Serif>
+        </>
+    ),
+    subtitle = "Una llamada corta y gratuita para conocer tu negocio. Salís con un plan claro para tu landing, la contrates o no.",
+    agenda = defaultAgenda,
+}: BookingProps) {
     const [loaded, setLoaded] = useState(false);
 
     return (
@@ -27,12 +41,12 @@ export function Booking() {
                         </Reveal>
                         <Reveal delay={0.05}>
                             <h2 className="mt-5 text-balance text-4xl font-semibold tracking-[-0.035em] md:text-6xl">
-                                Elegí un horario. <Serif className="text-brand">Arrancamos mañana.</Serif>
+                                {title}
                             </h2>
                         </Reveal>
                         <Reveal delay={0.1}>
                             <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-                                Una llamada corta y gratuita para conocer tu negocio. Salís con un plan claro para tu landing, la contrates o no.
+                                {subtitle}
                             </p>
                         </Reveal>
 

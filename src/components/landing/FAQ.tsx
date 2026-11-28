@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { Reveal, SectionHeading, Serif } from "./ui";
 
-const faqs = [
+const defaultFaqs: { q: string; a: string }[] = [
     {
         q: `¿Cómo puede costar solo USD ${site.price}?`,
         a: "Porque hacemos una sola cosa y la hacemos muy bien: landing pages. Tenemos un proceso probado, componentes propios y cero reuniones innecesarias. Eso nos permite cobrar menos sin bajar la calidad.",
@@ -34,7 +34,7 @@ const faqs = [
     },
 ];
 
-export function FAQ() {
+export function FAQ({ faqs = defaultFaqs }: { faqs?: { q: string; a: string }[] }) {
     const [open, setOpen] = useState<number | null>(0);
 
     return (

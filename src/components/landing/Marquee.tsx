@@ -1,4 +1,4 @@
-const niches = [
+const defaultNiches = [
     "Hoteles",
     "Coaches",
     "Clínicas",
@@ -14,9 +14,9 @@ const niches = [
     "Startups",
 ];
 
-export function Marquee() {
+export function Marquee({ items: niches = defaultNiches, label = "Rubros con los que trabajamos" }: { items?: string[]; label?: string }) {
     return (
-        <section aria-label="Rubros con los que trabajamos" className="border-y border-white/[0.06] bg-surface/50 py-6">
+        <section aria-label={label} className="border-y border-white/[0.06] bg-surface/50 py-6">
             <div className="mask-fade-x flex overflow-hidden">
                 <div className="flex shrink-0 animate-marquee items-center gap-10 pr-10 hover:[animation-play-state:paused]">
                     {[...niches, ...niches].map((n, i) => (

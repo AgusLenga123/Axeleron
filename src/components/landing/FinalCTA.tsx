@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { site, whatsappHref } from "@/lib/site";
+import { site, whatsappHref, whatsappLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { CtaButton, Reveal, Serif } from "./ui";
 
@@ -37,7 +37,16 @@ export function FinalCTA() {
 }
 
 /** Barra fija en mobile (visible después del hero) + botón flotante de WhatsApp. */
-export function StickyCTA() {
+export function StickyCTA({
+    summary,
+    whatsappMessage,
+    cta = "Agendar",
+}: {
+    summary?: React.ReactNode;
+    whatsappMessage?: string;
+    cta?: string;
+} = {}) {
+    const waHref = whatsappMessage ? whatsappLink(whatsappMessage) : whatsappHref;
     const [visible, setVisible] = useState(false);
 
     useEffect(() => {
@@ -54,7 +63,7 @@ export function StickyCTA() {
     return (
         <>
             <a
-                href={whatsappHref}
+                href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Escribinos por WhatsApp"
@@ -80,11 +89,15 @@ export function StickyCTA() {
                         className="fixed inset-x-3 bottom-3 z-40 flex items-center gap-2 rounded-full border border-white/10 bg-[#0b0b10]/90 p-1.5 pl-5 shadow-2xl backdrop-blur-xl md:hidden"
                     >
                         <span className="flex-1 text-sm">
-                            <span className="font-semibold">USD {site.price}</span>
-                            <span className="text-muted-foreground"> · {site.deliveryDays} días</span>
+                            {summary ?? (
+                                <>
+                                    <span className="font-semibold">USD {site.price}</span>
+                                    <span className="text-muted-foreground"> · {site.deliveryDays} días</span>
+                                </>
+                            )}
                         </span>
                         <a href="#agendar" className="rounded-full bg-white px-4 py-2.5 text-sm font-medium text-black">
-                            Agendar
+                            {cta}
                         </a>
                     </motion.div>
                 )}
