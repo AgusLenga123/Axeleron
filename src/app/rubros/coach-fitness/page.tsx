@@ -8,10 +8,10 @@ import { CoachCalculator } from "@/components/rubros/coach-fitness/CoachCalculat
 export const metadata: Metadata = {
   title: "Landing para coaches fitness — Más alumnos, menos DMs | Axeliron",
   description:
-    "Web para coaches y entrenadores que convierte seguidores en alumnos: tu método, resultados, planes y WhatsApp. Online en 7 días por USD 300.",
+    "Web para coaches y entrenadores que convierte seguidores en alumnos: tu método, resultados, planes y WhatsApp. Online en 7 días por USD 349.",
   openGraph: {
     title: "Landing para coaches fitness — Axeliron",
-    description: "Más alumnos, menos DMs. Online en 7 días por USD 300.",
+    description: "Más alumnos, menos DMs. Online en 7 días por USD 349.",
     type: "website",
     locale: "es_AR",
   },

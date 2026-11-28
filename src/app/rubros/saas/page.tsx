@@ -8,10 +8,10 @@ import { SaasCalculator } from "@/components/rubros/saas/SaasCalculator";
 export const metadata: Metadata = {
   title: "Landing para SaaS — Más pruebas gratis, más MRR | Axeliron",
   description:
-    "Landing para productos SaaS: propuesta de valor clara, producto en acción, registro en un paso y precios que convierten. Online en 7 días por USD 300.",
+    "Landing para productos SaaS: propuesta de valor clara, producto en acción, registro en un paso y precios que convierten. Online en 7 días por USD 349.",
   openGraph: {
     title: "Landing para SaaS — Axeliron",
-    description: "Más pruebas gratis, más MRR. Online en 7 días por USD 300.",
+    description: "Más pruebas gratis, más MRR. Online en 7 días por USD 349.",
     type: "website",
     locale: "es_AR",
   },

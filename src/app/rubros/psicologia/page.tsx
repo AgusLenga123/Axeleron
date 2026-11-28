@@ -8,10 +8,10 @@ import { PsychCalculator } from "@/components/rubros/psicologia/PsychCalculator"
 export const metadata: Metadata = {
   title: "Web para psicólogos — Tu agenda llena, con los pacientes indicados | Axeliron",
   description:
-    "Web profesional para psicólogas y psicólogos: transmite confianza, explica tu enfoque y permite reservar turnos. Online en 7 días por USD 300.",
+    "Web profesional para psicólogas y psicólogos: transmite confianza, explica tu enfoque y permite reservar turnos. Online en 7 días por USD 349.",
   openGraph: {
     title: "Web para psicólogos — Axeliron",
-    description: "Tu agenda llena, con los pacientes indicados. Online en 7 días por USD 300.",
+    description: "Tu agenda llena, con los pacientes indicados. Online en 7 días por USD 349.",
     type: "website",
     locale: "es_AR",
   },

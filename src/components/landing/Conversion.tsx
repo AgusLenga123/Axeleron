@@ -122,7 +122,7 @@ export function Conversion() {
                             Lindas hay muchas. <Serif className="text-brand">La tuya va a vender.</Serif>
                         </>
                     }
-                    subtitle="Cada sección está pensada con un solo objetivo: que el visitante te escriba. Todo esto viene incluido en los USD 300."
+                    subtitle="Cada sección está pensada con un solo objetivo: que el visitante te escriba. Todo esto viene incluido en los USD 349."
                 />
 
                 <div className="mx-auto mt-16 grid max-w-6xl gap-4 md:grid-cols-6">

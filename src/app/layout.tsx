@@ -24,14 +24,14 @@ const instrument = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Axeliron — Tu landing que vende, online en 7 días por USD 300",
+  title: "Axeliron — Tu landing que vende, online en 7 días por USD 349",
   description:
-    "Diseño, copy y desarrollo de landing pages de alta conversión. Lista en 7 días hábiles, USD 300 pago único y garantía de satisfacción.",
+    "Diseño, copy y desarrollo de landing pages de alta conversión. Lista en 7 días hábiles, USD 349 pago único y garantía de satisfacción.",
   keywords:
     "landing page, landing page barata, alta conversión, diseño web, leads, landing en 7 días, coaches, clínicas, pymes",
   openGraph: {
     title: "Axeliron — Tu landing que vende, online en 7 días",
-    description: "Landing pages de alta conversión por USD 300. Diseño + copy + desarrollo en 7 días hábiles.",
+    description: "Landing pages de alta conversión por USD 349. Diseño + copy + desarrollo en 7 días hábiles.",
     type: "website",
     locale: "es_AR",
   },

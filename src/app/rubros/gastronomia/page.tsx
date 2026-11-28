@@ -8,10 +8,10 @@ import { CafeCalculator } from "@/components/rubros/gastronomia/CafeCalculator";
 export const metadata: Metadata = {
   title: "Web para cafeterías y restaurantes — Mesas llenas, pedidos sin comisiones | Axeliron",
   description:
-    "Web para gastronomía: carta online, reservas y pedidos directos por WhatsApp sin comisiones de apps. Online en 7 días por USD 300.",
+    "Web para gastronomía: carta online, reservas y pedidos directos por WhatsApp sin comisiones de apps. Online en 7 días por USD 349.",
   openGraph: {
     title: "Web para cafeterías y restaurantes — Axeliron",
-    description: "Mesas llenas, pedidos sin comisiones. Online en 7 días por USD 300.",
+    description: "Mesas llenas, pedidos sin comisiones. Online en 7 días por USD 349.",
     type: "website",
     locale: "es_AR",
   },

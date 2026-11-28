@@ -8,10 +8,10 @@ import { CourseCalculator } from "@/components/rubros/cursos-online/CourseCalcul
 export const metadata: Metadata = {
   title: "Landing para cursos online — Más inscriptos en cada lanzamiento | Axeliron",
   description:
-    "Página de venta para cursos, programas e infoproductos: urgencia real, temario, testimonios y checkout. Online en 7 días por USD 300.",
+    "Página de venta para cursos, programas e infoproductos: urgencia real, temario, testimonios y checkout. Online en 7 días por USD 349.",
   openGraph: {
     title: "Landing para cursos online — Axeliron",
-    description: "Más inscriptos en cada lanzamiento. Online en 7 días por USD 300.",
+    description: "Más inscriptos en cada lanzamiento. Online en 7 días por USD 349.",
     type: "website",
     locale: "es_AR",
   },

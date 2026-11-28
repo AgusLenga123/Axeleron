@@ -8,10 +8,10 @@ import { RealEstateCalculator } from "@/components/rubros/inmobiliaria/RealEstat
 export const metadata: Metadata = {
   title: "Web para inmobiliarias — Más captaciones, más operaciones | Axeliron",
   description:
-    "Web para inmobiliarias con buscador de propiedades, fichas que venden y formulario de tasación para captar propietarios. Online en 7 días por USD 300.",
+    "Web para inmobiliarias con buscador de propiedades, fichas que venden y formulario de tasación para captar propietarios. Online en 7 días por USD 349.",
   openGraph: {
     title: "Web para inmobiliarias — Axeliron",
-    description: "Más captaciones, más operaciones. Online en 7 días por USD 300.",
+    description: "Más captaciones, más operaciones. Online en 7 días por USD 349.",
     type: "website",
     locale: "es_AR",
   },

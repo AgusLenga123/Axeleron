@@ -8,10 +8,10 @@ import { LawCalculator } from "@/components/rubros/estudio-juridico/LawCalculato
 export const metadata: Metadata = {
   title: "Web para estudios jurídicos — Más consultas, mejores casos | Axeliron",
   description:
-    "Web para abogados y estudios jurídicos: transmite autoridad, explica tus áreas de práctica y convierte visitas en consultas. Online en 7 días por USD 300.",
+    "Web para abogados y estudios jurídicos: transmite autoridad, explica tus áreas de práctica y convierte visitas en consultas. Online en 7 días por USD 349.",
   openGraph: {
     title: "Web para estudios jurídicos — Axeliron",
-    description: "Más consultas, mejores casos. Online en 7 días por USD 300.",
+    description: "Más consultas, mejores casos. Online en 7 días por USD 349.",
     type: "website",
     locale: "es_AR",
   },
