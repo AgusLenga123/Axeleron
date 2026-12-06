@@ -11,25 +11,25 @@ const steps = [
         day: "Día 1",
         icon: CalendarCheck,
         title: "Llamada inicial",
-        text: "Nos contás de tu negocio, tu cliente ideal y qué querés lograr. Con eso armamos el brief. Vos no tenés que preparar nada.",
+        text: "Nos contás de tu negocio y qué querés lograr. No tenés que preparar nada.",
     },
     {
         day: "Días 2 – 3",
         icon: Palette,
         title: "Copy + diseño",
-        text: "Escribimos los textos y diseñamos tu landing a medida. Te mostramos el diseño para que lo apruebes antes de programar.",
+        text: "Escribimos los textos y diseñamos tu landing. La aprobás antes de programar.",
     },
     {
         day: "Días 4 – 6",
         icon: Code2,
         title: "Desarrollo + revisiones",
-        text: `La programamos con animaciones, la conectamos a WhatsApp y formularios. Tenés ${site.revisions} rondas de cambios incluidas.`,
+        text: `La programamos y conectamos a WhatsApp. Incluye ${site.revisions} rondas de cambios.`,
     },
     {
         day: `Día ${site.deliveryDays}`,
         icon: Rocket,
         title: "Online y recibiendo leads",
-        text: "La publicamos en tu dominio, optimizada para Google y lista para tus anuncios. A vender.",
+        text: "La publicamos en tu dominio, lista para Google y tus anuncios.",
     },
 ];
 

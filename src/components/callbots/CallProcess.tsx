@@ -6,7 +6,9 @@ import { BarChart3, MessagesSquare, Plug, Search } from "lucide-react";
 import { site } from "@/lib/site";
 import { Reveal, SectionHeading, Serif } from "@/components/landing/ui";
 
-const steps = [
+export type ProcessStep = { day: string; icon: React.ElementType; title: string; text: string };
+
+const defaultSteps: ProcessStep[] = [
     {
         day: "Día 1",
         icon: Search,
@@ -33,7 +35,15 @@ const steps = [
     },
 ];
 
-export function CallProcess() {
+export function CallProcess({
+    steps = defaultSteps,
+    title = (
+        <>
+            Tu callbot en producción en <Serif className="text-brand">{site.callbots.pilotWeeks} semanas.</Serif>
+        </>
+    ),
+    subtitle = "Sin proyectos eternos. Empezamos chico, medimos con números reales y crecemos sobre lo que funciona.",
+}: { steps?: ProcessStep[]; title?: React.ReactNode; subtitle?: React.ReactNode } = {}) {
     const ref = useRef<HTMLDivElement>(null);
     const { scrollYProgress } = useScroll({ target: ref, offset: ["start 70%", "end 60%"] });
     const height = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
@@ -43,12 +53,8 @@ export function CallProcess() {
             <div className="container mx-auto px-4">
                 <SectionHeading
                     eyebrow="Proceso"
-                    title={
-                        <>
-                            Tu callbot en producción en <Serif className="text-brand">{site.callbots.pilotWeeks} semanas.</Serif>
-                        </>
-                    }
-                    subtitle="Sin proyectos eternos. Empezamos chico, medimos con números reales y crecemos sobre lo que funciona."
+                    title={title}
+                    subtitle={subtitle}
                 />
 
                 <div ref={ref} className="relative mx-auto mt-20 max-w-3xl">

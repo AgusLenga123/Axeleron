@@ -24,14 +24,14 @@ const instrument = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Axeliron — Tu landing que vende, online en 7 días por USD 349",
+  title: "Stocka — El ERP con IA para pymes | Axeliron",
   description:
-    "Diseño, copy y desarrollo de landing pages de alta conversión. Lista en 7 días hábiles, USD 349 pago único y garantía de satisfacción.",
+    "Stocka es el ERP con inteligencia artificial para pymes: stock, ventas, compras y caja en un solo sistema. Sumale landing y chatbot o callbot para tener la suite tecnológica completa.",
   keywords:
-    "landing page, landing page barata, alta conversión, diseño web, leads, landing en 7 días, coaches, clínicas, pymes",
+    "ERP, ERP con IA, sistema de gestión, control de stock, pymes, inteligencia artificial, ventas, compras, caja, Argentina",
   openGraph: {
-    title: "Axeliron — Tu landing que vende, online en 7 días",
-    description: "Landing pages de alta conversión por USD 349. Diseño + copy + desarrollo en 7 días hábiles.",
+    title: "Stocka — El ERP con IA para pymes",
+    description: "Stock, ventas, compras y caja en un solo sistema, con una IA que te dice qué hacer. Por Axeliron.",
     type: "website",
     locale: "es_AR",
   },

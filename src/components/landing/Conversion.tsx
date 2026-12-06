@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { BarChart3, Gauge, Globe, Mail, MessageCircle, MousePointerClick, PenLine, Search, Smartphone } from "lucide-react";
+import { BarChart3, Gauge, Mail, MessageCircle, MousePointerClick, PenLine, Smartphone } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Reveal, SectionHeading, Serif } from "./ui";
 
@@ -182,23 +182,6 @@ export function Conversion() {
                                 </motion.div>
                             ))}
                         </div>
-                    </Card>
-
-                    <Card className="md:col-span-3" delay={0.05}>
-                        <CardTitle
-                            icon={BarChart3}
-                            title="Lista para tus anuncios"
-                            text="Integramos Meta Pixel y Google Analytics para que sepas qué funciona y escales tus campañas."
-                        />
-                    </Card>
-
-                    <Card className="md:col-span-3" delay={0.1}>
-                        <CardTitle
-                            icon={Search}
-                            title="SEO técnico + dominio"
-                            text="Metadatos, velocidad e indexación en Google. Te ayudamos a conectar tu dominio y publicarla."
-                        />
-                        <Globe className="absolute -bottom-10 -right-8 h-40 w-40 text-white/[0.03]" />
                     </Card>
                 </div>
             </div>

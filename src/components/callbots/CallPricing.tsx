@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Check, FlaskConical } from "lucide-react";
 import { CtaButton, Reveal, SectionHeading, Serif } from "@/components/landing/ui";
 
-const included = [
+const defaultIncluded = [
     "Diseño del guion y la conversación",
     "Voz a medida de tu marca",
     "Integración con agenda, CRM o WhatsApp",
@@ -15,12 +15,20 @@ const included = [
     "Soporte por WhatsApp",
 ];
 
-const model = [
+export type PriceItem = { label: string; detail: string; text: string };
+
+const defaultModel: PriceItem[] = [
     { label: "Implementación", detail: "Pago único", text: "Diseño, integración y puesta en marcha de tu callbot." },
     { label: "Uso mensual", detail: "Según minutos", text: "Pagás por el volumen real de llamadas, sin costos fijos inflados." },
 ];
 
-export function CallPricing() {
+export function CallPricing({
+    included = defaultIncluded,
+    model = defaultModel,
+    product = "Callbot a medida",
+    subtitle = "Cada negocio tiene un volumen distinto de llamadas. Por eso cotizamos a medida, con números claros desde la primera reunión.",
+    pilotText = "Un volumen acotado de llamadas reales para que veas los resultados antes de escalar.",
+}: { included?: string[]; model?: PriceItem[]; product?: string; subtitle?: React.ReactNode; pilotText?: string } = {}) {
     return (
         <section id="precio" className="relative scroll-mt-24 overflow-hidden py-20 md:py-28">
             <div className="pointer-events-none absolute left-1/2 top-1/2 h-[700px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan/[0.07] blur-[160px]" />
@@ -33,14 +41,14 @@ export function CallPricing() {
                             Pagás por lo que usás. <Serif className="text-brand">Nada más.</Serif>
                         </>
                     }
-                    subtitle="Cada negocio tiene un volumen distinto de llamadas. Por eso cotizamos a medida, con números claros desde la primera reunión."
+                    subtitle={subtitle}
                 />
 
                 <Reveal delay={0.1} className="mx-auto mt-16 max-w-4xl">
                     <div className="border-glow rounded-[28px] bg-gradient-to-b from-surface-2 to-surface">
                         <div className="grid gap-10 p-8 md:grid-cols-[1fr_1.1fr] md:p-12">
                             <div className="flex flex-col">
-                                <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">Callbot a medida</p>
+                                <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">{product}</p>
 
                                 <div className="mt-6 space-y-3">
                                     {model.map((m, i) => (
@@ -95,7 +103,7 @@ export function CallPricing() {
                                     <div>
                                         <p className="font-medium">Empezamos con un piloto</p>
                                         <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                                            Un volumen acotado de llamadas reales para que veas los resultados antes de escalar.
+                                            {pilotText}
                                         </p>
                                     </div>
                                 </div>

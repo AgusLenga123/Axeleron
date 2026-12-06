@@ -10,17 +10,31 @@ export function Footer() {
                 <div className="max-w-xs space-y-3">
                     <Logo />
                     <p className="text-sm leading-relaxed text-muted-foreground">
-                        Landing pages que convierten visitas en clientes y callbots con IA que atienden tus llamadas 24/7.
+                        Stocka, el ERP con IA para pymes. Más landings que venden y chatbots y callbots que atienden 24/7: toda la tecnología de tu empresa, en un solo equipo.
                     </p>
                 </div>
 
                 <nav className="flex flex-wrap gap-x-12 gap-y-8 text-sm" aria-label="Pie de página">
                     <ul className="space-y-2.5 text-muted-foreground">
-                        <li className="pb-1 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground">Landings</li>
-                        <li><Link href="/#proceso" className="hover:text-foreground">Proceso</Link></li>
-                        <li><Link href="/#disenos" className="hover:text-foreground">Diseños</Link></li>
-                        <li><Link href="/#precio" className="hover:text-foreground">Precio</Link></li>
+                        <li className="pb-1 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground">Stocka ERP</li>
+                        <li><Link href="/#demo" className="hover:text-foreground">Demo</Link></li>
+                        <li><Link href="/#funciones" className="hover:text-foreground">Funciones</Link></li>
+                        <li><Link href="/#planes" className="hover:text-foreground">Planes</Link></li>
                         <li><Link href="/#faq" className="hover:text-foreground">FAQ</Link></li>
+                    </ul>
+                    <ul className="space-y-2.5 text-muted-foreground">
+                        <li className="pb-1 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground">Landings</li>
+                        <li><Link href="/landings/#disenos" className="hover:text-foreground">Diseños</Link></li>
+                        <li><Link href="/landings/#proceso" className="hover:text-foreground">Proceso</Link></li>
+                        <li><Link href="/landings/#precio" className="hover:text-foreground">Precio</Link></li>
+                        <li><Link href="/landings/#faq" className="hover:text-foreground">FAQ</Link></li>
+                    </ul>
+                    <ul className="space-y-2.5 text-muted-foreground">
+                        <li className="pb-1 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground">Chatbots</li>
+                        <li><Link href="/chatbots/#demo" className="hover:text-foreground">Demo</Link></li>
+                        <li><Link href="/chatbots/#casos" className="hover:text-foreground">Casos de uso</Link></li>
+                        <li><Link href="/chatbots/#precio" className="hover:text-foreground">Cómo cobramos</Link></li>
+                        <li><Link href="/chatbots/#faq" className="hover:text-foreground">FAQ</Link></li>
                     </ul>
                     <ul className="space-y-2.5 text-muted-foreground">
                         <li className="pb-1 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground">Callbots</li>

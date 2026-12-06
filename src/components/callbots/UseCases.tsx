@@ -1,9 +1,11 @@
 "use client";
 
-import { CalendarCheck, Headset, Landmark, MessageSquareHeart, UtensilsCrossed, Users } from "lucide-react";
+import { CalendarCheck, Headset, Landmark, Users } from "lucide-react";
 import { Reveal, SectionHeading, Serif } from "@/components/landing/ui";
 
-const cases = [
+export type UseCase = { icon: React.ElementType; title: string; text: string; tags: string[] };
+
+const cases: UseCase[] = [
     {
         icon: Landmark,
         title: "Cobranza temprana",
@@ -28,36 +30,28 @@ const cases = [
         text: "Responde preguntas frecuentes, toma datos y deriva a una persona cuando el caso lo necesita. Nadie queda en espera.",
         tags: ["Soporte", "Ecommerce", "Servicios"],
     },
-    {
-        icon: UtensilsCrossed,
-        title: "Reservas y pedidos",
-        text: "Toma reservas y pedidos por teléfono en horas pico, sin que nadie de tu equipo tenga que dejar lo que está haciendo.",
-        tags: ["Restaurantes", "Hoteles", "Delivery"],
-    },
-    {
-        icon: MessageSquareHeart,
-        title: "Encuestas y seguimiento",
-        text: "Llama después de cada servicio, mide la satisfacción y te avisa a quién hay que volver a contactar.",
-        tags: ["Post venta", "Salud", "Talleres"],
-    },
 ];
 
-export function UseCases() {
+export function UseCases({
+    items = cases,
+    title = (
+        <>
+            Las llamadas que hoy te sacan tiempo, <Serif className="text-brand">resueltas solas.</Serif>
+        </>
+    ),
+    subtitle = "Arrancamos por el caso que más impacto tiene en tu negocio. Cuando funciona, sumamos los demás.",
+}: { items?: UseCase[]; title?: React.ReactNode; subtitle?: React.ReactNode } = {}) {
     return (
         <section id="casos" className="relative scroll-mt-24 py-20 md:py-28">
             <div className="container mx-auto px-4">
                 <SectionHeading
                     eyebrow="Casos de uso"
-                    title={
-                        <>
-                            Las llamadas que hoy te sacan tiempo, <Serif className="text-brand">resueltas solas.</Serif>
-                        </>
-                    }
-                    subtitle="Arrancamos por el caso que más impacto tiene en tu negocio. Cuando funciona, sumamos los demás."
+                    title={title}
+                    subtitle={subtitle}
                 />
 
-                <div className="mx-auto mt-16 grid max-w-6xl gap-4 md:grid-cols-2 lg:grid-cols-3">
-                    {cases.map((c, i) => (
+                <div className="mx-auto mt-16 grid max-w-5xl gap-4 md:grid-cols-2">
+                    {items.map((c, i) => (
                         <Reveal
                             key={c.title}
                             delay={(i % 3) * 0.06}

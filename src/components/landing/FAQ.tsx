@@ -21,14 +21,6 @@ const defaultFaqs: { q: string; a: string }[] = [
         a: "No. El copy lo escribimos nosotros en base a la llamada. Si tenés logo, fotos o colores de marca los usamos; si no, trabajamos igual.",
     },
     {
-        q: "¿Necesito dominio y hosting?",
-        a: "El hosting lo resolvemos nosotros. El dominio (tunegocio.com) lo comprás a tu nombre, cuesta menos de USD 15 al año y te guiamos paso a paso. Si ya tenés uno, lo usamos.",
-    },
-    {
-        q: "¿Puedo pedir cambios?",
-        a: `Sí, tenés ${site.revisions} rondas de revisiones incluidas para ajustar textos, colores, imágenes o estructura. Cambios fuera de ese alcance se cotizan aparte.`,
-    },
-    {
         q: "¿Cómo es el pago?",
         a: "Es un pago único, sin mensualidades. Te pasamos los medios de pago en la llamada. Y si el diseño inicial no te convence, te devolvemos el dinero.",
     },

@@ -7,7 +7,6 @@ import { FAQ } from "@/components/landing/FAQ";
 import { StickyCTA } from "@/components/landing/FinalCTA";
 import { CallHero } from "@/components/callbots/CallHero";
 import { UseCases } from "@/components/callbots/UseCases";
-import { VsHuman } from "@/components/callbots/VsHuman";
 import { CallProcess } from "@/components/callbots/CallProcess";
 import { CallPricing } from "@/components/callbots/CallPricing";
 import { CallFinalCTA } from "@/components/callbots/CallFinalCTA";
@@ -47,14 +46,6 @@ const faqs = [
     a: "Las dos cosas: atiende llamadas entrantes y hace llamadas salientes (recordatorios, cobranzas, seguimiento de leads). En las salientes respetamos el Registro Nacional No Llame y la normativa de datos personales.",
   },
   {
-    q: "¿Se conecta con lo que ya uso?",
-    a: "Sí. Lo integramos con tu agenda, tu CRM, planillas, WhatsApp o tu sistema propio vía API, para que consulte y actualice datos durante la llamada.",
-  },
-  {
-    q: "¿Qué número de teléfono usa?",
-    a: "Te damos un número nuevo o, según tu proveedor de telefonía, lo conectamos a tu central actual. Lo vemos en la primera reunión.",
-  },
-  {
     q: "¿Cuánto cuesta?",
     a: "Hay una implementación (pago único) y un uso mensual según los minutos de llamadas. Como cada negocio tiene un volumen distinto, te pasamos una cotización clara después de la primera reunión.",
   },
@@ -77,7 +68,6 @@ export default function CallbotsPage() {
       <CallHero />
       <Marquee items={marqueeItems} label="Llamadas que resuelve un callbot" />
       <UseCases />
-      <VsHuman />
       <CallProcess />
       <CallPricing />
       <Booking
