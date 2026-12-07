@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Fstocka\u002F[slug]","\u002Fstocka\u002F[slug]\u002Fopengraph-image-1ysjy3"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()
