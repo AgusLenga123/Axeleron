@@ -1,11 +1,12 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Play } from "lucide-react";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { Reveal, SectionHeading, Serif } from "@/components/landing/ui";
+import { VideoPlayer } from "./VideoPlayer";
 
 const flows = [
     {
@@ -147,7 +148,7 @@ function DemoVideo() {
 
                 <div className="relative aspect-video">
                     {isFile ? (
-                        <VideoFile src={url} />
+                        <VideoPlayer src={url} title="Video demo de Stocka" />
                     ) : url ? (
                         <iframe
                             src={url}
@@ -175,47 +176,5 @@ function DemoVideo() {
                 </div>
             </div>
         </div>
-    );
-}
-
-/** Video propio: muestra el primer cuadro con el botón de play y arranca con controles al hacer clic. */
-function VideoFile({ src }: { src: string }) {
-    const ref = useRef<HTMLVideoElement>(null);
-    const [started, setStarted] = useState(false);
-
-    const play = () => {
-        const video = ref.current;
-        if (!video) return;
-        setStarted(true);
-        video.currentTime = 0; // la portada está en el segundo 3; el video arranca desde el principio
-        void video.play();
-    };
-
-    return (
-        <>
-            <video
-                ref={ref}
-                // #t=3 hace que el navegador pinte ese cuadro (la placa del título) como portada
-                src={`${src}#t=3`}
-                preload="metadata"
-                playsInline
-                controls={started}
-                onPlay={() => setStarted(true)}
-                className="absolute inset-0 h-full w-full bg-black object-contain"
-            />
-            {!started && (
-                <button
-                    type="button"
-                    onClick={play}
-                    aria-label="Reproducir el video demo de Stocka"
-                    className="group absolute inset-0 grid place-items-center bg-black/35 transition-colors hover:bg-black/20"
-                >
-                    <span className="relative grid h-20 w-20 place-items-center rounded-full bg-white text-black shadow-[0_8px_40px_-8px_rgba(139,92,246,0.8)] transition-transform group-hover:scale-105">
-                        <span className="absolute inset-0 animate-pulse-ring rounded-full bg-white/30" aria-hidden />
-                        <Play className="relative ml-1 h-8 w-8 fill-black" />
-                    </span>
-                </button>
-            )}
-        </>
     );
 }

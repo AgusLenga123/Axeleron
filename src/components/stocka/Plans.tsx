@@ -178,13 +178,17 @@ export function Plans() {
                                             </>
                                         )}
                                     </div>
-                                    <p className="mt-2 min-h-[20px] text-[13px] text-muted-foreground">
-                                        {enterprise
-                                            ? "Contrato anual"
-                                            : billing === "annual" && saving
-                                              ? `Ahorrás US$ ${saving} por mes pagando por año`
-                                              : "Facturación mensual"}
-                                    </p>
+                                    <div className="mt-2 min-h-[26px] text-[13px] text-muted-foreground">
+                                        {enterprise ? (
+                                            "Contrato anual"
+                                        ) : billing === "annual" && saving ? (
+                                            <span className="inline-block rounded-lg bg-lime/15 px-2.5 py-1 font-medium leading-snug text-lime">
+                                                Ahorrás US$ {saving} por mes pagando por año
+                                            </span>
+                                        ) : (
+                                            "Facturación mensual"
+                                        )}
+                                    </div>
 
                                     <p className="mt-4 flex items-center gap-2 text-sm text-cyan">
                                         <Sparkles className="h-4 w-4 shrink-0" />
