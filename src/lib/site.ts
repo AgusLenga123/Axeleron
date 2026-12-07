@@ -12,9 +12,10 @@ export const site = {
     email: "hola@axeliron.com",
     // Stocka, el ERP con IA (página principal /)
     stocka: {
-        // URL de embed del video demo (YouTube: https://www.youtube.com/embed/ID, Loom, Vimeo…).
+        // Video demo: un archivo propio en /public (.mp4/.webm) o una URL de embed
+        // (YouTube: https://www.youtube.com/embed/ID, Loom, Vimeo…).
         // Mientras esté vacío se muestra el espacio reservado "Video demo".
-        demoVideoUrl: "",
+        demoVideoUrl: "/videos/stocka.mp4",
         whatsappMessage: "¡Hola Axeliron! Vi su web y me interesa Stocka, el ERP con IA. ¿Me cuentan los planes?",
         // Planes de contratación. price: número en USD por mes, o null para mostrar "Consultar".
         plans: [
