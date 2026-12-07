@@ -1,97 +1,310 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Check } from "lucide-react";
+import { Fragment, useState } from "react";
+import { Check, HelpCircle, Minus, Sparkles } from "lucide-react";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { CtaButton, Reveal, SectionHeading, Serif } from "@/components/landing/ui";
 
+type Billing = "monthly" | "annual";
+
+/** Celda de la comparativa: true = incluido, false = no incluido, texto = valor. */
+type Cell = boolean | string;
+
+const capabilities: { name: string; help: string; values: [Cell, Cell, Cell, Cell] }[] = [
+    {
+        name: "Sucursales y depósitos permitidos",
+        help: "Cantidad máxima de locales físicos o depósitos que podés operar con inventario y cajas independientes.",
+        values: ["1 sucursal", "Hasta 3", "Hasta 10", "+10"],
+    },
+    {
+        name: "Cajas, productos, clientes y ventas",
+        help: "Sin tope en la cantidad de puestos de cobro, artículos del catálogo, clientes, proveedores ni comprobantes emitidos.",
+        values: ["Ilimitados", "Ilimitados", "Ilimitados", "Ilimitados"],
+    },
+    {
+        name: "Punto de venta (POS) y emisión de tickets",
+        help: "Pantalla de mostrador rápida con lector de códigos de barras, varios carritos simultáneos y emisión de Ticket X.",
+        values: [true, true, true, true],
+    },
+    {
+        name: "Control de inventario por producto",
+        help: "Stock aislado por sucursal con soporte para cantidades decimales (kilos, metros) y alertas de stock mínimo.",
+        values: [true, true, true, true],
+    },
+    {
+        name: "Cuentas de fondos (cajas, bancos, billeteras)",
+        help: "Seguimiento en tiempo real de en qué caja física, cuenta bancaria o billetera digital entra y sale cada pago.",
+        values: [true, true, true, true],
+    },
+    {
+        name: "Control de turnos de caja",
+        help: "Apertura y cierre de cada turno heredando el efectivo dejado en el cajón y registrando retiros con motivo obligatorio.",
+        values: ["Turno estándar", "Turno avanzado", "Turno avanzado", "Turno avanzado"],
+    },
+    {
+        name: "Arqueo ciego contra fraudes",
+        help: "Al cerrar el turno, el cajero declara el efectivo contado sin ver cuánto esperaba el sistema; cualquier faltante o sobrante alerta al dueño.",
+        values: [false, true, true, true],
+    },
+    {
+        name: "Cuenta corriente de clientes",
+        help: "Llevá saldos y cobros de clientes recurrentes. Desde Pro sumás segmentos con listas de precios automáticas y límites de crédito por sucursal.",
+        values: ["Saldo y pagos simples", "Límites y segmentos", "Límites y segmentos", "Límites y segmentos"],
+    },
+    {
+        name: "Órdenes de compra, proveedores y garantías a $ 0",
+        help: "Registrá pedidos y recepciones de proveedores actualizando el costo de reposición, y reingresá reposiciones por garantía de fábrica a $ 0.",
+        values: [false, true, true, true],
+    },
+    {
+        name: "Transferencias entre sucursales y en tránsito",
+        help: "Enviá mercadería entre sucursales con seguimiento en tránsito, recepción parcial y reintegro automático al origen si llega mercadería dañada.",
+        values: [false, true, true, true],
+    },
+    {
+        name: "Gastos operativos del negocio",
+        help: "Registrá y categorizá egresos como alquileres, luz, sueldos o fletes, descontándolos directamente de la cuenta de fondos que paga.",
+        values: [false, true, true, true],
+    },
+    {
+        name: "Roles del sistema (Admin, Supervisor, Cajero)",
+        help: "Tres perfiles predefinidos que separan quién vende en caja, quién autoriza anulaciones y quién administra todo el negocio.",
+        values: [true, true, true, true],
+    },
+    {
+        name: "Roles a medida (permisos personalizados)",
+        help: "Creá roles específicos para cada puesto (por ejemplo, comprador o encargado de depósito) eligiendo exactamente qué permisos asignar.",
+        values: [false, false, true, true],
+    },
+    {
+        name: "Retención del historial de auditoría",
+        help: "Antigüedad disponible en el registro inmutable de anulaciones, ajustes de stock, cierres forzosos y cambios sensibles.",
+        values: ["Últimos 30 días", "Último año", "Ilimitada", "Ilimitada"],
+    },
+    {
+        name: "Servidor SMTP propio",
+        help: "Enviá comprobantes y Ticket X desde la dirección de correo propia de tu comercio usando tu servidor SMTP.",
+        values: [false, true, true, true],
+    },
+    {
+        name: "Stocky — Agente IA operativo",
+        help: "Incluido en todos los planes. Responde dudas sobre el sistema y propone operaciones del ERP según tus permisos y sucursales, siempre con tu confirmación en un clic. Los créditos extra por recarga nunca vencen.",
+        values: ["100 créditos/mes", "250 créditos/mes", "500 créditos/mes", "1.500+ créditos/mes"],
+    },
+    {
+        name: "Canal de soporte",
+        help: "Medio de atención incluido en tu plan para consultas técnicas y acompañamiento de tu equipo.",
+        values: ["Mesa de ayuda / email", "Email preferencial", "WhatsApp dedicado", "Gerente de cuenta y SLA"],
+    },
+];
+
 export function Plans() {
+    const [billing, setBilling] = useState<Billing>("annual");
+
     return (
         <section id="planes" className="relative scroll-mt-24 overflow-hidden py-20 md:py-28">
-            <div className="pointer-events-none absolute left-1/2 top-1/2 h-[700px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet/10 blur-[160px]" />
+            <div className="pointer-events-none absolute left-1/2 top-[30%] h-[700px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet/10 blur-[160px]" />
 
             <div className="container relative mx-auto px-4">
                 <SectionHeading
-                    eyebrow="Planes"
+                    eyebrow="Planes y precios"
                     title={
                         <>
-                            Elegí tu plan. <Serif className="text-brand">Crecé cuando quieras.</Serif>
+                            Elegí por cantidad <Serif className="text-brand">de sucursales.</Serif>
                         </>
                     }
-                    subtitle="Abono mensual, sin letra chica. Empezá con lo que necesitás hoy y cambiá de plan cuando tu negocio crezca."
                 />
 
-                <div className="mx-auto mt-16 grid max-w-6xl gap-4 md:grid-cols-3">
-                    {site.stocka.plans.map((plan, i) => (
-                        <Reveal key={plan.name} delay={i * 0.06} className="h-full">
-                            <div
+                {/* Selector mensual / anual */}
+                <Reveal delay={0.1} className="mt-10 flex flex-col items-center gap-3">
+                    <div role="radiogroup" aria-label="Período de facturación" className="inline-flex rounded-full border border-white/10 bg-white/[0.03] p-1">
+                        {(
+                            [
+                                { id: "monthly", label: "Mensual" },
+                                { id: "annual", label: "Anual" },
+                            ] as const
+                        ).map((opt) => (
+                            <button
+                                key={opt.id}
+                                type="button"
+                                role="radio"
+                                aria-checked={billing === opt.id}
+                                onClick={() => setBilling(opt.id)}
                                 className={cn(
-                                    "flex h-full flex-col rounded-[28px] p-7 md:p-8",
-                                    plan.featured
-                                        ? "border-glow bg-gradient-to-b from-surface-2 to-surface"
-                                        : "border border-white/[0.08] bg-surface"
+                                    "rounded-full px-5 py-2 text-sm transition-colors",
+                                    billing === opt.id ? "bg-white font-medium text-black" : "text-muted-foreground hover:text-foreground"
                                 )}
                             >
-                                <div className="flex items-center justify-between gap-3">
-                                    <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">{plan.name}</p>
-                                    {plan.featured && (
-                                        <span className="rounded-full bg-lime/15 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-lime">Más elegido</span>
-                                    )}
-                                </div>
+                                {opt.label}
+                            </button>
+                        ))}
+                    </div>
+                    <p className="text-sm text-muted-foreground">El anual sale más barato por mes</p>
+                </Reveal>
 
-                                <div className="mt-5 flex items-baseline gap-2">
-                                    {plan.price === null ? (
-                                        <span className="text-5xl font-semibold tracking-[-0.05em]">Consultar</span>
-                                    ) : (
-                                        <>
-                                            <span className="text-lg text-muted-foreground">USD</span>
-                                            <span className="text-6xl font-semibold tracking-[-0.06em]">{plan.price}</span>
-                                            <span className="text-sm text-muted-foreground">/mes</span>
-                                        </>
-                                    )}
-                                </div>
-                                <p className="mt-3 text-sm text-muted-foreground">{plan.description}</p>
+                <div className="mx-auto mt-10 grid max-w-6xl gap-4 md:grid-cols-2 lg:grid-cols-4">
+                    {site.stocka.plans.map((plan, i) => {
+                        const price = billing === "annual" ? plan.annual : plan.monthly;
+                        const saving = plan.monthly !== null && plan.annual !== null ? plan.monthly - plan.annual : null;
+                        const enterprise = price === null;
 
-                                <ul className="mt-7 space-y-3">
-                                    {plan.features.map((item, j) => (
-                                        <motion.li
-                                            key={item}
-                                            initial={{ opacity: 0, x: 12 }}
-                                            whileInView={{ opacity: 1, x: 0 }}
-                                            viewport={{ once: true }}
-                                            transition={{ delay: 0.15 + j * 0.05 }}
-                                            className="flex items-center gap-3 text-[15px]"
-                                        >
-                                            <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-gradient-to-br from-violet to-cyan">
-                                                <Check className="h-3 w-3 text-white" strokeWidth={3} />
+                        return (
+                            <Reveal key={plan.name} delay={i * 0.06} className="h-full">
+                                <div
+                                    className={cn(
+                                        "flex h-full flex-col rounded-[28px] p-7",
+                                        plan.featured ? "border-glow bg-gradient-to-b from-surface-2 to-surface" : "border border-white/[0.08] bg-surface"
+                                    )}
+                                >
+                                    <div className="flex items-center justify-between gap-3">
+                                        <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">{plan.name}</p>
+                                        {plan.featured && (
+                                            <span className="rounded-full bg-lime/15 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-lime">
+                                                Más elegido
                                             </span>
-                                            {item}
-                                        </motion.li>
-                                    ))}
-                                </ul>
+                                        )}
+                                    </div>
+                                    <p className="mt-1 text-sm font-medium">{plan.branches}</p>
 
-                                <div className="mt-auto pt-8">
-                                    <CtaButton
-                                        href="#agendar"
-                                        variant={plan.featured ? "primary" : "ghost"}
-                                        arrow={plan.featured}
-                                        className="h-12 w-full"
-                                    >
-                                        Quiero el plan {plan.name}
-                                    </CtaButton>
+                                    <div className="mt-5 flex min-h-[60px] items-baseline gap-2">
+                                        {enterprise ? (
+                                            <span className="text-4xl font-semibold tracking-[-0.04em]">A convenir</span>
+                                        ) : (
+                                            <>
+                                                <span className="text-base text-muted-foreground">US$</span>
+                                                <span className="text-6xl font-semibold tabular-nums tracking-[-0.06em]">{price}</span>
+                                                <span className="text-sm text-muted-foreground">/mes</span>
+                                            </>
+                                        )}
+                                    </div>
+                                    <p className="mt-2 min-h-[20px] text-[13px] text-muted-foreground">
+                                        {enterprise
+                                            ? "Contrato anual"
+                                            : billing === "annual" && saving
+                                              ? `Ahorrás US$ ${saving} por mes pagando por año`
+                                              : "Facturación mensual"}
+                                    </p>
+
+                                    <p className="mt-4 flex items-center gap-2 text-sm text-cyan">
+                                        <Sparkles className="h-4 w-4 shrink-0" />
+                                        Stocky incluido · {plan.credits} créditos/mes
+                                    </p>
+
+                                    <p className="mt-5 border-t border-white/[0.06] pt-5 text-sm leading-relaxed text-muted-foreground">{plan.profile}</p>
+
+                                    <div className="mt-auto pt-7">
+                                        <CtaButton
+                                            href={enterprise ? "#agendar" : site.stocka.trialUrl}
+                                            variant={plan.featured ? "primary" : "ghost"}
+                                            arrow={plan.featured}
+                                            className="h-12 w-full"
+                                        >
+                                            {enterprise ? "Contactar ventas" : "Probar 14 días gratis"}
+                                        </CtaButton>
+                                    </div>
                                 </div>
-                            </div>
-                        </Reveal>
-                    ))}
+                            </Reveal>
+                        );
+                    })}
                 </div>
 
-                <Reveal delay={0.2}>
-                    <p className="mt-8 text-center text-sm text-muted-foreground">
-                        ¿No sabés cuál elegir? Te recomendamos uno en la demo, según tu negocio.
+                <Reveal delay={0.15}>
+                    <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-relaxed text-muted-foreground">
+                        Cajas, productos, clientes, proveedores y ventas son ilimitados en todos los planes.{" "}
+                        <span className="font-medium text-foreground">Stocky (IA)</span> viene incluido con cuota mensual de créditos y recargas sin
+                        vencimiento desde US$ 24.
                     </p>
                 </Reveal>
+
+                <Comparison />
             </div>
         </section>
+    );
+}
+
+function CellValue({ value }: { value: Cell }) {
+    if (value === true) return <Check className="mx-auto h-4 w-4 text-lime" strokeWidth={3} aria-label="Incluido" />;
+    if (value === false) return <Minus className="mx-auto h-4 w-4 text-white/25" aria-label="No incluido" />;
+    return <span className="text-white/85">{value}</span>;
+}
+
+/** Tabla "Comparativa de capacidades". El "?" de cada fila despliega la explicación debajo. */
+function Comparison() {
+    const [open, setOpen] = useState<number | null>(null);
+    const names = site.stocka.plans.map((p) => p.name);
+
+    return (
+        <Reveal className="mx-auto mt-20 max-w-6xl">
+            <h3 className="text-center text-2xl font-semibold tracking-tight md:text-3xl">Comparativa de capacidades</h3>
+            <p className="mt-2 text-center text-sm text-muted-foreground">Tocá el ? de cada fila para ver qué incluye.</p>
+
+            <div className="mt-8 overflow-hidden rounded-3xl border border-white/[0.08] bg-surface">
+                <div className="overflow-x-auto">
+                    <table className="w-full min-w-[760px] text-sm">
+                        <thead>
+                            <tr className="border-b border-white/[0.06]">
+                                <th className="px-5 py-4 text-left font-mono text-[10px] font-normal uppercase tracking-[0.16em] text-muted-foreground">
+                                    Capacidad
+                                </th>
+                                {names.map((n, i) => (
+                                    <th
+                                        key={n}
+                                        className={cn(
+                                            "w-[15%] px-3 py-4 text-center font-mono text-xs font-normal uppercase tracking-[0.16em]",
+                                            site.stocka.plans[i].featured ? "text-foreground" : "text-muted-foreground"
+                                        )}
+                                    >
+                                        {n}
+                                    </th>
+                                ))}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {capabilities.map((cap, i) => (
+                                <Fragment key={cap.name}>
+                                    <tr className={cn("border-t border-white/[0.05]", i === 0 && "border-t-0")}>
+                                        <td className="px-5 py-3.5">
+                                            <button
+                                                type="button"
+                                                onClick={() => setOpen(open === i ? null : i)}
+                                                aria-expanded={open === i}
+                                                className="group flex items-center gap-2 text-left text-white/85 hover:text-foreground"
+                                            >
+                                                {cap.name}
+                                                <HelpCircle
+                                                    className={cn(
+                                                        "h-4 w-4 shrink-0 transition-colors",
+                                                        open === i ? "text-cyan" : "text-white/30 group-hover:text-cyan"
+                                                    )}
+                                                    aria-label="Ver explicación"
+                                                />
+                                            </button>
+                                        </td>
+                                        {cap.values.map((v, j) => (
+                                            <td
+                                                key={j}
+                                                className={cn("px-3 py-3.5 text-center", site.stocka.plans[j].featured && "bg-white/[0.025]")}
+                                            >
+                                                <CellValue value={v} />
+                                            </td>
+                                        ))}
+                                    </tr>
+                                    {open === i && (
+                                        <tr>
+                                            <td colSpan={5} className="px-5 pb-4">
+                                                <p className="rounded-xl border border-cyan/20 bg-cyan/[0.05] px-4 py-3 text-[13px] leading-relaxed text-white/75">
+                                                    {cap.help}
+                                                </p>
+                                            </td>
+                                        </tr>
+                                    )}
+                                </Fragment>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </Reveal>
     );
 }

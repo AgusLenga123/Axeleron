@@ -24,14 +24,14 @@ const instrument = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Stocka — El ERP con IA para pymes | Axeliron",
+  title: "Stocka — ERP y punto de venta para comercios | Axeliron",
   description:
-    "Stocka es el ERP con inteligencia artificial para pymes: stock, ventas, compras y caja en un solo sistema. Sumale landing y chatbot o callbot para tener la suite tecnológica completa.",
+    "Stocka es el ERP y punto de venta para ferreterías, distribuidoras y cadenas de locales: stock separado por sucursal, precios flexibles, cajas con arqueo ciego y auditoría que nadie puede borrar. Probalo 14 días gratis.",
   keywords:
-    "ERP, ERP con IA, sistema de gestión, control de stock, pymes, inteligencia artificial, ventas, compras, caja, Argentina",
+    "ERP, punto de venta, POS, multi-sucursal, control de stock, arqueo ciego, ferreterías, distribuidoras, cadenas de locales, Argentina",
   openGraph: {
-    title: "Stocka — El ERP con IA para pymes",
-    description: "Stock, ventas, compras y caja en un solo sistema, con una IA que te dice qué hacer. Por Axeliron.",
+    title: "Stocka — ERP y punto de venta para comercios",
+    description: "Cajas a prueba de fraude, stock por sucursal y auditoría que nadie puede borrar. Por Axeliron.",
     type: "website",
     locale: "es_AR",
   },

@@ -1,12 +1,14 @@
 "use client";
 
-import { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Boxes, Play, Sparkles, Store } from "lucide-react";
+import { Check, ScanLine, ShieldAlert } from "lucide-react";
 import { site } from "@/lib/site";
+import { cn } from "@/lib/utils";
 import { CtaButton, Serif } from "@/components/landing/ui";
 
 const ease = [0.22, 1, 0.36, 1] as const;
+
+const perks = ["14 días gratis", "Sin tarjeta", "Todas las funcionalidades", "Hasta 3 sucursales"];
 
 export function StockaHero() {
     return (
@@ -16,187 +18,179 @@ export function StockaHero() {
             <div className="pointer-events-none absolute left-1/2 top-[-280px] h-[620px] w-[1100px] -translate-x-1/2 rounded-full bg-[conic-gradient(from_90deg,rgba(139,92,246,0.35),rgba(163,230,53,0.18),rgba(34,211,238,0.25),rgba(139,92,246,0.35))] opacity-60 blur-[120px]" />
 
             <div className="container relative mx-auto px-4">
-                <div className="mx-auto max-w-4xl text-center">
-                    <motion.a
-                        href="#demo"
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6, ease }}
-                        className="group inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pl-2 pr-4 text-[13px] text-muted-foreground backdrop-blur transition-colors hover:border-white/20"
-                    >
-                        <span className="relative flex h-5 items-center gap-1.5 rounded-full bg-lime/15 px-2 font-mono text-[10px] uppercase tracking-wider text-lime">
-                            <span className="relative flex h-1.5 w-1.5">
-                                <span className="absolute inline-flex h-full w-full animate-pulse-ring rounded-full bg-lime" />
-                                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-lime" />
+                <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+                    <div className="text-center lg:text-left">
+                        <motion.a
+                            href="#demo"
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.6, ease }}
+                            className="group inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pl-2 pr-4 text-[13px] text-muted-foreground backdrop-blur transition-colors hover:border-white/20"
+                        >
+                            <span className="relative flex h-5 items-center gap-1.5 rounded-full bg-lime/15 px-2 font-mono text-[10px] uppercase tracking-wider text-lime">
+                                <span className="relative flex h-1.5 w-1.5">
+                                    <span className="absolute inline-flex h-full w-full animate-pulse-ring rounded-full bg-lime" />
+                                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-lime" />
+                                </span>
+                                Stocka
                             </span>
-                            Stocka
-                        </span>
-                        <span>El ERP con IA para pymes</span>
-                        <span className="text-foreground transition-transform group-hover:translate-x-0.5">→</span>
-                    </motion.a>
+                            <span>ERP y punto de venta para comercios</span>
+                            <span className="text-foreground transition-transform group-hover:translate-x-0.5">→</span>
+                        </motion.a>
 
-                    <motion.h1
-                        initial={{ opacity: 0, y: 24, filter: "blur(10px)" }}
-                        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                        transition={{ duration: 0.9, delay: 0.1, ease }}
-                        className="mt-7 text-balance text-[44px] font-semibold leading-[0.98] tracking-[-0.045em] sm:text-7xl md:text-[88px]"
-                    >
-                        Toda tu empresa
-                        <br />
-                        en un sistema. <Serif className="text-brand pr-2">Con IA.</Serif>
-                    </motion.h1>
+                        <motion.h1
+                            initial={{ opacity: 0, y: 24, filter: "blur(10px)" }}
+                            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                            transition={{ duration: 0.9, delay: 0.1, ease }}
+                            className="mt-7 text-balance text-[48px] font-semibold leading-[0.98] tracking-[-0.045em] sm:text-7xl md:text-[84px]"
+                        >
+                            Cajas a <Serif className="text-brand pr-2">prueba</Serif>
+                            <br className="hidden sm:block" /> de fraude.
+                        </motion.h1>
 
-                    <motion.p
-                        initial={{ opacity: 0, y: 16 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 0.25, ease }}
-                        className="mx-auto mt-7 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground md:text-xl"
-                    >
-                        Stock, ventas, compras y caja en un solo lugar, con una IA que{" "}
-                        <span className="font-medium text-foreground">te avisa qué reponer y responde tus preguntas</span>. Chau planillas.
-                    </motion.p>
+                        <motion.p
+                            initial={{ opacity: 0, y: 16 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.8, delay: 0.25, ease }}
+                            className="mx-auto mt-7 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground md:text-xl lg:mx-0"
+                        >
+                            Stocka es el ERP para ferreterías, distribuidoras y cadenas de locales:{" "}
+                            <span className="font-medium text-foreground">
+                                stock separado por sucursal, precios flexibles y auditoría que nadie puede borrar
+                            </span>
+                            .
+                        </motion.p>
+
+                        <motion.div
+                            initial={{ opacity: 0, y: 16 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.8, delay: 0.35, ease }}
+                            className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start"
+                        >
+                            <CtaButton href={site.stocka.trialUrl} className="h-14 w-full px-8 text-base sm:w-auto">
+                                Probar 14 días gratis
+                            </CtaButton>
+                            <CtaButton href="#planes" variant="ghost" arrow={false} className="h-14 w-full px-8 text-base sm:w-auto">
+                                Ver planes
+                            </CtaButton>
+                        </motion.div>
+
+                        <motion.ul
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ duration: 0.8, delay: 0.5 }}
+                            className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground lg:justify-start"
+                        >
+                            {perks.map((text) => (
+                                <li key={text} className="flex items-center gap-2">
+                                    <Check className="h-4 w-4 text-cyan" strokeWidth={2.5} />
+                                    {text}
+                                </li>
+                            ))}
+                        </motion.ul>
+                    </div>
 
                     <motion.div
-                        initial={{ opacity: 0, y: 16 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 0.35, ease }}
-                        className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row"
+                        initial={{ opacity: 0, y: 50, rotateX: 14 }}
+                        animate={{ opacity: 1, y: 0, rotateX: 0 }}
+                        transition={{ duration: 1.2, delay: 0.4, ease }}
+                        style={{ transformPerspective: 1600 }}
+                        className="mx-auto w-full max-w-lg lg:max-w-none"
                     >
-                        <CtaButton href="#agendar" className="h-14 w-full px-8 text-base sm:w-auto">
-                            Agendá una demo gratis
-                        </CtaButton>
-                        <CtaButton href="#planes" variant="ghost" arrow={false} className="h-14 w-full px-8 text-base sm:w-auto">
-                            Ver planes
-                        </CtaButton>
+                        <PosMockup />
                     </motion.div>
-
-                    <motion.ul
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ duration: 0.8, delay: 0.5 }}
-                        className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground"
-                    >
-                        {[
-                            { icon: Boxes, text: "Stock en tiempo real" },
-                            { icon: Sparkles, text: "IA integrada" },
-                            { icon: Store, text: "Hecho para pymes" },
-                        ].map(({ icon: Icon, text }) => (
-                            <li key={text} className="flex items-center gap-2">
-                                <Icon className="h-4 w-4 text-cyan" />
-                                {text}
-                            </li>
-                        ))}
-                    </motion.ul>
                 </div>
-
-                <motion.div
-                    id="demo"
-                    initial={{ opacity: 0, y: 60, rotateX: 18 }}
-                    animate={{ opacity: 1, y: 0, rotateX: 0 }}
-                    transition={{ duration: 1.2, delay: 0.45, ease }}
-                    style={{ transformPerspective: 1600 }}
-                    className="mx-auto mt-16 max-w-5xl scroll-mt-28 md:mt-20"
-                >
-                    <DemoVideo />
-                </motion.div>
             </div>
         </section>
     );
 }
 
-/** Video demo de Stocka. Con site.stocka.demoVideoUrl vacío muestra el espacio reservado. */
-function DemoVideo() {
-    const url = site.stocka.demoVideoUrl;
-    const isFile = /\.(mp4|webm)$/i.test(url);
+const cart = [
+    { name: "Clavo 2 pulgadas (kg)", qty: "1,5", total: "$ 6.300" },
+    { name: "Cable unipolar 2,5 mm (m)", qty: "12", total: "$ 11.760" },
+    { name: "Pegamento de contacto 1 L", qty: "2", total: "$ 30.000" },
+];
 
+/** Maqueta de la pantalla del POS con la tarjeta de arqueo ciego superpuesta. */
+function PosMockup() {
     return (
-        <div className="relative">
-            <div className="pointer-events-none absolute -inset-x-10 -top-10 bottom-0 -z-10 rounded-[3rem] bg-gradient-to-b from-violet/25 via-cyan/10 to-transparent blur-3xl" />
+        <div className="relative pb-24">
+            <div className="pointer-events-none absolute -inset-x-8 -top-8 bottom-0 -z-10 rounded-[3rem] bg-gradient-to-b from-violet/25 via-cyan/10 to-transparent blur-3xl" />
 
             <div className="overflow-hidden rounded-[22px] border border-white/10 bg-[#0c0c11]/90 shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)] backdrop-blur">
-                <div className="flex items-center gap-3 border-b border-white/[0.06] px-4 py-3">
-                    <div className="flex gap-1.5">
-                        <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-                        <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-                        <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-                    </div>
-                    <div className="mx-auto flex h-7 w-full max-w-xs items-center justify-center rounded-md bg-white/[0.04] font-mono text-[11px] text-muted-foreground">
-                        Demo · Stocka ERP
-                    </div>
-                    <span className="hidden w-[42px] sm:block" />
+                {/* Barra superior */}
+                <div className="flex items-center justify-between gap-3 border-b border-white/[0.06] px-4 py-3">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">Casa Central · Caja 2</span>
+                    <span className="flex items-center gap-1.5 rounded-full bg-lime/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-lime">
+                        <span className="h-1.5 w-1.5 rounded-full bg-lime" />
+                        En línea
+                    </span>
                 </div>
 
-                <div className="relative aspect-video">
-                    {isFile ? (
-                        <VideoFile src={url} />
-                    ) : url ? (
-                        <iframe
-                            src={url}
-                            title="Video demo de Stocka"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-                            allowFullScreen
-                            loading="lazy"
-                            className="absolute inset-0 h-full w-full border-0"
-                        />
-                    ) : (
-                        <div className="absolute inset-0 grid place-items-center bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.14),transparent_65%)]">
-                            <div className="bg-dots pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,#000,transparent_75%)]" />
-                            <div className="relative flex flex-col items-center gap-5 text-center">
-                                <span className="relative grid h-20 w-20 place-items-center rounded-full bg-white text-black shadow-[0_8px_40px_-8px_rgba(139,92,246,0.8)]">
-                                    <span className="absolute inset-0 animate-pulse-ring rounded-full bg-white/30" aria-hidden />
-                                    <Play className="relative ml-1 h-8 w-8 fill-black" />
-                                </span>
-                                <div>
-                                    <p className="text-lg font-semibold tracking-tight md:text-xl">Mirá Stocka en acción</p>
-                                    <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">Video demo · próximamente</p>
-                                </div>
-                            </div>
-                        </div>
-                    )}
+                {/* Pestañas de carritos */}
+                <div className="flex gap-1 border-b border-white/[0.06] px-3 pt-3">
+                    {["Venta 1 · 3 ítems", "Venta 2"].map((tab, i) => (
+                        <span
+                            key={tab}
+                            className={cn(
+                                "rounded-t-lg px-3 py-2 text-xs",
+                                i === 0 ? "border border-b-0 border-white/10 bg-white/[0.05] font-medium text-foreground" : "text-muted-foreground"
+                            )}
+                        >
+                            {tab}
+                        </span>
+                    ))}
+                </div>
+
+                {/* Buscador */}
+                <div className="px-4 pt-4">
+                    <div className="flex h-10 items-center gap-2 rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 text-[13px] text-muted-foreground">
+                        <ScanLine className="h-4 w-4 text-cyan" />
+                        Buscá o escaneá un producto…
+                    </div>
+                </div>
+
+                {/* Carrito */}
+                <ul className="divide-y divide-white/[0.05] px-4 py-2">
+                    {cart.map((item) => (
+                        <li key={item.name} className="flex items-center gap-3 py-3 text-[13px] sm:text-sm">
+                            <span className="flex-1 text-white/85">{item.name}</span>
+                            <span className="w-10 text-right font-mono tabular-nums text-muted-foreground">{item.qty}</span>
+                            <span className="w-20 text-right font-mono tabular-nums">{item.total}</span>
+                        </li>
+                    ))}
+                </ul>
+
+                {/* Total */}
+                <div className="flex items-center justify-between gap-4 border-t border-white/[0.06] bg-white/[0.02] px-4 py-4">
+                    <div>
+                        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">Total</p>
+                        <p className="font-mono text-2xl font-semibold tabular-nums tracking-tight">$ 48.060</p>
+                    </div>
+                    <span className="rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-black shadow-[0_8px_30px_-8px_rgba(139,92,246,0.8)]">
+                        Cobrar
+                    </span>
                 </div>
             </div>
-        </div>
-    );
-}
 
-/** Video propio: muestra el primer cuadro con el botón de play y arranca con controles al hacer clic. */
-function VideoFile({ src }: { src: string }) {
-    const ref = useRef<HTMLVideoElement>(null);
-    const [started, setStarted] = useState(false);
-
-    const play = () => {
-        const video = ref.current;
-        if (!video) return;
-        setStarted(true);
-        video.currentTime = 0; // la portada está en el segundo 3; el video arranca desde el principio
-        void video.play();
-    };
-
-    return (
-        <>
-            <video
-                ref={ref}
-                // #t=3 hace que el navegador pinte ese cuadro (la placa del título) como portada
-                src={`${src}#t=3`}
-                preload="metadata"
-                playsInline
-                controls={started}
-                onPlay={() => setStarted(true)}
-                className="absolute inset-0 h-full w-full bg-black object-contain"
-            />
-            {!started && (
-                <button
-                    type="button"
-                    onClick={play}
-                    aria-label="Reproducir el video demo de Stocka"
-                    className="group absolute inset-0 grid place-items-center bg-black/35 transition-colors hover:bg-black/20"
-                >
-                    <span className="relative grid h-20 w-20 place-items-center rounded-full bg-white text-black shadow-[0_8px_40px_-8px_rgba(139,92,246,0.8)] transition-transform group-hover:scale-105">
-                        <span className="absolute inset-0 animate-pulse-ring rounded-full bg-white/30" aria-hidden />
-                        <Play className="relative ml-1 h-8 w-8 fill-black" />
+            {/* Tarjeta de arqueo ciego */}
+            <motion.div
+                initial={{ opacity: 0, y: 20, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ duration: 0.7, delay: 1.1, ease }}
+                className="absolute bottom-0 right-3 w-[300px] rounded-2xl border border-white/10 bg-surface-2/95 p-4 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] backdrop-blur sm:-right-6 sm:w-[320px]"
+            >
+                <div className="flex items-center justify-between gap-2">
+                    <span className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">Cierre de turno</span>
+                    <span className="flex items-center gap-1 whitespace-nowrap rounded-full bg-rose-500/15 px-2 py-0.5 font-mono text-[11px] tabular-nums text-rose-400">
+                        <ShieldAlert className="h-3 w-3" />
+                        Faltante −$ 10.000
                     </span>
-                </button>
-            )}
-        </>
+                </div>
+                <p className="mt-3 text-[13px] leading-relaxed text-white/75">
+                    <span className="font-semibold text-foreground">Arqueo ciego:</span> el cajero cuenta el efectivo del cajón sin ver el monto esperado.
+                </p>
+            </motion.div>
+        </div>
     );
 }

@@ -10,35 +10,54 @@ export const site = {
     whatsappMessage: "¡Hola Axeliron! Vi su web y quiero mi landing de USD 349. ¿Me cuentan cómo empezamos?",
     calendlyUrl: "https://calendly.com/axeliron/reunion-axeliron-team",
     email: "hola@axeliron.com",
-    // Stocka, el ERP con IA (página principal /)
+    // Stocka, ERP y punto de venta para comercios multi-sucursal (página principal /)
     stocka: {
         // Video demo: un archivo propio en /public (.mp4/.webm) o una URL de embed
         // (YouTube: https://www.youtube.com/embed/ID, Loom, Vimeo…).
         // Mientras esté vacío se muestra el espacio reservado "Video demo".
         demoVideoUrl: "/videos/stocka.mp4",
-        whatsappMessage: "¡Hola Axeliron! Vi su web y me interesa Stocka, el ERP con IA. ¿Me cuentan los planes?",
-        // Planes de contratación. price: número en USD por mes, o null para mostrar "Consultar".
+        whatsappMessage: "¡Hola Axeliron! Vi su web y me interesa Stocka, el ERP y punto de venta. ¿Me cuentan los planes?",
+        // A dónde llevan los botones "Probar 14 días gratis". Por ahora a la agenda;
+        // cuando haya alta directa, poné la URL de registro del panel (ej. https://admin.stocka.com/register).
+        trialUrl: "#agendar",
+        // Planes: se paga por sucursal. monthly/annual en US$ por mes (annual = precio mensual pagando por año).
+        // null = "A convenir". credits = créditos mensuales de Stocky (IA).
         plans: [
             {
-                name: "Inicial",
-                description: "Para ordenar tu negocio desde el día uno.",
-                price: null as number | null,
+                name: "Starter",
+                branches: "1 sucursal",
+                monthly: 39 as number | null,
+                annual: 32 as number | null,
+                credits: "100",
                 featured: false,
-                features: ["1 sucursal", "Hasta 2 usuarios", "Stock, ventas y caja", "Asistente IA"],
+                profile: "Negocio barrial o ferretería de mostrador único que digitaliza ventas, stock e IA operativa.",
             },
             {
-                name: "Pyme",
-                description: "Para equipos que venden todos los días.",
-                price: null as number | null,
+                name: "Pro",
+                branches: "Hasta 3 sucursales",
+                monthly: 95 as number | null,
+                annual: 79 as number | null,
+                credits: "250",
                 featured: true,
-                features: ["Hasta 3 sucursales", "Hasta 10 usuarios", "Todos los módulos", "IA con alertas y predicciones", "Soporte prioritario"],
+                profile: "Local comercial con depósito o negocio con hasta 3 sucursales. Control formal de compras y egresos.",
             },
             {
-                name: "Empresa",
-                description: "Para operaciones grandes o a medida.",
-                price: null as number | null,
+                name: "Ultra",
+                branches: "Hasta 10 sucursales",
+                monthly: 199 as number | null,
+                annual: 165 as number | null,
+                credits: "500",
                 featured: false,
-                features: ["Sucursales y usuarios ilimitados", "Integraciones a medida", "Onboarding dedicado"],
+                profile: "Cadenas medianas o distribuidoras con mandos medios, auditoría estricta y roles específicos.",
+            },
+            {
+                name: "Enterprise",
+                branches: "+10 sucursales",
+                monthly: null as number | null,
+                annual: null as number | null,
+                credits: "1.500+",
+                featured: false,
+                profile: "Grandes redes comerciales o franquicias. Contratación asistida mediante contacto comercial.",
             },
         ],
     },
