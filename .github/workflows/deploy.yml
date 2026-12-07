@@ -39,7 +39,13 @@ jobs:
 
       - run: npm ci
 
+      # Variables públicas del sitio (GitHub → Settings → Secrets and variables → Actions → Variables).
+      # Sin definir quedan vacías: GTM no se carga y el CTA de prueba lleva a la agenda.
       - run: npm run build
+        env:
+          NEXT_PUBLIC_GTM_ID: ${{ vars.NEXT_PUBLIC_GTM_ID }}
+          NEXT_PUBLIC_APP_REGISTER_URL: ${{ vars.NEXT_PUBLIC_APP_REGISTER_URL }}
+          NEXT_PUBLIC_WAITLIST_ENDPOINT: ${{ vars.NEXT_PUBLIC_WAITLIST_ENDPOINT }}
 
       # Historia lineal en `deploy` (sin force-push) para que DonWeb pueda hacer `git pull` sin conflictos
       - name: Publicar el sitio en la rama deploy

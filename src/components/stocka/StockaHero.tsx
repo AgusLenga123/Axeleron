@@ -1,12 +1,22 @@
-"use client";
-
-import { motion } from "framer-motion";
+import type { CSSProperties } from "react";
 import { Check, ScanLine, ShieldAlert } from "lucide-react";
-import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { CtaButton, Serif } from "@/components/landing/ui";
+import { TrialCta } from "@/components/stocka/TrialCta";
 
-const ease = [0.22, 1, 0.36, 1] as const;
+/**
+ * Entrada animada en CSS (clase .hero-anim de globals.css), con los mismos tiempos que tenía con
+ * framer-motion. Al no depender del JavaScript, el texto se pinta con el HTML y no demora el LCP.
+ */
+function enter(delay: number, duration: number, opts: { name?: string; y?: number; ease?: string } = {}): CSSProperties {
+    return {
+        animationName: opts.name ?? "hero-rise",
+        animationDuration: `${duration}s`,
+        animationDelay: `${delay}s`,
+        ...(opts.ease ? { animationTimingFunction: opts.ease } : {}),
+        ...(opts.y !== undefined ? { "--hero-y": `${opts.y}px` } : {}),
+    } as CSSProperties;
+}
 
 const perks = ["14 días gratis", "Sin tarjeta", "Todas las funcionalidades", "Hasta 3 sucursales"];
 
@@ -20,12 +30,10 @@ export function StockaHero() {
             <div className="container relative mx-auto px-4">
                 <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
                     <div className="text-center lg:text-left">
-                        <motion.a
+                        <a
                             href="#demo"
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, ease }}
-                            className="group inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pl-2 pr-4 text-[13px] text-muted-foreground backdrop-blur transition-colors hover:border-white/20"
+                            style={enter(0, 0.6, { y: 10 })}
+                            className="hero-anim group inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pl-2 pr-4 text-[13px] text-muted-foreground backdrop-blur transition-colors hover:border-white/20"
                         >
                             <span className="relative flex h-5 items-center gap-1.5 rounded-full bg-lime/15 px-2 font-mono text-[10px] uppercase tracking-wider text-lime">
                                 <span className="relative flex h-1.5 w-1.5">
@@ -36,50 +44,48 @@ export function StockaHero() {
                             </span>
                             <span>ERP y punto de venta para comercios</span>
                             <span className="text-foreground transition-transform group-hover:translate-x-0.5">→</span>
-                        </motion.a>
+                        </a>
 
-                        <motion.h1
-                            initial={{ opacity: 0, y: 24, filter: "blur(10px)" }}
-                            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                            transition={{ duration: 0.9, delay: 0.1, ease }}
-                            className="mt-7 text-balance text-[48px] font-semibold leading-[0.98] tracking-[-0.045em] sm:text-7xl md:text-[84px]"
+                        {/* H1 para buscadores; "Cajas a prueba de fraude." conserva el tamaño de titular como frase destacada. */}
+                        <h1
+                            style={enter(0.05, 0.8)}
+                            className="hero-anim mx-auto mt-7 max-w-xl text-balance text-lg font-medium leading-snug tracking-tight text-foreground/85 md:text-xl lg:mx-0"
+                        >
+                            Sistema de stock y punto de venta para ferreterías y distribuidoras
+                        </h1>
+
+                        <p
+                            style={enter(0.1, 0.9, { name: "hero-blur" })}
+                            className="hero-anim mt-4 text-balance text-[48px] font-semibold leading-[0.98] tracking-[-0.045em] sm:text-7xl md:text-[84px]"
                         >
                             Cajas a <Serif className="text-brand pr-2">prueba</Serif>
                             <br className="hidden sm:block" /> de fraude.
-                        </motion.h1>
+                        </p>
 
-                        <motion.p
-                            initial={{ opacity: 0, y: 16 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.8, delay: 0.25, ease }}
-                            className="mx-auto mt-7 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground md:text-xl lg:mx-0"
+                        <p
+                            style={enter(0.25, 0.8)}
+                            className="hero-anim mx-auto mt-7 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground md:text-xl lg:mx-0"
                         >
                             Stocka es el ERP para ferreterías, distribuidoras y cadenas de locales:{" "}
                             <span className="font-medium text-foreground">
                                 stock separado por sucursal, precios flexibles y auditoría que nadie puede borrar
                             </span>
                             .
-                        </motion.p>
+                        </p>
 
-                        <motion.div
-                            initial={{ opacity: 0, y: 16 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.8, delay: 0.35, ease }}
-                            className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start"
+                        <div
+                            style={enter(0.35, 0.8)}
+                            className="hero-anim mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start"
                         >
-                            <CtaButton href={site.stocka.trialUrl} className="h-14 w-full px-8 text-base sm:w-auto">
-                                Probar 14 días gratis
-                            </CtaButton>
+                            <TrialCta ubicacion="hero" className="h-14 w-full px-8 text-base sm:w-auto" />
                             <CtaButton href="#planes" variant="ghost" arrow={false} className="h-14 w-full px-8 text-base sm:w-auto">
                                 Ver planes
                             </CtaButton>
-                        </motion.div>
+                        </div>
 
-                        <motion.ul
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ duration: 0.8, delay: 0.5 }}
-                            className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground lg:justify-start"
+                        <ul
+                            style={enter(0.5, 0.8, { y: 0, ease: "ease-out" })}
+                            className="hero-anim mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground lg:justify-start"
                         >
                             {perks.map((text) => (
                                 <li key={text} className="flex items-center gap-2">
@@ -87,18 +93,15 @@ export function StockaHero() {
                                     {text}
                                 </li>
                             ))}
-                        </motion.ul>
+                        </ul>
                     </div>
 
-                    <motion.div
-                        initial={{ opacity: 0, y: 50, rotateX: 14 }}
-                        animate={{ opacity: 1, y: 0, rotateX: 0 }}
-                        transition={{ duration: 1.2, delay: 0.4, ease }}
-                        style={{ transformPerspective: 1600 }}
-                        className="mx-auto w-full max-w-lg lg:max-w-none"
+                    <div
+                        style={enter(0.4, 1.2, { name: "hero-tilt" })}
+                        className="hero-anim mx-auto w-full max-w-lg lg:max-w-none"
                     >
                         <PosMockup />
-                    </motion.div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -174,11 +177,9 @@ function PosMockup() {
             </div>
 
             {/* Tarjeta de arqueo ciego */}
-            <motion.div
-                initial={{ opacity: 0, y: 20, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 0.7, delay: 1.1, ease }}
-                className="absolute bottom-0 right-3 w-[300px] rounded-2xl border border-white/10 bg-surface-2/95 p-4 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] backdrop-blur sm:-right-6 sm:w-[320px]"
+            <div
+                style={enter(1.1, 0.7, { name: "hero-pop" })}
+                className="hero-anim absolute bottom-0 right-3 w-[300px] rounded-2xl border border-white/10 bg-surface-2/95 p-4 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] backdrop-blur sm:-right-6 sm:w-[320px]"
             >
                 <div className="flex items-center justify-between gap-2">
                     <span className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">Cierre de turno</span>
@@ -190,7 +191,7 @@ function PosMockup() {
                 <p className="mt-3 text-[13px] leading-relaxed text-white/75">
                     <span className="font-semibold text-foreground">Arqueo ciego:</span> el cajero cuenta el efectivo del cajón sin ver el monto esperado.
                 </p>
-            </motion.div>
+            </div>
         </div>
     );
 }

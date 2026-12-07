@@ -157,7 +157,28 @@ body {
   background: var(--violet);
 }
 
+/* Entrada del hero de Stocka. Es CSS (no framer-motion) para que el texto se pinte con el primer
+   render del HTML, sin esperar a que cargue el JavaScript: así no se demora el LCP. */
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(var(--hero-y, 16px)); }
+}
+@keyframes hero-blur {
+  from { opacity: 0; transform: translateY(24px); filter: blur(10px); }
+}
+@keyframes hero-tilt {
+  from { opacity: 0; transform: perspective(1600px) translateY(50px) rotateX(14deg); }
+}
+@keyframes hero-pop {
+  from { opacity: 0; transform: translateY(20px) scale(0.96); }
+}
+.hero-anim {
+  animation: hero-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .hero-anim {
+    animation: none !important;
+  }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

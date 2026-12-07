@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus } from "lucide-react";
+import { track } from "@/lib/analytics";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { Reveal, SectionHeading, Serif } from "./ui";
@@ -46,7 +47,10 @@ export function FAQ({ faqs = defaultFaqs }: { faqs?: { q: string; a: string }[] 
                         <Reveal key={faq.q} delay={i * 0.04}>
                             <button
                                 className="flex w-full items-center justify-between gap-6 py-6 text-left"
-                                onClick={() => setOpen(open === i ? null : i)}
+                                onClick={() => {
+                                    if (open !== i) track("faq_open", { pregunta: faq.q });
+                                    setOpen(open === i ? null : i);
+                                }}
                                 aria-expanded={open === i}
                             >
                                 <span className="text-lg font-medium tracking-tight">{faq.q}</span>

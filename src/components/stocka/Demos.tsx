@@ -148,7 +148,7 @@ function DemoVideo() {
 
                 <div className="relative aspect-video">
                     {isFile ? (
-                        <VideoPlayer src={url} title="Video demo de Stocka" />
+                        <VideoPlayer src={url} posterImage={site.stocka.demoVideoPoster} title="Video demo de Stocka" />
                     ) : url ? (
                         <iframe
                             src={url}

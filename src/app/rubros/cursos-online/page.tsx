@@ -1,21 +1,18 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { CreditCard, Gauge, Gift, ListChecks, MousePointerClick, PlayCircle, Target, Timer, TrendingDown, Users, VideoOff } from "lucide-react";
 import { site } from "@/lib/site";
 import { RubroTemplate, type RubroConfig } from "@/components/rubros/RubroTemplate";
 import { CourseLanding } from "@/components/rubros/cursos-online/CourseLanding";
 import { CourseCalculator } from "@/components/rubros/cursos-online/CourseCalculator";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/rubros/cursos-online/",
   title: "Landing para cursos online — Más inscriptos en cada lanzamiento | Axeliron",
-  description:
-    "Página de venta para cursos, programas e infoproductos: urgencia real, temario, testimonios y checkout. Online en 7 días por USD 349.",
-  openGraph: {
-    title: "Landing para cursos online — Axeliron",
-    description: "Más inscriptos en cada lanzamiento. Online en 7 días por USD 349.",
-    type: "website",
-    locale: "es_AR",
-  },
-};
+  description: "Página de venta para cursos, programas e infoproductos: urgencia real, temario, testimonios y checkout. Online en 7 días por USD 349.",
+  ogTitle: "Landing para cursos online — Axeliron",
+  ogDescription: "Más inscriptos en cada lanzamiento. Online en 7 días por USD 349.",
+});
 
 const config: RubroConfig = {
   eyebrow: "Landing para cursos online",

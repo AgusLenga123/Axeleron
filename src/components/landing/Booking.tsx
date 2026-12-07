@@ -5,7 +5,8 @@ import { CalendarDays, Loader2, Mail } from "lucide-react";
 import { site } from "@/lib/site";
 import { Eyebrow, Reveal, Serif } from "./ui";
 
-const calendlySrc = `${site.calendlyUrl}?hide_gdpr_banner=1&background_color=0e0e13&text_color=f5f5f7&primary_color=8b5cf6`;
+// embed_domain + embed_type hacen que Calendly avise por postMessage cuando se agenda (evento calendly_booked).
+const calendlySrc = `${site.calendlyUrl}?hide_gdpr_banner=1&background_color=0e0e13&text_color=f5f5f7&primary_color=8b5cf6&embed_type=Inline&embed_domain=${new URL(site.url).host}`;
 
 const defaultAgenda = [
     "Entendemos tu negocio y a tu cliente ideal",

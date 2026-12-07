@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Maximize, Minimize, Pause, Play, RotateCcw, RotateCw, Volume1, Volume2, VolumeX } from "lucide-react";
+import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 const speeds = [1, 1.25, 1.5, 2];
@@ -133,7 +134,19 @@ function IconButton({ label, onClick, children, className }: { label: string; on
  * Reproductor de video con controles propios: barra de progreso con vista previa del tiempo,
  * saltos de 10 s, volumen, velocidad y pantalla completa. Atajos: espacio/K, ←/→, M, F.
  */
-export function VideoPlayer({ src, poster = 3, title }: { src: string; poster?: number; title: string }) {
+export function VideoPlayer({
+    src,
+    poster = 3,
+    posterImage,
+    title,
+}: {
+    src: string;
+    /** Segundo desde el que arranca el video. */
+    poster?: number;
+    /** Imagen de portada antes del play. */
+    posterImage?: string;
+    title: string;
+}) {
     const containerRef = useRef<HTMLDivElement>(null);
     const videoRef = useRef<HTMLVideoElement>(null);
     const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -286,11 +299,13 @@ export function VideoPlayer({ src, poster = 3, title }: { src: string; poster?: 
                 ref={videoRef}
                 // #t=N hace que el navegador pinte ese cuadro como portada
                 src={`${src}#t=${poster}`}
+                poster={posterImage}
                 preload="metadata"
                 playsInline
                 onClick={togglePlay}
                 onDoubleClick={toggleFullscreen}
                 onPlay={() => {
+                    if (!started) track("video_play", { video: title });
                     setStarted(true);
                     setPlaying(true);
                 }}

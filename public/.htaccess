@@ -4,5 +4,36 @@ RewriteCond %{HTTPS} off
 RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+# Precarga de páginas de Next (static export): el navegador pide los segmentos con puntos
+# (__next.landings.__PAGE__.txt) y el build los guarda en carpetas (__next.landings/__PAGE__.txt).
+# Si el archivo con puntos no existe, se sirve el de la carpeta. Cubre hasta 4 niveles.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.*?)(__next\.[^./]+)\.([^./]+)\.([^./]+)\.([^./]+)\.txt$ $1$2/$3/$4/$5.txt [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.*?)(__next\.[^./]+)\.([^./]+)\.([^./]+)\.txt$ $1$2/$3/$4.txt [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.*?)(__next\.[^./]+)\.([^./]+)\.txt$ $1$2/$3.txt [L]
+
+# Caché: los archivos de /_next/static/ llevan un hash en el nombre (cambian de nombre en cada
+# build que los modifica), así que pueden guardarse un año. El HTML y la precarga se revalidan
+# siempre, para que cada deploy se vea al instante. Imágenes y videos de /public: 7 días.
+<IfModule mod_headers.c>
+    <IfModule mod_setenvif.c>
+        SetEnvIf Request_URI "^/_next/static/" NEXT_STATIC
+        Header set Cache-Control "public, max-age=31536000, immutable" env=NEXT_STATIC
+    </IfModule>
+    <FilesMatch "\.(html|txt)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+    <FilesMatch "\.(png|jpe?g|webp|avif|gif|svg|ico|mp4|webm|woff2?)$">
+        Header set Cache-Control "public, max-age=604800" env=!NEXT_STATIC
+    </FilesMatch>
+</IfModule>
+
 # Página 404 del sitio estático
 ErrorDocument 404 /404.html
+
+# La imagen Open Graph se exporta sin extensión (opengraph-image-xxxx): servirla como PNG
+<FilesMatch "^opengraph-image">
+    ForceType image/png
+</FilesMatch>

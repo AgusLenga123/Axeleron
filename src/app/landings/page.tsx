@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { Hero } from "@/components/landing/Hero";
 import { Marquee } from "@/components/landing/Marquee";
@@ -10,17 +11,13 @@ import { Booking } from "@/components/landing/Booking";
 import { FAQ } from "@/components/landing/FAQ";
 import { FinalCTA, StickyCTA } from "@/components/landing/FinalCTA";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/landings/",
   title: `Landings que venden, online en ${site.deliveryDays} días por USD ${site.price} | Axeliron`,
   description: `Diseño, copy y desarrollo de landing pages de alta conversión. Lista en ${site.deliveryDays} días hábiles, USD ${site.price} pago único y garantía de satisfacción.`,
-  keywords: "landing page, landing page barata, alta conversión, diseño web, leads, landing en 7 días, coaches, clínicas, pymes",
-  openGraph: {
-    title: `Axeliron — Tu landing que vende, online en ${site.deliveryDays} días`,
-    description: `Landing pages de alta conversión por USD ${site.price}. Diseño + copy + desarrollo en ${site.deliveryDays} días hábiles.`,
-    type: "website",
-    locale: "es_AR",
-  },
-};
+  ogTitle: `Axeliron — Tu landing que vende, online en ${site.deliveryDays} días`,
+  ogDescription: `Landing pages de alta conversión por USD ${site.price}. Diseño + copy + desarrollo en ${site.deliveryDays} días hábiles.`,
+});
 
 export default function LandingsPage() {
   return (

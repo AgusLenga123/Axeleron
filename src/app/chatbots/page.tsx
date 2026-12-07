@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { Serif } from "@/components/landing/ui";
 import { Marquee } from "@/components/landing/Marquee";
@@ -9,18 +10,13 @@ import { ChatHero } from "@/components/chatbots/ChatHero";
 import { ChatUseCases, ChatProcess, ChatPricing } from "@/components/chatbots/ChatSections";
 import { CallFinalCTA } from "@/components/callbots/CallFinalCTA";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/chatbots/",
   title: "Chatbots con IA — Asistentes que responden, agendan y venden 24/7 | Axeliron",
-  description:
-    "Chatbots con inteligencia artificial para WhatsApp, Instagram y tu web: atención 24/7, ventas, turnos y soporte. Integrados a tu agenda, stock y CRM.",
-  keywords: "chatbot, chatbot con IA, chatbot WhatsApp, asistente virtual, inteligencia artificial, atención al cliente, Instagram, Argentina",
-  openGraph: {
-    title: "Chatbots con IA — Axeliron",
-    description: "Asistentes con IA que responden, agendan y venden 24/7 en WhatsApp, Instagram y tu web.",
-    type: "website",
-    locale: "es_AR",
-  },
-};
+  description: "Chatbots con inteligencia artificial para WhatsApp, Instagram y tu web: atención 24/7, ventas, turnos y soporte. Integrados a tu agenda, stock y CRM.",
+  ogTitle: "Chatbots con IA — Axeliron",
+  ogDescription: "Asistentes con IA que responden, agendan y venden 24/7 en WhatsApp, Instagram y tu web.",
+});
 
 const marqueeItems = [
   "Ventas por WhatsApp",

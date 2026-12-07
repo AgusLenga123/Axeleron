@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mail } from "lucide-react";
 import { site } from "@/lib/site";
+import { stockaPagePath, stockaPages } from "@/content/stocka-pages";
 import { Logo } from "./Navbar";
 
 export function Footer() {
@@ -21,6 +22,13 @@ export function Footer() {
                         <li><Link href="/#funciones" className="hover:text-foreground">Funciones</Link></li>
                         <li><Link href="/#planes" className="hover:text-foreground">Planes</Link></li>
                         <li><Link href="/#faq" className="hover:text-foreground">FAQ</Link></li>
+                        {stockaPages.map((p) => (
+                            <li key={p.slug}>
+                                <Link href={stockaPagePath(p.slug)} className="hover:text-foreground">
+                                    {p.navLabel}
+                                </Link>
+                            </li>
+                        ))}
                     </ul>
                     <ul className="space-y-2.5 text-muted-foreground">
                         <li className="pb-1 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground">Landings</li>

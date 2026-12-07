@@ -1,21 +1,18 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { BarChart3, Building2, CreditCard, Gauge, Globe, HelpCircle, LayoutDashboard, Megaphone, MousePointerClick, Rocket, Sparkles } from "lucide-react";
 import { site } from "@/lib/site";
 import { RubroTemplate, type RubroConfig } from "@/components/rubros/RubroTemplate";
 import { SaasLanding } from "@/components/rubros/saas/SaasLanding";
 import { SaasCalculator } from "@/components/rubros/saas/SaasCalculator";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/rubros/saas/",
   title: "Landing para SaaS — Más pruebas gratis, más MRR | Axeliron",
-  description:
-    "Landing para productos SaaS: propuesta de valor clara, producto en acción, registro en un paso y precios que convierten. Online en 7 días por USD 349.",
-  openGraph: {
-    title: "Landing para SaaS — Axeliron",
-    description: "Más pruebas gratis, más MRR. Online en 7 días por USD 349.",
-    type: "website",
-    locale: "es_AR",
-  },
-};
+  description: "Landing para productos SaaS: propuesta de valor clara, producto en acción, registro en un paso y precios que convierten. Online en 7 días por USD 349.",
+  ogTitle: "Landing para SaaS — Axeliron",
+  ogDescription: "Más pruebas gratis, más MRR. Online en 7 días por USD 349.",
+});
 
 const config: RubroConfig = {
   eyebrow: "Landing para SaaS",

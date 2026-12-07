@@ -1,21 +1,18 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { CalendarCheck, Gauge, HeartHandshake, HelpCircle, ListChecks, Lock, MessagesSquare, Search, UserRound, UserX } from "lucide-react";
 import { site } from "@/lib/site";
 import { RubroTemplate, type RubroConfig } from "@/components/rubros/RubroTemplate";
 import { PsychLanding } from "@/components/rubros/psicologia/PsychLanding";
 import { PsychCalculator } from "@/components/rubros/psicologia/PsychCalculator";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/rubros/psicologia/",
   title: "Web para psicólogos — Tu agenda llena, con los pacientes indicados | Axeliron",
-  description:
-    "Web profesional para psicólogas y psicólogos: transmite confianza, explica tu enfoque y permite reservar turnos. Online en 7 días por USD 349.",
-  openGraph: {
-    title: "Web para psicólogos — Axeliron",
-    description: "Tu agenda llena, con los pacientes indicados. Online en 7 días por USD 349.",
-    type: "website",
-    locale: "es_AR",
-  },
-};
+  description: "Web profesional para psicólogas y psicólogos: transmite confianza, explica tu enfoque y permite reservar turnos. Online en 7 días por USD 349.",
+  ogTitle: "Web para psicólogos — Axeliron",
+  ogDescription: "Tu agenda llena, con los pacientes indicados. Online en 7 días por USD 349.",
+});
 
 const config: RubroConfig = {
   eyebrow: "Web para psicólogos",

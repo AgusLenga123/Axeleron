@@ -1,6 +1,7 @@
 // Datos del negocio en un solo lugar: cambiá acá y se actualiza toda la landing.
 export const site = {
     name: "Axeliron",
+    url: "https://axeliron.com",
     price: 349,
     marketPrice: 1200,
     deliveryDays: 7,
@@ -16,10 +17,10 @@ export const site = {
         // (YouTube: https://www.youtube.com/embed/ID, Loom, Vimeo…).
         // Mientras esté vacío se muestra el espacio reservado "Video demo".
         demoVideoUrl: "/videos/stocka.mp4",
+        // Portada del video (cuadro del producto) que se ve antes de darle play.
+        demoVideoPoster: "/videos/stocka-poster.jpg",
         whatsappMessage: "¡Hola Axeliron! Vi su web y me interesa Stocka, el ERP y punto de venta. ¿Me cuentan los planes?",
-        // A dónde llevan los botones "Probar 14 días gratis". Por ahora a la agenda;
-        // cuando haya alta directa, poné la URL de registro del panel (ej. https://admin.stocka.com/register).
-        trialUrl: "#agendar",
+        // El destino del botón de prueba gratis sale de NEXT_PUBLIC_APP_REGISTER_URL (ver src/lib/trial.ts).
         // Planes: se paga por sucursal. monthly/annual en US$ por mes (annual = precio mensual pagando por año).
         // null = "A convenir". credits = créditos mensuales de Stocky (IA).
         plans: [

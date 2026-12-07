@@ -1,21 +1,18 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Award, ClipboardList, Gauge, Images, MapPin, MessageCircle, Search, Store, Target, UserX, Wallet } from "lucide-react";
 import { site } from "@/lib/site";
 import { RubroTemplate, type RubroConfig } from "@/components/rubros/RubroTemplate";
 import { RealEstateLanding } from "@/components/rubros/inmobiliaria/RealEstateLanding";
 import { RealEstateCalculator } from "@/components/rubros/inmobiliaria/RealEstateCalculator";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/rubros/inmobiliaria/",
   title: "Web para inmobiliarias — Más captaciones, más operaciones | Axeliron",
-  description:
-    "Web para inmobiliarias con buscador de propiedades, fichas que venden y formulario de tasación para captar propietarios. Online en 7 días por USD 349.",
-  openGraph: {
-    title: "Web para inmobiliarias — Axeliron",
-    description: "Más captaciones, más operaciones. Online en 7 días por USD 349.",
-    type: "website",
-    locale: "es_AR",
-  },
-};
+  description: "Web para inmobiliarias con buscador de propiedades, fichas que venden y formulario de tasación para captar propietarios. Online en 7 días por USD 349.",
+  ogTitle: "Web para inmobiliarias — Axeliron",
+  ogDescription: "Más captaciones, más operaciones. Online en 7 días por USD 349.",
+});
 
 const config: RubroConfig = {
   eyebrow: "Web para inmobiliarias",

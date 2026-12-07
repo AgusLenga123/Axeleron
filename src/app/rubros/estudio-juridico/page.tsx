@@ -1,21 +1,18 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Award, Clock, FileText, Gauge, Lock, Scale, Search, Star, UserX, Users } from "lucide-react";
 import { site } from "@/lib/site";
 import { RubroTemplate, type RubroConfig } from "@/components/rubros/RubroTemplate";
 import { LawLanding } from "@/components/rubros/estudio-juridico/LawLanding";
 import { LawCalculator } from "@/components/rubros/estudio-juridico/LawCalculator";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/rubros/estudio-juridico/",
   title: "Web para estudios jurídicos — Más consultas, mejores casos | Axeliron",
-  description:
-    "Web para abogados y estudios jurídicos: transmite autoridad, explica tus áreas de práctica y convierte visitas en consultas. Online en 7 días por USD 349.",
-  openGraph: {
-    title: "Web para estudios jurídicos — Axeliron",
-    description: "Más consultas, mejores casos. Online en 7 días por USD 349.",
-    type: "website",
-    locale: "es_AR",
-  },
-};
+  description: "Web para abogados y estudios jurídicos: transmite autoridad, explica tus áreas de práctica y convierte visitas en consultas. Online en 7 días por USD 349.",
+  ogTitle: "Web para estudios jurídicos — Axeliron",
+  ogDescription: "Más consultas, mejores casos. Online en 7 días por USD 349.",
+});
 
 const config: RubroConfig = {
   eyebrow: "Web para estudios jurídicos",

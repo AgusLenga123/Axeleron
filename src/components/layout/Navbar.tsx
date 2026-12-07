@@ -8,6 +8,7 @@ import { Boxes, LayoutTemplate, Menu, MessagesSquare, PhoneCall, X } from "lucid
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { CtaButton } from "@/components/landing/ui";
+import { demoHrefFor } from "@/lib/trial";
 
 type Service = "erp" | "landings" | "chatbots" | "callbots";
 
@@ -136,7 +137,7 @@ export function Navbar() {
                 </div>
 
                 <div className="hidden lg:block">
-                    <CtaButton href="#agendar" className="h-10 whitespace-nowrap px-5 text-sm">
+                    <CtaButton href={demoHrefFor(pathname)} className="h-10 whitespace-nowrap px-5 text-sm">
                         {active === "landings" ? "Agendar llamada" : "Agendar demo"}
                     </CtaButton>
                 </div>
@@ -173,7 +174,7 @@ export function Navbar() {
                             </Link>
                         ))}
                         <div onClick={() => setIsOpen(false)} className="p-1 pt-2">
-                            <CtaButton href="#agendar" className="w-full">
+                            <CtaButton href={demoHrefFor(pathname)} className="w-full">
                                 {active === "landings" ? "Agendar llamada gratis" : "Agendar demo gratis"}
                             </CtaButton>
                         </div>

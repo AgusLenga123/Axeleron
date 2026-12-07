@@ -1,21 +1,18 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { AtSign, CreditCard, Gauge, Link2, MessageCircle, MessagesSquare, ShieldCheck, Target, TrendingDown, Trophy } from "lucide-react";
 import { site } from "@/lib/site";
 import { RubroTemplate, type RubroConfig } from "@/components/rubros/RubroTemplate";
 import { CoachLanding } from "@/components/rubros/coach-fitness/CoachLanding";
 import { CoachCalculator } from "@/components/rubros/coach-fitness/CoachCalculator";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/rubros/coach-fitness/",
   title: "Landing para coaches fitness — Más alumnos, menos DMs | Axeliron",
-  description:
-    "Web para coaches y entrenadores que convierte seguidores en alumnos: tu método, resultados, planes y WhatsApp. Online en 7 días por USD 349.",
-  openGraph: {
-    title: "Landing para coaches fitness — Axeliron",
-    description: "Más alumnos, menos DMs. Online en 7 días por USD 349.",
-    type: "website",
-    locale: "es_AR",
-  },
-};
+  description: "Web para coaches y entrenadores que convierte seguidores en alumnos: tu método, resultados, planes y WhatsApp. Online en 7 días por USD 349.",
+  ogTitle: "Landing para coaches fitness — Axeliron",
+  ogDescription: "Más alumnos, menos DMs. Online en 7 días por USD 349.",
+});
 
 const config: RubroConfig = {
   eyebrow: "Landing para coaches fitness",

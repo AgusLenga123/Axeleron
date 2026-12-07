@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { Serif } from "@/components/landing/ui";
 import { Marquee } from "@/components/landing/Marquee";
@@ -11,18 +12,13 @@ import { CallProcess } from "@/components/callbots/CallProcess";
 import { CallPricing } from "@/components/callbots/CallPricing";
 import { CallFinalCTA } from "@/components/callbots/CallFinalCTA";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/callbots/",
   title: "Callbots con IA — Agentes de voz que atienden, confirman y cobran 24/7 | Axeliron",
-  description:
-    "Callbots con inteligencia artificial para tu negocio: confirmación de turnos, cobranzas, calificación de leads y atención 24/7. Voz natural, integrados a tu agenda, CRM y WhatsApp.",
-  keywords: "callbot, agente de voz, IA, inteligencia artificial, cobranzas, confirmación de turnos, call center, atención telefónica, Argentina",
-  openGraph: {
-    title: "Callbots con IA — Axeliron",
-    description: "Agentes de voz con IA que atienden, confirman y cobran 24/7. Integrados a tu agenda, CRM y WhatsApp.",
-    type: "website",
-    locale: "es_AR",
-  },
-};
+  description: "Callbots con inteligencia artificial para tu negocio: confirmación de turnos, cobranzas, calificación de leads y atención 24/7. Voz natural, integrados a tu agenda, CRM y WhatsApp.",
+  ogTitle: "Callbots con IA — Axeliron",
+  ogDescription: "Agentes de voz con IA que atienden, confirman y cobran 24/7. Integrados a tu agenda, CRM y WhatsApp.",
+});
 
 const marqueeItems = [
   "Cobranzas",

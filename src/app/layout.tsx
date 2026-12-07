@@ -2,9 +2,12 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
+import { site } from "@/lib/site";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Providers } from "@/components/layout/Providers";
+import { Analytics } from "@/components/analytics/Analytics";
+import { GoogleTagManager } from "@/components/analytics/GoogleTagManager";
 
 const geist = Geist({
   subsets: ["latin"],
@@ -23,17 +26,19 @@ const instrument = Instrument_Serif({
   variable: "--font-instrument",
 });
 
+// Valores por defecto del sitio. Cada página define su title, description y canonical con pageMetadata().
 export const metadata: Metadata = {
-  title: "Stocka — ERP y punto de venta para comercios | Axeliron",
+  metadataBase: new URL(site.url),
+  title: site.name,
   description:
-    "Stocka es el ERP y punto de venta para ferreterías, distribuidoras y cadenas de locales: stock separado por sucursal, precios flexibles, cajas con arqueo ciego y auditoría que nadie puede borrar. Probalo 14 días gratis.",
-  keywords:
-    "ERP, punto de venta, POS, multi-sucursal, control de stock, arqueo ciego, ferreterías, distribuidoras, cadenas de locales, Argentina",
+    "Stocka, el ERP y punto de venta para comercios multi-sucursal, landings que venden y chatbots y callbots con IA. Por Axeliron.",
   openGraph: {
-    title: "Stocka — ERP y punto de venta para comercios",
-    description: "Cajas a prueba de fraude, stock por sucursal y auditoría que nadie puede borrar. Por Axeliron.",
+    siteName: site.name,
     type: "website",
     locale: "es_AR",
+  },
+  twitter: {
+    card: "summary_large_image",
   },
 };
 
@@ -48,10 +53,12 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="es"
+      lang="es-AR"
       className={cn("dark scroll-smooth", geist.variable, geistMono.variable, instrument.variable)}
     >
       <body className="noise min-h-screen bg-background font-sans antialiased">
+        <GoogleTagManager />
+        <Analytics />
         <Providers>
           <Navbar />
           {children}

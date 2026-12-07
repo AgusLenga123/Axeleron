@@ -20,7 +20,12 @@ export function Marquee({ items: niches = defaultNiches, label = "Rubros con los
             <div className="mask-fade-x flex overflow-hidden">
                 <div className="flex shrink-0 animate-marquee items-center gap-10 pr-10 hover:[animation-play-state:paused]">
                     {[...niches, ...niches].map((n, i) => (
-                        <span key={i} className="flex items-center gap-10 whitespace-nowrap text-lg text-white/45 md:text-xl">
+                        // La segunda copia es solo para el loop visual: los lectores de pantalla la ignoran.
+                        <span
+                            key={i}
+                            aria-hidden={i >= niches.length ? true : undefined}
+                            className="flex items-center gap-10 whitespace-nowrap text-lg text-white/50 md:text-xl"
+                        >
                             <span className={i % 3 === 1 ? "font-serif italic text-white/70" : "font-medium tracking-tight"}>{n}</span>
                             <span className="text-cyan/50">✦</span>
                         </span>

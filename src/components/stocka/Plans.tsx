@@ -4,12 +4,22 @@ import { Fragment, useState } from "react";
 import { Check, HelpCircle, Minus, Sparkles } from "lucide-react";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { track } from "@/lib/analytics";
+import { facturacionCopy, facturacionDisponible } from "@/content/facturacion";
+import { ComingSoonBadge } from "@/components/stocka/ComingSoonBadge";
+import { usePathname } from "next/navigation";
+import { demoHrefFor } from "@/lib/trial";
 import { CtaButton, Reveal, SectionHeading, Serif } from "@/components/landing/ui";
+import { TrialCta } from "@/components/stocka/TrialCta";
 
 type Billing = "monthly" | "annual";
 
-/** Celda de la comparativa: true = incluido, false = no incluido, texto = valor. */
+/** Celda de la comparativa: true = incluido, false = no incluido, "proximamente" = badge, texto = valor. */
 type Cell = boolean | string;
+
+// Facturación electrónica: badge "Próximamente" en cada plan hasta que FEATURES la marque como disponible.
+// TODO: confirmar si al lanzarse va en todos los planes o solo en algunos (hoy se muestra en los 4).
+const facturacionCell: Cell = facturacionDisponible ? true : "proximamente";
 
 const capabilities: { name: string; help: string; values: [Cell, Cell, Cell, Cell] }[] = [
     {
@@ -26,6 +36,11 @@ const capabilities: { name: string; help: string; values: [Cell, Cell, Cell, Cel
         name: "Punto de venta (POS) y emisión de tickets",
         help: "Pantalla de mostrador rápida con lector de códigos de barras, varios carritos simultáneos y emisión de Ticket X.",
         values: [true, true, true, true],
+    },
+    {
+        name: "Facturación electrónica AFIP/ARCA",
+        help: facturacionCopy.planRowHelp,
+        values: [facturacionCell, facturacionCell, facturacionCell, facturacionCell],
     },
     {
         name: "Control de inventario por producto",
@@ -101,6 +116,7 @@ const capabilities: { name: string; help: string; values: [Cell, Cell, Cell, Cel
 
 export function Plans() {
     const [billing, setBilling] = useState<Billing>("annual");
+    const demoHref = demoHrefFor(usePathname());
 
     return (
         <section id="planes" className="relative scroll-mt-24 overflow-hidden py-20 md:py-28">
@@ -130,7 +146,10 @@ export function Plans() {
                                 type="button"
                                 role="radio"
                                 aria-checked={billing === opt.id}
-                                onClick={() => setBilling(opt.id)}
+                                onClick={() => {
+                                    if (opt.id !== billing) track("plan_toggle", { periodo: opt.id === "annual" ? "anual" : "mensual" });
+                                    setBilling(opt.id);
+                                }}
                                 className={cn(
                                     "rounded-full px-5 py-2 text-sm transition-colors",
                                     billing === opt.id ? "bg-white font-medium text-black" : "text-muted-foreground hover:text-foreground"
@@ -198,14 +217,24 @@ export function Plans() {
                                     <p className="mt-5 border-t border-white/[0.06] pt-5 text-sm leading-relaxed text-muted-foreground">{plan.profile}</p>
 
                                     <div className="mt-auto pt-7">
-                                        <CtaButton
-                                            href={enterprise ? "#agendar" : site.stocka.trialUrl}
-                                            variant={plan.featured ? "primary" : "ghost"}
-                                            arrow={plan.featured}
-                                            className="h-12 w-full"
-                                        >
-                                            {enterprise ? "Contactar ventas" : "Probar 14 días gratis"}
-                                        </CtaButton>
+                                        {enterprise ? (
+                                            <CtaButton
+                                                href={demoHref}
+                                                variant={plan.featured ? "primary" : "ghost"}
+                                                arrow={plan.featured}
+                                                className="h-12 w-full"
+                                                data-ubicacion="planes_enterprise"
+                                            >
+                                                Contactar ventas
+                                            </CtaButton>
+                                        ) : (
+                                            <TrialCta
+                                                ubicacion={`planes_${plan.name.toLowerCase()}`}
+                                                variant={plan.featured ? "primary" : "ghost"}
+                                                arrow={plan.featured}
+                                                className="h-12 w-full"
+                                            />
+                                        )}
                                     </div>
                                 </div>
                             </Reveal>
@@ -230,6 +259,7 @@ export function Plans() {
 function CellValue({ value }: { value: Cell }) {
     if (value === true) return <Check className="mx-auto h-4 w-4 text-lime" strokeWidth={3} aria-label="Incluido" />;
     if (value === false) return <Minus className="mx-auto h-4 w-4 text-white/25" aria-label="No incluido" />;
+    if (value === "proximamente") return <ComingSoonBadge />;
     return <span className="text-white/85">{value}</span>;
 }
 

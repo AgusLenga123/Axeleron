@@ -1,7 +1,8 @@
 "use client";
 
-import { site } from "@/lib/site";
+import { trialMode } from "@/lib/trial";
 import { CtaButton, Reveal, Serif } from "@/components/landing/ui";
+import { TrialCta } from "@/components/stocka/TrialCta";
 
 export function StockaFinalCTA() {
     return (
@@ -11,15 +12,21 @@ export function StockaFinalCTA() {
                 <div className="bg-dots pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,#000,transparent_70%)]" />
                 <div className="relative">
                     <h2 className="mx-auto max-w-4xl text-balance text-4xl font-semibold leading-[1.02] tracking-[-0.04em] md:text-7xl">
-                        Empezá hoy <Serif className="text-brand">sin cargar tarjeta.</Serif>
+                        {trialMode === "registro" ? (
+                            <>
+                                Empezá hoy <Serif className="text-brand">sin cargar tarjeta.</Serif>
+                            </>
+                        ) : (
+                            <>
+                                Agendá tu demo y probalo <Serif className="text-brand">sin cargar tarjeta.</Serif>
+                            </>
+                        )}
                     </h2>
                     <p className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground">
                         14 días de prueba con todas las funcionalidades y hasta 3 sucursales.
                     </p>
                     <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                        <CtaButton href={site.stocka.trialUrl} className="h-14 w-full px-8 text-base sm:w-auto">
-                            Probar 14 días gratis
-                        </CtaButton>
+                        <TrialCta ubicacion="cta_final" className="h-14 w-full px-8 text-base sm:w-auto" />
                         <CtaButton href="#planes" variant="ghost" arrow={false} className="h-14 w-full px-8 text-base sm:w-auto">
                             Ver planes
                         </CtaButton>

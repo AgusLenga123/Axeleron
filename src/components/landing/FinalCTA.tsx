@@ -41,10 +41,12 @@ export function StickyCTA({
     summary,
     whatsappMessage,
     cta = "Agendar",
+    ctaHref = "#agendar",
 }: {
     summary?: React.ReactNode;
     whatsappMessage?: string;
     cta?: string;
+    ctaHref?: string;
 } = {}) {
     const waHref = whatsappMessage ? whatsappLink(whatsappMessage) : whatsappHref;
     const [visible, setVisible] = useState(false);
@@ -64,6 +66,7 @@ export function StickyCTA({
         <>
             <a
                 href={waHref}
+                data-ubicacion="whatsapp_flotante"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Escribinos por WhatsApp"
@@ -96,7 +99,7 @@ export function StickyCTA({
                                 </>
                             )}
                         </span>
-                        <a href="#agendar" className="rounded-full bg-white px-4 py-2.5 text-sm font-medium text-black">
+                        <a href={ctaHref} data-ubicacion="sticky" className="rounded-full bg-white px-4 py-2.5 text-sm font-medium text-black">
                             {cta}
                         </a>
                     </motion.div>

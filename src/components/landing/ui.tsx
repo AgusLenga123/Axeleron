@@ -78,6 +78,7 @@ export function CtaButton({
     className,
     arrow = true,
     external,
+    ...rest
 }: {
     href: string;
     children: React.ReactNode;
@@ -85,9 +86,11 @@ export function CtaButton({
     className?: string;
     arrow?: boolean;
     external?: boolean;
-}) {
+    ref?: React.Ref<HTMLAnchorElement>;
+} & Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "className" | "children" | "target" | "rel">) {
     return (
         <a
+            {...rest}
             href={href}
             target={external ? "_blank" : undefined}
             rel={external ? "noopener noreferrer" : undefined}

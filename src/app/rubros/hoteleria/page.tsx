@@ -1,21 +1,18 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { BadgePercent, CalendarSearch, Contact, Gauge, Images, MapPin, Search, Star, Store, Target } from "lucide-react";
 import { site } from "@/lib/site";
 import { RubroTemplate, type RubroConfig } from "@/components/rubros/RubroTemplate";
 import { HotelLanding } from "@/components/rubros/hoteleria/HotelLanding";
 import { SavingsCalculator } from "@/components/rubros/hoteleria/SavingsCalculator";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/rubros/hoteleria/",
   title: "Landing para hoteles — Más reservas directas, cero comisiones | Axeliron",
-  description:
-    "Web para hoteles que convierte visitas en reservas directas. Buscador de disponibilidad, WhatsApp, opiniones y SEO local. Online en 7 días por USD 349.",
-  openGraph: {
-    title: "Landing para hoteles — Axeliron",
-    description: "Más reservas directas, cero comisiones. Online en 7 días por USD 349.",
-    type: "website",
-    locale: "es_AR",
-  },
-};
+  description: "Web para hoteles que convierte visitas en reservas directas. Buscador de disponibilidad, WhatsApp, opiniones y SEO local. Online en 7 días por USD 349.",
+  ogTitle: "Landing para hoteles — Axeliron",
+  ogDescription: "Más reservas directas, cero comisiones. Online en 7 días por USD 349.",
+});
 
 const config: RubroConfig = {
   eyebrow: "Landing para hoteles",

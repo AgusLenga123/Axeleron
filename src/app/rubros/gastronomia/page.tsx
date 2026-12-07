@@ -1,21 +1,18 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { BookOpen, CalendarCheck, Gauge, Instagram, MapPin, Percent, Search, ShoppingBag, Star, Store, Users } from "lucide-react";
 import { site } from "@/lib/site";
 import { RubroTemplate, type RubroConfig } from "@/components/rubros/RubroTemplate";
 import { CafeLanding } from "@/components/rubros/gastronomia/CafeLanding";
 import { CafeCalculator } from "@/components/rubros/gastronomia/CafeCalculator";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/rubros/gastronomia/",
   title: "Web para cafeterías y restaurantes — Mesas llenas, pedidos sin comisiones | Axeliron",
-  description:
-    "Web para gastronomía: carta online, reservas y pedidos directos por WhatsApp sin comisiones de apps. Online en 7 días por USD 349.",
-  openGraph: {
-    title: "Web para cafeterías y restaurantes — Axeliron",
-    description: "Mesas llenas, pedidos sin comisiones. Online en 7 días por USD 349.",
-    type: "website",
-    locale: "es_AR",
-  },
-};
+  description: "Web para gastronomía: carta online, reservas y pedidos directos por WhatsApp sin comisiones de apps. Online en 7 días por USD 349.",
+  ogTitle: "Web para cafeterías y restaurantes — Axeliron",
+  ogDescription: "Mesas llenas, pedidos sin comisiones. Online en 7 días por USD 349.",
+});
 
 const config: RubroConfig = {
   eyebrow: "Web para cafeterías y restaurantes",
