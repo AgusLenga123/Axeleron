@@ -9,10 +9,15 @@ export type StockaPage = {
     navLabel: string;
     title: string;
     description: string;
+    /** H1 con las palabras que se buscan en Google: se ve chico, arriba del titular (como en la home). También es el texto de la imagen OG. */
     h1: string;
-    /** Muestra el badge "Próximamente" al lado del H1. */
+    /** Titular grande y corto. La palabra "IA" sale con el estilo de marca (cursiva + gradiente). */
+    headline: string;
+    /** Muestra el badge "Próximamente" al lado del titular. */
     comingSoon?: boolean;
+    /** Subtítulo: una o dos frases cortas. */
     intro: string;
+    /** Hasta 4: con 4 se arma una grilla de 2 x 2. */
     pains: { title: string; pain: string; solution: string }[];
     painsHeading: string;
     example: {
@@ -44,9 +49,10 @@ const facturacionProximamente: StockaPage = {
     title: "Facturación electrónica AFIP para comercios (próximamente) | Stocka",
     description:
         "Próximamente: Facturas A, B y C de AFIP/ARCA desde el punto de venta de Stocka. Hoy ya podés empezar con stock, caja y POS. Sumate a la lista de espera.",
-    h1: "Facturación electrónica AFIP/ARCA integrada a tu punto de venta",
+    h1: "Facturación electrónica AFIP/ARCA en tu punto de venta",
+    headline: "Cobrá y facturá en un clic, con IA.",
     comingSoon: true,
-    intro: "Estamos terminando la integración de Stocka con AFIP/ARCA para que emitas Facturas A, B y C desde el mismo cobro del POS, sin cargar la venta dos veces. Mientras tanto, Stocka emite Ticket X interno y podés seguir usando tu facturador actual.",
+    intro: "Facturas A, B y C de ARCA desde el mismo cobro, sin cargar la venta dos veces. Mientras sale, ya podés ordenar tu stock y tu caja.",
     painsHeading: "Lo que va a cambiar en tu mostrador",
     pains: [
         {
@@ -111,7 +117,7 @@ const facturacionDisponiblePage: StockaPage = {
     description:
         "Emití Facturas A, B y C de AFIP/ARCA desde el punto de venta de Stocka, sin cargar dos veces la venta. Con stock por sucursal y cajas con arqueo ciego.",
     comingSoon: false,
-    intro: "Con Stocka emitís Facturas A, B y C de AFIP/ARCA desde el mismo cobro del POS, sin cargar la venta dos veces. La venta, el stock, la caja y la factura quedan en un solo sistema.",
+    intro: "Facturas A, B y C de ARCA desde el mismo cobro, sin cargar la venta dos veces. Venta, stock, caja y factura en un solo sistema.",
     painsHeading: "Lo que cambia en tu mostrador",
     pains: [
         {
@@ -169,8 +175,9 @@ const ferreterias: StockaPage = {
     title: "Sistema para ferretería: stock, caja y precios | Stocka",
     description:
         "Sistema para ferretería con venta por metro y por kilo, precio gremio y consumidor final, recargo con tarjeta y cuenta corriente. Probalo 14 días gratis.",
-    h1: "Sistema para ferretería con stock, precios y caja bajo control",
-    intro: "Stocka es el software para ferretería pensado para el mostrador real: cable que se corta por metro, clavos que se pesan, el plomero que compra a precio gremio y lleva a cuenta, y tres cajeros cobrando a la vez un sábado a la mañana. Un programa de stock para ferretería que además cobra, controla la caja y deja todo auditado.",
+    h1: "Sistema para ferreterías con stock, precios y caja",
+    headline: "Tu ferretería, en orden y con IA.",
+    intro: "Cable por metro, clavos por kilo, precio gremio y cuenta corriente. Un mostrador que cobra rápido y no pierde un tornillo.",
     painsHeading: "Los problemas de todos los días en una ferretería",
     pains: [
         {
@@ -192,11 +199,6 @@ const ferreterias: StockaPage = {
             title: "Varios cajeros en hora pico",
             pain: "Un sábado a la mañana cobran tres personas a la vez y al cierre nadie sabe de dónde salió la diferencia.",
             solution: "Abrís todas las cajas que necesites sin pagar licencias por usuario. Cada turno cierra con arqueo ciego y cualquier faltante le llega como alerta al dueño.",
-        },
-        {
-            title: "Miles de artículos que cambian de precio",
-            pain: "Con miles de artículos, actualizar precios uno por uno cada vez que llega la lista del proveedor es imposible.",
-            solution: "Catálogo ilimitado y actualización masiva por categoría, con redondeo y vista previa antes de aplicar los cambios.",
         },
     ],
     example: {
@@ -253,8 +255,9 @@ const distribuidoras: StockaPage = {
     title: "Sistema para distribuidoras: depósito y precios | Stocka",
     description:
         "Software para distribuidoras con depósito y sucursales: listas de precios por cliente, cuenta corriente con límites, compras a proveedores y transferencias.",
-    h1: "Sistema para distribuidoras con depósito, listas de precios y cuenta corriente",
-    intro: "Una distribuidora vive entre el depósito, los clientes comerciales que compran todas las semanas y los proveedores que cambian costos sin aviso. Stocka junta las tres puntas en un solo sistema: stock por depósito y sucursal, precios por tipo de cliente y compras que actualizan el costo de reposición.",
+    h1: "Sistema para distribuidoras con depósito y cuenta corriente",
+    headline: "Tu distribuidora, ordenada con IA.",
+    intro: "Depósito, listas de precios por cliente y cuenta corriente en un solo sistema. Y costos que se actualizan con cada compra.",
     painsHeading: "Lo que se le complica a una distribuidora que crece",
     pains: [
         {
@@ -276,11 +279,6 @@ const distribuidoras: StockaPage = {
             title: "Depósito central que abastece a los locales",
             pain: "La mercadería sale del depósito hacia los locales y nadie sabe qué está viajando ni qué llegó roto.",
             solution: "Las transferencias quedan en tránsito hasta que el destino confirma la recepción, admiten recepción parcial y lo dañado vuelve automáticamente al stock de origen.",
-        },
-        {
-            title: "Cada puesto con sus permisos",
-            pain: "El comprador, el encargado de depósito y el cajero no deberían poder hacer lo mismo en el sistema.",
-            solution: "Tenés roles de Admin, Supervisor y Cajero en todos los planes, y desde Ultra creás roles a medida eligiendo exactamente qué puede hacer cada puesto.",
         },
     ],
     example: {
@@ -334,8 +332,9 @@ const corralones: StockaPage = {
     title: "Sistema para corralón de materiales: stock y caja | Stocka",
     description:
         "Sistema para corralón de materiales: venta por kilo y metro, constructores con cuenta corriente y límite, precios que cambian seguido y caja controlada.",
-    h1: "Sistema para corralón de materiales, del patio a la caja",
-    intro: "En un corralón se vende por bolsa, por kilo y por metro, los precios del cemento y el hierro cambian seguido y buena parte de las ventas van a cuenta de constructores. Stocka ordena ese movimiento: stock exacto aunque vendas fracciones, precios que actualizás de a categorías y una caja que no deja diferencias sin explicar.",
+    h1: "Sistema para corralón de materiales",
+    headline: "Del patio a la caja, con IA.",
+    intro: "Vendé por bolsa, kilo o metro, actualizá precios por categoría y cerrá la caja sin diferencias.",
     painsHeading: "Lo que pasa en un corralón todos los días",
     pains: [
         {
@@ -406,8 +405,9 @@ const multiSucursal: StockaPage = {
     title: "Control de stock multi-sucursal para comercios | Stocka",
     description:
         "Control de stock multi-sucursal: catálogo único, stock separado por local, transferencias con confirmación y precios por sucursal. Desde 1 hasta +10 locales.",
-    h1: "Control de stock multi-sucursal sin planillas ni llamadas",
-    intro: "Cuando abrís el segundo local, el stock deja de ser un número y pasa a ser una pregunta: ¿cuánto hay acá, cuánto allá y cuánto está viajando? Stocka trata a tu empresa como una sola, con un catálogo único, pero separa el stock, las cajas y los precios de cada sucursal y depósito.",
+    h1: "Control de stock multi-sucursal",
+    headline: "Todas tus sucursales, con IA.",
+    intro: "Un solo catálogo, con stock, cajas y precios separados por local. Sin planillas ni llamadas para saber cuánto hay.",
     painsHeading: "Lo que se rompe cuando sumás sucursales",
     pains: [
         {
@@ -473,8 +473,9 @@ const controlDeCaja: StockaPage = {
     title: "Control de caja con arqueo ciego para comercios | Stocka",
     description:
         "Control de caja para comercios: turnos con arqueo ciego, retiros con motivo obligatorio, cierre forzado por supervisor y alertas de faltantes al dueño.",
-    h1: "Control de caja con arqueo ciego y turnos que cierran sin diferencias ocultas",
-    intro: "Las diferencias de caja casi nunca se explican solas. Stocka organiza el efectivo por turnos: cada cajero abre con lo que dejó el anterior, cada retiro tiene motivo y al cerrar declara lo que contó sin ver lo que el sistema esperaba.",
+    h1: "Control de caja con arqueo ciego",
+    headline: "Cajas que cierran, con IA.",
+    intro: "Turnos, retiros con motivo y arqueo ciego: cada peso tiene una explicación.",
     painsHeading: "Por dónde se escapa la plata del cajón",
     pains: [
         {
@@ -496,11 +497,6 @@ const controlDeCaja: StockaPage = {
             title: "Ventas que se borran",
             pain: "Una venta mal cobrada se elimina y con ella desaparece el rastro de lo que pasó.",
             solution: "En Stocka nada se borra: la venta se anula con un contra-asiento que reintegra stock y efectivo, con quién, cuándo y por qué.",
-        },
-        {
-            title: "Plata repartida en cajas, bancos y billeteras",
-            pain: "Cobrás en efectivo, por transferencia y con billeteras virtuales, y al final del día no sabés dónde quedó cada peso.",
-            solution: "Cada pago entra a una cuenta de fondos (caja física, banco o billetera) y ves en tiempo real cuánto hay en cada una.",
         },
     ],
     example: {
@@ -545,8 +541,9 @@ const cuentaCorriente: StockaPage = {
     title: "Cuenta corriente de clientes con límite de crédito | Stocka",
     description:
         "Cuenta corriente de clientes integrada al punto de venta: saldos y pagos al día, límites de crédito por sucursal y listas de precios por segmento.",
-    h1: "Cuenta corriente de clientes integrada a tu punto de venta",
-    intro: "Vender a cuenta es parte del negocio, pero el cuaderno y la planilla no avisan cuándo un cliente se pasó ni cuánto te deben en total. En Stocka la cuenta corriente vive dentro del mismo sistema donde cobrás, así que cada venta a cuenta y cada pago impactan en el saldo en el momento.",
+    h1: "Cuenta corriente de clientes en tu punto de venta",
+    headline: "El fiado, bajo control con IA.",
+    intro: "Cada venta a cuenta y cada pago impactan en el saldo al instante. Chau cuaderno.",
     painsHeading: "Los problemas del fiado de siempre",
     pains: [
         {

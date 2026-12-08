@@ -4,11 +4,12 @@ import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { breadcrumbSchema, faqSchema, graph, type Faq } from "@/lib/schema";
 import { stockaPagePath, type StockaPage } from "@/content/stocka-pages";
-import { CtaButton, Eyebrow, Reveal, SectionHeading } from "@/components/landing/ui";
+import { CtaButton, Eyebrow, Reveal, SectionHeading, Serif } from "@/components/landing/ui";
 import { FAQ } from "@/components/landing/FAQ";
 import { StickyCTA } from "@/components/landing/FinalCTA";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ComingSoonBadge } from "@/components/stocka/ComingSoonBadge";
+import { DemoVideo } from "@/components/stocka/Demos";
 import { Plans } from "@/components/stocka/Plans";
 import { TrialCta } from "@/components/stocka/TrialCta";
 import { WaitlistForm } from "@/components/stocka/WaitlistForm";
@@ -17,6 +18,19 @@ const tones = { neg: "text-rose-400", pos: "text-lime", warn: "text-amber-300" }
 
 /** Agenda con Calendly de la home (estas páginas no tienen una propia). */
 const agendaHref = "/#agendar";
+
+/** Pinta la palabra "IA" del titular con el estilo de marca de la home (cursiva + gradiente). */
+function BrandIA({ text }: { text: string }) {
+    return text.split(/\b(IA)\b/).map((part, i) =>
+        part === "IA" ? (
+            <Serif key={i} className="text-brand pr-[0.06em]">
+                IA
+            </Serif>
+        ) : (
+            part
+        )
+    );
+}
 
 /** Template de las páginas /stocka/<slug>/. El contenido sale de content/stocka-pages.ts. */
 export function StockaPageTemplate({ page }: { page: StockaPage }) {
@@ -56,11 +70,15 @@ export function StockaPageTemplate({ page }: { page: StockaPage }) {
                         </ol>
                     </nav>
 
-                    <h1 className="mt-7 text-balance text-4xl font-semibold leading-[1.02] tracking-[-0.04em] sm:text-5xl md:text-6xl">
+                    {/* Igual que la home: H1 chico con las palabras de búsqueda y, abajo, el titular grande. */}
+                    <h1 className="mx-auto mt-7 max-w-2xl text-balance text-lg font-medium leading-snug tracking-tight text-foreground/85 md:text-xl">
                         {page.h1}
-                        {page.comingSoon && <ComingSoonBadge className="ml-3 translate-y-[-0.35em] align-middle text-xs md:text-sm" />}
                     </h1>
-                    <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">{page.intro}</p>
+                    <p className="mt-4 text-balance text-[44px] font-semibold leading-[0.98] tracking-[-0.045em] sm:text-6xl md:text-7xl">
+                        <BrandIA text={page.headline} />
+                        {page.comingSoon && <ComingSoonBadge className="ml-3 translate-y-[-0.35em] align-middle text-xs md:text-sm" />}
+                    </p>
+                    <p className="mx-auto mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground md:text-xl">{page.intro}</p>
 
                     <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
                         {page.waitlist ? (
@@ -89,8 +107,8 @@ export function StockaPageTemplate({ page }: { page: StockaPage }) {
                     <SectionHeading eyebrow="Cómo te ayuda Stocka" title={page.painsHeading} />
                     <div
                         className={cn(
-                            "mx-auto mt-14 grid max-w-6xl gap-4 md:grid-cols-2",
-                            page.pains.length % 3 === 0 && "lg:grid-cols-3"
+                            "mx-auto mt-14 grid gap-4 md:grid-cols-2",
+                            page.pains.length % 3 === 0 ? "max-w-6xl lg:grid-cols-3" : "max-w-5xl"
                         )}
                     >
                         {page.pains.map((p, i) => (
@@ -106,6 +124,24 @@ export function StockaPageTemplate({ page }: { page: StockaPage }) {
                             </Reveal>
                         ))}
                     </div>
+                </div>
+            </section>
+
+            {/* Video demo: el mismo de la home */}
+            <section id="demo" className="relative scroll-mt-24 py-16 md:py-24">
+                <div className="container mx-auto px-4">
+                    <SectionHeading
+                        eyebrow="Software real, sin maquetas"
+                        title={
+                            <>
+                                Miralo <Serif className="text-brand">en acción.</Serif>
+                            </>
+                        }
+                        subtitle="Un recorrido real grabado directo desde Stocka POS y el panel de administración."
+                    />
+                    <Reveal delay={0.1} className="mx-auto mt-12 max-w-5xl md:mt-14">
+                        <DemoVideo />
+                    </Reveal>
                 </div>
             </section>
 

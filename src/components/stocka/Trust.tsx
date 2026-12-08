@@ -16,7 +16,8 @@ export function Audit() {
     return (
         <section className="relative py-20 md:py-28">
             <div className="container mx-auto px-4">
-                <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+                {/* grid-cols-1: sin esto la tabla (min 540px) ensancha la columna y la sección se sale de la pantalla en celular */}
+                <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
                     <div>
                         <Reveal>
                             <Eyebrow>Auditoría inmutable</Eyebrow>

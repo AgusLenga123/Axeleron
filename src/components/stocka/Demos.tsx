@@ -124,8 +124,8 @@ export function Demos() {
     );
 }
 
-/** Video demo de Stocka. Con site.stocka.demoVideoUrl vacío muestra el espacio reservado. */
-function DemoVideo() {
+/** Video demo de Stocka (home y páginas /stocka/*). Con site.stocka.demoVideoUrl vacío muestra el espacio reservado. */
+export function DemoVideo() {
     const url = site.stocka.demoVideoUrl;
     const isFile = /\.(mp4|webm)$/i.test(url);
 
