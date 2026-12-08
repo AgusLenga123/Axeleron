@@ -46,7 +46,7 @@ export function StockaHero() {
                             <span className="text-foreground transition-transform group-hover:translate-x-0.5">→</span>
                         </a>
 
-                        {/* H1 para buscadores; "Cajas a prueba de fraude." conserva el tamaño de titular como frase destacada. */}
+                        {/* H1 para buscadores; "El ERP con IA para tu pyme." conserva el tamaño de titular como frase destacada. */}
                         <h1
                             style={enter(0.05, 0.8)}
                             className="hero-anim mx-auto mt-7 max-w-xl text-balance text-lg font-medium leading-snug tracking-tight text-foreground/85 md:text-xl lg:mx-0"
@@ -58,8 +58,8 @@ export function StockaHero() {
                             style={enter(0.1, 0.9, { name: "hero-blur" })}
                             className="hero-anim mt-4 text-balance text-[48px] font-semibold leading-[0.98] tracking-[-0.045em] sm:text-7xl md:text-[84px]"
                         >
-                            Cajas a <Serif className="text-brand pr-2">prueba</Serif>
-                            <br className="hidden sm:block" /> de fraude.
+                            El ERP con <Serif className="text-brand pr-2">IA</Serif>
+                            <br className="hidden sm:block" /> para tu pyme.
                         </p>
 
                         <p
