@@ -7,8 +7,32 @@ import { track, withAttribution } from "@/lib/analytics";
 import { appRegisterUrl, demoHrefFor, trialLabel, trialMode } from "@/lib/trial";
 
 /**
- * Botón único de prueba gratis de Stocka. El texto y el destino dependen de NEXT_PUBLIC_APP_REGISTER_URL
- * (ver src/lib/trial.ts). `ubicacion` identifica el botón en el evento cta_trial_click.
+ * Destino y clic de un botón de prueba gratis. Con registro suma gclid/utm guardados a la URL
+ * (también sirve para clic con rueda o "abrir en pestaña nueva").
+ */
+function useTrialLink(ubicacion: string) {
+    const ref = useRef<HTMLAnchorElement>(null);
+    const demoHref = demoHrefFor(usePathname());
+    const registro = trialMode === "registro";
+
+    useEffect(() => {
+        if (registro && ref.current) ref.current.href = withAttribution(appRegisterUrl);
+    }, [registro]);
+
+    return {
+        ref,
+        href: registro ? appRegisterUrl : demoHref,
+        "data-trial-cta": "",
+        onClick: (e: React.MouseEvent<HTMLAnchorElement>) => {
+            if (registro) e.currentTarget.href = withAttribution(appRegisterUrl);
+            track("cta_trial_click", { ubicacion, modo: trialMode });
+        },
+    };
+}
+
+/**
+ * Botón único de prueba gratis de Stocka. El texto y el destino salen de src/lib/trial.ts.
+ * `ubicacion` identifica el botón en el evento cta_trial_click.
  */
 export function TrialCta({
     ubicacion,
@@ -21,29 +45,20 @@ export function TrialCta({
     arrow?: boolean;
     className?: string;
 }) {
-    const ref = useRef<HTMLAnchorElement>(null);
-    const demoHref = demoHrefFor(usePathname());
-    const registro = trialMode === "registro";
-
-    // Con registro: suma gclid/utm guardados a la URL (también sirve para clic con rueda o "abrir en pestaña nueva").
-    useEffect(() => {
-        if (registro && ref.current) ref.current.href = withAttribution(appRegisterUrl);
-    }, [registro]);
-
+    const link = useTrialLink(ubicacion);
     return (
-        <CtaButton
-            ref={ref}
-            href={registro ? appRegisterUrl : demoHref}
-            variant={variant}
-            arrow={arrow}
-            className={className}
-            data-trial-cta=""
-            onClick={(e) => {
-                if (registro) e.currentTarget.href = withAttribution(appRegisterUrl);
-                track("cta_trial_click", { ubicacion, modo: trialMode });
-            }}
-        >
+        <CtaButton {...link} variant={variant} arrow={arrow} className={className}>
             {trialLabel}
         </CtaButton>
+    );
+}
+
+/** Mismo destino que TrialCta, como enlace sin estilos de botón (para barras compactas). */
+export function TrialLink({ ubicacion, className, children }: { ubicacion: string; className?: string; children?: React.ReactNode }) {
+    const link = useTrialLink(ubicacion);
+    return (
+        <a {...link} className={className}>
+            {children ?? trialLabel}
+        </a>
     );
 }

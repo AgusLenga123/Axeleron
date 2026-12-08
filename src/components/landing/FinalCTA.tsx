@@ -42,11 +42,14 @@ export function StickyCTA({
     whatsappMessage,
     cta = "Agendar",
     ctaHref = "#agendar",
+    ctaElement,
 }: {
     summary?: React.ReactNode;
     whatsappMessage?: string;
     cta?: string;
     ctaHref?: string;
+    /** Reemplaza al botón de la barra (ej. el TrialLink de Stocka). */
+    ctaElement?: React.ReactNode;
 } = {}) {
     const waHref = whatsappMessage ? whatsappLink(whatsappMessage) : whatsappHref;
     const [visible, setVisible] = useState(false);
@@ -99,9 +102,11 @@ export function StickyCTA({
                                 </>
                             )}
                         </span>
-                        <a href={ctaHref} data-ubicacion="sticky" className="rounded-full bg-white px-4 py-2.5 text-sm font-medium text-black">
-                            {cta}
-                        </a>
+                        {ctaElement ?? (
+                            <a href={ctaHref} data-ubicacion="sticky" className="rounded-full bg-white px-4 py-2.5 text-sm font-medium text-black">
+                                {cta}
+                            </a>
+                        )}
                     </motion.div>
                 )}
             </AnimatePresence>

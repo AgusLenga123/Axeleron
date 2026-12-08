@@ -4,11 +4,13 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Boxes, LayoutTemplate, Menu, MessagesSquare, PhoneCall, X } from "lucide-react";
+import { Boxes, ChevronDown, LayoutDashboard, LayoutTemplate, Menu, MessagesSquare, PhoneCall, ScanLine, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { CtaButton } from "@/components/landing/ui";
 import { demoHrefFor } from "@/lib/trial";
+import { site } from "@/lib/site";
+import { TrialCta } from "@/components/stocka/TrialCta";
 
 type Service = "erp" | "landings" | "chatbots" | "callbots";
 
@@ -45,6 +47,46 @@ const navLinks: Record<Service, { name: string; href: string }[]> = {
         { name: "FAQ", href: "/callbots/#faq" },
     ],
 };
+
+/** Accesos directos a la app de Stocka para quienes ya tienen cuenta. */
+const appLinks = [
+    { name: "Panel ERP", detail: "Administración, stock y reportes", href: site.stocka.erpUrl, icon: LayoutDashboard },
+    { name: "Punto de venta", detail: "Caja y ventas en mostrador (POS)", href: site.stocka.posUrl, icon: ScanLine },
+];
+
+/** Botón "Ingresar" con menú desplegable hacia el ERP y el POS (se abre con hover o foco). */
+function AppAccess() {
+    return (
+        <div className="group relative">
+            <button
+                type="button"
+                aria-haspopup="true"
+                className="flex h-10 items-center gap-1 whitespace-nowrap rounded-full px-3.5 text-sm text-muted-foreground transition-colors hover:bg-white/[0.05] hover:text-foreground group-focus-within:text-foreground"
+            >
+                Ingresar
+                <ChevronDown className="h-3.5 w-3.5 transition-transform group-focus-within:rotate-180 group-hover:rotate-180" />
+            </button>
+            <div className="invisible absolute right-0 top-full pt-2 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                <div className="w-64 rounded-2xl border border-white/10 bg-[#0b0b10]/95 p-1.5 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.9)] backdrop-blur-xl">
+                    {appLinks.map((l) => (
+                        <a
+                            key={l.href}
+                            href={l.href}
+                            data-ubicacion="navbar_ingresar"
+                            className="flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-white/[0.06]"
+                        >
+                            <l.icon className="mt-0.5 h-4 w-4 shrink-0 text-cyan" />
+                            <span>
+                                <span className="block text-sm font-medium text-foreground">{l.name}</span>
+                                <span className="block text-xs text-muted-foreground">{l.detail}</span>
+                            </span>
+                        </a>
+                    ))}
+                </div>
+            </div>
+        </div>
+    );
+}
 
 export function Logo({ className }: { className?: string }) {
     return (
@@ -136,10 +178,17 @@ export function Navbar() {
                     ))}
                 </div>
 
-                <div className="hidden lg:block">
-                    <CtaButton href={demoHrefFor(pathname)} className="h-10 whitespace-nowrap px-5 text-sm">
-                        {active === "landings" ? "Agendar llamada" : "Agendar demo"}
-                    </CtaButton>
+                <div className="hidden items-center gap-1 lg:flex">
+                    {active === "erp" ? (
+                        <>
+                            <AppAccess />
+                            <TrialCta ubicacion="navbar" className="h-10 whitespace-nowrap px-5 text-sm" />
+                        </>
+                    ) : (
+                        <CtaButton href={demoHrefFor(pathname)} className="h-10 whitespace-nowrap px-5 text-sm">
+                            {active === "landings" ? "Agendar llamada" : "Agendar demo"}
+                        </CtaButton>
+                    )}
                 </div>
 
                 <button
@@ -173,10 +222,32 @@ export function Navbar() {
                                 {link.name}
                             </Link>
                         ))}
+                        {active === "erp" && (
+                            <>
+                                <p className="px-2 pb-1 pt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">Ingresar</p>
+                                <div className="grid grid-cols-2 gap-1">
+                                    {appLinks.map((l) => (
+                                        <a
+                                            key={l.href}
+                                            href={l.href}
+                                            data-ubicacion="menu_ingresar"
+                                            className="flex items-center gap-2 rounded-2xl border border-white/[0.08] px-4 py-3 text-sm text-foreground/90 hover:bg-white/[0.05]"
+                                        >
+                                            <l.icon className="h-4 w-4 shrink-0 text-cyan" />
+                                            {l.name}
+                                        </a>
+                                    ))}
+                                </div>
+                            </>
+                        )}
                         <div onClick={() => setIsOpen(false)} className="p-1 pt-2">
-                            <CtaButton href={demoHrefFor(pathname)} className="w-full">
-                                {active === "landings" ? "Agendar llamada gratis" : "Agendar demo gratis"}
-                            </CtaButton>
+                            {active === "erp" ? (
+                                <TrialCta ubicacion="menu" className="w-full" />
+                            ) : (
+                                <CtaButton href={demoHrefFor(pathname)} className="w-full">
+                                    {active === "landings" ? "Agendar llamada gratis" : "Agendar demo gratis"}
+                                </CtaButton>
+                            )}
                         </div>
                     </motion.div>
                 )}

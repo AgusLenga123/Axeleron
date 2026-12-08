@@ -11,7 +11,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { ComingSoonBadge } from "@/components/stocka/ComingSoonBadge";
 import { DemoVideo } from "@/components/stocka/Demos";
 import { Plans } from "@/components/stocka/Plans";
-import { TrialCta } from "@/components/stocka/TrialCta";
+import { TrialCta, TrialLink } from "@/components/stocka/TrialCta";
 import { WaitlistForm } from "@/components/stocka/WaitlistForm";
 
 const tones = { neg: "text-rose-400", pos: "text-lime", warn: "text-amber-300" };
@@ -236,12 +236,11 @@ export function StockaPageTemplate({ page }: { page: StockaPage }) {
                 summary={
                     <>
                         <span className="font-semibold">Stocka ERP</span>
-                        <span className="text-muted-foreground"> · 14 días gratis</span>
+                        <span className="text-muted-foreground"> · 14 días</span>
                     </>
                 }
                 whatsappMessage={site.stocka.whatsappMessage}
-                cta="Agendar demo"
-                ctaHref={agendaHref}
+                ctaElement={<TrialLink ubicacion={`${page.slug}_sticky`} className="whitespace-nowrap rounded-full bg-white px-4 py-2.5 text-sm font-medium text-black" />}
             />
         </main>
     );

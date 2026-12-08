@@ -17,6 +17,7 @@ import { Audit, NoLimits } from "@/components/stocka/Trust";
 import { Plans } from "@/components/stocka/Plans";
 import { Testimonials } from "@/components/stocka/Testimonials";
 import { StockaFinalCTA } from "@/components/stocka/StockaFinalCTA";
+import { TrialLink } from "@/components/stocka/TrialCta";
 
 export const metadata: Metadata = pageMetadata({
   path: "/",
@@ -61,7 +62,7 @@ const faqDrafts: { q: string; a: string | null }[] = [
     q: "¿Qué incluye la prueba gratis de 14 días?",
     a:
       trialMode === "registro"
-        ? "Todas las funcionalidades y hasta 3 sucursales, sin cargar tarjeta. Te registrás desde el botón «Probar 14 días gratis» y arrancás la prueba. Si te sirve, elegís el plan que corresponde a tu cantidad de sucursales."
+        ? "Todas las funcionalidades y hasta 3 sucursales, sin cargar tarjeta. Entrás desde el botón «Iniciar prueba GRATIS» y arrancás la prueba. Si te sirve, elegís el plan que corresponde a tu cantidad de sucursales."
         : "Todas las funcionalidades y hasta 3 sucursales, sin cargar tarjeta. Para arrancarla, agendá una demo gratuita: vemos cómo funciona tu negocio y coordinamos el inicio de tu prueba. Si te sirve, elegís el plan que corresponde a tu cantidad de sucursales.",
   },
   {
@@ -126,11 +127,11 @@ export default function Home() {
         summary={
           <>
             <span className="font-semibold">Stocka ERP</span>
-            <span className="text-muted-foreground"> · 14 días gratis</span>
+            <span className="text-muted-foreground"> · 14 días</span>
           </>
         }
         whatsappMessage={site.stocka.whatsappMessage}
-        cta="Agendar demo"
+        ctaElement={<TrialLink ubicacion="sticky" className="whitespace-nowrap rounded-full bg-white px-4 py-2.5 text-sm font-medium text-black" />}
       />
     </main>
   );

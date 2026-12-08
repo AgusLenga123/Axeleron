@@ -20,7 +20,10 @@ export const site = {
         // Portada del video (cuadro del producto) que se ve antes de darle play.
         demoVideoPoster: "/videos/stocka-poster.jpg",
         whatsappMessage: "¡Hola Axeliron! Vi su web y me interesa Stocka, el ERP y punto de venta. ¿Me cuentan los planes?",
-        // El destino del botón de prueba gratis sale de NEXT_PUBLIC_APP_REGISTER_URL (ver src/lib/trial.ts).
+        // Accesos directos a la app. El botón "Iniciar prueba GRATIS" lleva al ERP
+        // (salvo que NEXT_PUBLIC_APP_REGISTER_URL indique otra URL, ver src/lib/trial.ts).
+        erpUrl: "https://erp.stocka.axeliron.com/",
+        posUrl: "https://pos.stocka.axeliron.com/",
         // Planes: se paga por sucursal. monthly/annual en US$ por mes (annual = precio mensual pagando por año).
         // null = "A convenir". credits = créditos mensuales de Stocky (IA).
         plans: [

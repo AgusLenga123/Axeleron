@@ -22,6 +22,8 @@ export function Footer() {
                         <li><Link href="/#funciones" className="hover:text-foreground">Funciones</Link></li>
                         <li><Link href="/#planes" className="hover:text-foreground">Planes</Link></li>
                         <li><Link href="/#faq" className="hover:text-foreground">FAQ</Link></li>
+                        <li><a href={site.stocka.erpUrl} data-ubicacion="footer_ingresar" className="hover:text-foreground">Ingresar al ERP</a></li>
+                        <li><a href={site.stocka.posUrl} data-ubicacion="footer_ingresar" className="hover:text-foreground">Ingresar al POS</a></li>
                         {stockaPages.map((p) => (
                             <li key={p.slug}>
                                 <Link href={stockaPagePath(p.slug)} className="hover:text-foreground">
