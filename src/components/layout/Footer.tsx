@@ -11,7 +11,7 @@ export function Footer() {
                 <div className="max-w-xs space-y-3">
                     <Logo />
                     <p className="text-sm leading-relaxed text-muted-foreground">
-                        Stocka, el ERP y punto de venta para comercios multi-sucursal. Más landings que venden y chatbots y callbots que atienden 24/7: toda la tecnología de tu empresa, en un solo equipo.
+                        Stocka, el ERP y punto de venta para comercios multi-sucursal. Más callbots y chatbots con IA que atienden 24/7, software a medida y landings que venden: toda la tecnología de tu empresa, en un solo equipo.
                     </p>
                 </div>
 

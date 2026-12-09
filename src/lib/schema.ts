@@ -13,6 +13,22 @@ export function organizationSchema() {
         name: site.name,
         url: `${site.url}/`,
         logo: `${site.url}/icon.png`,
+        description: site.description,
+        knowsAbout: site.keywords,
+        hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: `Servicios de ${site.name}`,
+            itemListElement: site.services.map((s) => ({
+                "@type": "Offer",
+                itemOffered: {
+                    "@type": "Service",
+                    name: s.name,
+                    description: s.description,
+                    ...(s.path ? { url: new URL(s.path, site.url).toString() } : {}),
+                    provider: { "@id": orgId },
+                },
+            })),
+        },
         email: site.email,
         contactPoint: {
             "@type": "ContactPoint",

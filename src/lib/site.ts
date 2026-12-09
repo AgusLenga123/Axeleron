@@ -2,6 +2,32 @@
 export const site = {
     name: "Axeliron",
     url: "https://axeliron.com",
+    // Descripción de la empresa (metadata por defecto y datos estructurados de la organización).
+    description:
+        "Axeliron desarrolla tecnología para empresas: Stocka, el ERP y punto de venta con IA para comercios multi-sucursal, callbots y chatbots con IA que atienden 24/7, software a medida y landings que venden.",
+    // Servicios de Axeliron. `path` vacío = todavía no tiene página propia.
+    services: [
+        { name: "Stocka, ERP y punto de venta", path: "/", description: "ERP y punto de venta con IA para comercios multi-sucursal: stock por sucursal, cajas con arqueo ciego y auditoría inmutable." },
+        { name: "Callbots con IA", path: "/callbots/", description: "Agentes de voz con IA que atienden, confirman turnos y cobran 24/7, integrados a tu agenda, CRM y WhatsApp." },
+        { name: "Chatbots con IA", path: "/chatbots/", description: "Asistentes con IA para WhatsApp, Instagram y la web que responden, agendan y venden 24/7." },
+        { name: "Software a medida", path: "", description: "Desarrollo de sistemas, integraciones y automatizaciones a medida de cada empresa." },
+        { name: "Landing pages", path: "/landings/", description: "Landing pages de alta conversión: diseño, copy y desarrollo." },
+    ],
+    keywords: [
+        "ERP",
+        "ERP para pymes",
+        "sistema de stock",
+        "punto de venta",
+        "Stocka",
+        "callbots con IA",
+        "agentes de voz con IA",
+        "chatbots con IA",
+        "chatbot para WhatsApp",
+        "software a medida",
+        "desarrollo de software",
+        "automatización con IA",
+        "landing pages",
+    ],
     price: 349,
     marketPrice: 1200,
     deliveryDays: 7,

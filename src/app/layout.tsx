@@ -30,8 +30,12 @@ const instrument = Instrument_Serif({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: site.name,
-  description:
-    "Stocka, el ERP y punto de venta para comercios multi-sucursal, landings que venden y chatbots y callbots con IA. Por Axeliron.",
+  description: site.description,
+  applicationName: site.name,
+  keywords: site.keywords,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  publisher: site.name,
   openGraph: {
     siteName: site.name,
     type: "website",
