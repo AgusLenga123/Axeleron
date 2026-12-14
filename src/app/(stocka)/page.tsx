@@ -109,7 +109,6 @@ export default function Home() {
       <Features />
       <Audit />
       <NoLimits />
-      {/* Se muestra solo cuando haya testimonios reales cargados (ver TODO en Testimonials.tsx) */}
       <Testimonials />
       <Plans />
       <Booking
