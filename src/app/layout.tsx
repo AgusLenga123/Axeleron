@@ -7,7 +7,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Providers } from "@/components/layout/Providers";
 import { Analytics } from "@/components/analytics/Analytics";
-import { GoogleTagManager } from "@/components/analytics/GoogleTagManager";
+import { GoogleTagManagerHead, GoogleTagManagerNoScript } from "@/components/analytics/GoogleTagManager";
 
 const geist = Geist({
   subsets: ["latin"],
@@ -60,8 +60,11 @@ export default function RootLayout({
       lang="es-AR"
       className={cn("dark scroll-smooth", geist.variable, geistMono.variable, instrument.variable)}
     >
+      <head>
+        <GoogleTagManagerHead />
+      </head>
       <body className="noise min-h-screen bg-background font-sans antialiased">
-        <GoogleTagManager />
+        <GoogleTagManagerNoScript />
         <Analytics />
         <Providers>
           <Navbar />

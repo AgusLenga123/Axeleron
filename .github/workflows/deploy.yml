@@ -40,7 +40,7 @@ jobs:
       - run: npm ci
 
       # Variables públicas del sitio (GitHub → Settings → Secrets and variables → Actions → Variables).
-      # Sin definir quedan vacías: GTM no se carga y el CTA de prueba lleva a la agenda.
+      # Sin definir quedan vacías: GTM usa el contenedor del sitio (GTM-WDQ87XM7) y el CTA de prueba lleva al ERP.
       - run: npm run build
         env:
           NEXT_PUBLIC_GTM_ID: ${{ vars.NEXT_PUBLIC_GTM_ID }}

@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { CtaButton } from "@/components/landing/ui";
-import { track, withAttribution } from "@/lib/analytics";
+import { withAttribution } from "@/lib/analytics";
 import { appRegisterUrl, demoHrefFor, trialLabel, trialMode } from "@/lib/trial";
 
 /**
@@ -22,10 +22,11 @@ function useTrialLink(ubicacion: string) {
     return {
         ref,
         href: registro ? appRegisterUrl : demoHref,
-        "data-trial-cta": "",
+        // El evento cta_trial_click lo dispara Analytics (delegación de clics) a partir de estos atributos.
+        "data-cta-trial": "",
+        "data-ubicacion": ubicacion,
         onClick: (e: React.MouseEvent<HTMLAnchorElement>) => {
             if (registro) e.currentTarget.href = withAttribution(appRegisterUrl);
-            track("cta_trial_click", { ubicacion, modo: trialMode });
         },
     };
 }

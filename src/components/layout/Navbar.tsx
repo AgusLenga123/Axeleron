@@ -73,6 +73,7 @@ function AppAccess() {
                             key={l.href}
                             href={l.href}
                             data-ubicacion="navbar_ingresar"
+                            data-erp-login
                             className="flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-white/[0.06]"
                         >
                             <l.icon className="mt-0.5 h-4 w-4 shrink-0 text-cyan" />
@@ -231,6 +232,7 @@ export function Navbar() {
                                             key={l.href}
                                             href={l.href}
                                             data-ubicacion="menu_ingresar"
+                                            data-erp-login
                                             className="flex items-center gap-2 rounded-2xl border border-white/[0.08] px-4 py-3 text-sm text-foreground/90 hover:bg-white/[0.05]"
                                         >
                                             <l.icon className="h-4 w-4 shrink-0 text-cyan" />
