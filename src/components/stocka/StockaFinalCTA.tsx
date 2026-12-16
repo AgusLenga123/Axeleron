@@ -1,5 +1,6 @@
 "use client";
 
+import { site } from "@/lib/site";
 import { trialMode } from "@/lib/trial";
 import { CtaButton, Reveal, Serif } from "@/components/landing/ui";
 import { TrialCta } from "@/components/stocka/TrialCta";
@@ -23,7 +24,7 @@ export function StockaFinalCTA() {
                         )}
                     </h2>
                     <p className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground">
-                        14 días de prueba con todas las funcionalidades y hasta 3 sucursales.
+                        {site.stocka.trialDays} días de prueba con todas las funciones, hasta {site.stocka.trial.branches} sucursales, {site.stocka.trial.registers} cajas abiertas a la vez y {site.stocka.trial.users} usuarios.
                     </p>
                     <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
                         <TrialCta ubicacion="cta_final" className="h-14 w-full px-8 text-base sm:w-auto" />

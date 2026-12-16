@@ -1,5 +1,4 @@
 // Datos estructurados (schema.org / JSON-LD). Se arman desde los mismos datos que muestra la página.
-import { FEATURES } from "./features";
 import { site } from "./site";
 
 export type Faq = { q: string; a: string };
@@ -44,15 +43,23 @@ export function organizationSchema() {
 /** Funcionalidades de Stocka para featureList. Solo lo que ya está disponible. */
 function stockaFeatureList() {
     return [
-        "Multi-sucursal con stock separado por sucursal",
+        "Multi-sucursal con stock separado por sucursal y depósito",
+        "Facturación electrónica ARCA (ex-AFIP): Facturas A, B y C, Padrón CUIT/DNI, lote de Ticket X y Libro IVA Compras",
+        "Cobros con Mercado Pago desde el punto de venta",
         "Transferencias entre sucursales con confirmación de recepción",
+        "Pedidos y gestión de depósito",
         "Motor de precios: listas de precios, reglas por día y recargos por medio de pago",
+        "Promociones y presupuestos",
         "Turnos de caja con arqueo ciego",
-        "Cuenta corriente de clientes con límites de crédito",
+        "Cuenta corriente de clientes con límites de crédito por sucursal",
+        "Órdenes de compra y proveedores",
+        "Gastos simples y recurrentes",
+        "Roles del sistema y permisos a medida",
+        "Personalización de comprobantes PDF y emails",
         "Auditoría inmutable con contra-asientos",
-        "Stocky, asistente con inteligencia artificial",
-        "Cajas, productos, clientes, proveedores y ventas ilimitados",
-        ...(FEATURES.facturacionElectronica === "disponible" ? ["Facturación electrónica AFIP/ARCA (Facturas A, B y C)"] : []),
+        "Stocky, agente con inteligencia artificial (Tokens Stocka)",
+        "Soporte por WhatsApp y tickets en todos los planes",
+        "Ventas, clientes y cajas registradas ilimitados",
     ];
 }
 
@@ -65,7 +72,7 @@ export function stockaSoftwareSchema() {
         operatingSystem: "Web",
         url: `${site.url}/`,
         description:
-            "ERP y punto de venta para ferreterías, distribuidoras y cadenas de locales: stock separado por sucursal, precios flexibles, cajas con arqueo ciego y auditoría inmutable.",
+            "ERP y punto de venta para ferreterías, distribuidoras y cadenas de locales: stock separado por sucursal, facturación electrónica ARCA, Mercado Pago en el POS, precios flexibles, cajas con arqueo ciego y auditoría inmutable.",
         publisher: { "@id": orgId },
         featureList: stockaFeatureList(),
         offers: site.stocka.plans.map((plan) =>
@@ -73,7 +80,7 @@ export function stockaSoftwareSchema() {
                 ? {
                       "@type": "Offer",
                       name: `Stocka ${plan.name}`,
-                      description: `${plan.branches}. Precio por mes, con pago mensual.`,
+                      description: `${plan.branches}. ${plan.quotasSummary}. Precio de referencia por mes con pago mensual; se cobra en ARS vía Mercado Pago.`,
                       price: plan.monthly,
                       priceCurrency: "USD",
                       priceSpecification: {
@@ -86,7 +93,7 @@ export function stockaSoftwareSchema() {
                 : {
                       "@type": "Offer",
                       name: `Stocka ${plan.name}`,
-                      description: `${plan.branches}. Precio a convenir.`,
+                      description: "Plan a medida. Precio a convenir.",
                   }
         ),
     };

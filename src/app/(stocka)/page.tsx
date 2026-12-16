@@ -21,10 +21,9 @@ import { TrialLink } from "@/components/stocka/TrialCta";
 
 export const metadata: Metadata = pageMetadata({
   path: "/",
-  // Facturación electrónica: no va en title ni description mientras FEATURES.facturacionElectronica sea "proximamente".
   title: "Sistema de stock y punto de venta para comercios | Stocka",
   description:
-    "ERP y POS para ferreterías, distribuidoras y cadenas: stock por sucursal, arqueo ciego y auditoría inmutable. Probalo 14 días gratis, sin tarjeta.",
+    "ERP y POS para ferreterías, distribuidoras y cadenas: stock por sucursal, factura ARCA, arqueo ciego y auditoría inmutable. Probalo 30 días gratis, sin tarjeta.",
   ogTitle: "Stocka — Sistema de stock y punto de venta para comercios",
   ogDescription: "Cajas a prueba de fraude, stock por sucursal y auditoría que nadie puede borrar. Por Axeliron.",
 });
@@ -41,39 +40,43 @@ const marqueeItems = [
 ];
 
 const [starter, pro, ultra] = site.stocka.plans;
+const { trialDays, trial, annualDiscountPercent } = site.stocka;
 
 // Fuente única: la FAQ visible y el JSON-LD FAQPage salen de este array.
 // Las preguntas con `a: null` esperan respuesta (TODO) y no se publican ni en la página ni en el JSON-LD.
 const faqDrafts: { q: string; a: string | null }[] = [
   {
     q: "¿Qué planes y precios tienen?",
-    a: `Se paga por cantidad de sucursales, no por volumen: ${starter.name} (${starter.branches.toLowerCase()}) US$ ${starter.monthly}/mes, ${pro.name} (${pro.branches.toLowerCase()}) US$ ${pro.monthly}/mes y ${ultra.name} (${ultra.branches.toLowerCase()}) US$ ${ultra.monthly}/mes. Pagando por año sale US$ ${starter.annual}, ${pro.annual} y ${ultra.annual} por mes. Para más de 10 sucursales, Enterprise se arma a medida.`,
+    a: `Se paga por cantidad de sucursales, no por volumen de ventas: ${starter.name} (${starter.branches.toLowerCase()}) US$ ${starter.monthly}/mes, ${pro.name} (${pro.branches.toLowerCase()}) US$ ${pro.monthly}/mes y ${ultra.name} (${ultra.branches.toLowerCase()}) US$ ${ultra.monthly}/mes. Pagando por año tenés ${annualDiscountPercent} % OFF: US$ ${starter.annual}, ${pro.annual} y ${ultra.annual} por mes. Si necesitás más, Enterprise se arma 100 % a medida.`,
   },
   {
-    // TODO: completar la moneda de cobro (USD, pesos al tipo de cambio X, etc.)
     q: "¿En qué moneda se cobra?",
-    a: null,
+    a: "Los precios están en dólares como referencia, pero se cobran en pesos argentinos (ARS) vía Mercado Pago, a la cotización vigente de DólarHoy (el valor más alto entre compra y venta).",
   },
   {
     q: "¿Sirve para mi rubro?",
     a: "Sí, si vendés en mostrador y manejás stock: Stocka está pensado para ferreterías, distribuidoras, corralones, mayoristas, cadenas de locales y comercios con depósito. Vende por fracción con cantidades decimales (cable por metro, clavos por kilo), maneja listas de precios distintas para gremio y consumidor final y separa el stock de cada sucursal y depósito.",
   },
   {
-    q: "¿Qué incluye la prueba gratis de 14 días?",
+    q: `¿Qué incluye la prueba gratis de ${trialDays} días?`,
     a:
-      trialMode === "registro"
-        ? "Todas las funcionalidades y hasta 3 sucursales, sin cargar tarjeta. Entrás desde el botón «Iniciar prueba GRATIS» y arrancás la prueba. Si te sirve, elegís el plan que corresponde a tu cantidad de sucursales."
-        : "Todas las funcionalidades y hasta 3 sucursales, sin cargar tarjeta. Para arrancarla, agendá una demo gratuita: vemos cómo funciona tu negocio y coordinamos el inicio de tu prueba. Si te sirve, elegís el plan que corresponde a tu cantidad de sucursales.",
+      `Todas las funciones, sin cargar tarjeta: hasta ${trial.branches} sucursales, ${trial.registers} cajas abiertas a la vez, ${trial.users} usuarios, ${trial.skus} productos, ${trial.priceLists} listas de precios y ${trial.tokens} Tokens Stocka para Stocky. ` +
+      (trialMode === "registro"
+        ? "Entrás desde el botón «Iniciar prueba GRATIS» y arrancás la prueba. Si te sirve, elegís el plan que corresponde a tu cantidad de sucursales."
+        : "Para arrancarla, agendá una demo gratuita: vemos cómo funciona tu negocio y coordinamos el inicio de tu prueba. Si te sirve, elegís el plan que corresponde a tu cantidad de sucursales."),
   },
   {
     q: "¿Cómo funciona el arqueo ciego?",
     a: "Al cerrar el turno, el cajero declara el efectivo que contó en el cajón sin ver cuánto esperaba el sistema. Cualquier faltante o sobrante queda registrado y le llega como alerta al dueño.",
   },
-  // Texto según FEATURES.facturacionElectronica (src/content/facturacion.ts)
   facturacionFaq,
   {
     q: "¿Qué es Stocky?",
-    a: "Es el agente de IA de Stocka, incluido en todos los planes con créditos mensuales. Responde dudas sobre el sistema y propone operaciones del ERP según tus permisos y sucursales, siempre con tu confirmación en un clic. Las recargas de créditos nunca vencen.",
+    a: `Es el agente de IA de Stocka, con la misma potencia en todos los planes. Responde dudas sobre el sistema y propone operaciones del ERP según tus permisos y sucursales, siempre con tu confirmación en un clic. Cada plan trae Tokens Stocka mensuales (${starter.tokensLabel} en ${starter.name}, ${pro.tokensLabel} en ${pro.name} y ${ultra.tokensLabel} en ${ultra.name}) y podés recargar desde US$ ${site.stocka.tokenTopUpFrom}, sin vencimiento.`,
+  },
+  {
+    q: "¿Qué soporte tengo?",
+    a: "En todos los planes tenés soporte por WhatsApp dedicado y tickets desde el mismo sistema.",
   },
   {
     q: "¿Se puede borrar una venta mal cobrada?",
@@ -117,7 +120,7 @@ export default function Home() {
             Agendá una demo. <Serif className="text-brand">Mirá Stocka en acción.</Serif>
           </>
         }
-        subtitle="Una llamada corta y gratuita. Salís sabiendo cómo quedaría tu comercio en Stocka, qué plan te conviene y cómo arrancar tu prueba de 14 días."
+        subtitle={`Una llamada corta y gratuita. Salís sabiendo cómo quedaría tu comercio en Stocka, qué plan te conviene y cómo arrancar tu prueba de ${trialDays} días.`}
         agenda={agenda}
       />
       <FAQ faqs={faqs} />
@@ -126,7 +129,7 @@ export default function Home() {
         summary={
           <>
             <span className="font-semibold">Stocka ERP</span>
-            <span className="text-muted-foreground"> · 14 días</span>
+            <span className="text-muted-foreground"> · {trialDays} días gratis</span>
           </>
         }
         whatsappMessage={site.stocka.whatsappMessage}

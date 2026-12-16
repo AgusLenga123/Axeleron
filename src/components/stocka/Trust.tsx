@@ -88,13 +88,13 @@ export function Audit() {
 }
 
 const unlimited = [
-    { icon: Store, title: "Cajas y cajeros", text: "Abrí todas las cajas que necesites en hora pico sin pagar licencias por usuario." },
-    { icon: Package, title: "Productos y SKUs", text: "Cargá todo tu catálogo aunque manejes decenas de miles de artículos." },
-    { icon: Users, title: "Clientes y proveedores", text: "Sin tope en tu cartera de cuentas corrientes ni en tu padrón de proveedores." },
-    { icon: Receipt, title: "Ventas y comprobantes", text: "Vendé todo el día sin cuotas mensuales ni límites de tickets emitidos." },
+    { icon: Receipt, title: "Ventas y comprobantes", text: "Vendé todo el día sin cuotas ni límites de tickets o facturas emitidas." },
+    { icon: Users, title: "Clientes y cuentas corrientes", text: "Sin tope en tu cartera de clientes ni en los saldos que llevás a cuenta." },
+    { icon: Package, title: "Proveedores y compras", text: "Desde el plan Pro, registrá todos los proveedores y órdenes de compra que necesites." },
+    { icon: Store, title: "Cajas registradas", text: "Dá de alta todas las cajas que quieras; el plan solo define cuántas abrís a la vez." },
 ];
 
-/** Franja "Sin topes ocultos": todo ilimitado, se paga por sucursal. */
+/** Franja "Sin topes ocultos": lo que es ilimitado en todos los planes. */
 export function NoLimits() {
     return (
         <section className="relative border-y border-white/[0.06] bg-surface/40 py-20 md:py-28">
@@ -106,7 +106,7 @@ export function NoLimits() {
                             Pagás por sucursal, <Serif className="text-brand">no por volumen.</Serif>
                         </>
                     }
-                    subtitle="Todos los planes incluyen operación sin límites: nunca se cobra extra por sumar cajeros, ampliar tu catálogo ni emitir más tickets."
+                    subtitle="Nunca se cobra extra por vender más. Cada plan define sucursales, cajas abiertas a la vez, usuarios, productos y listas de precios."
                 />
 
                 <div className="mx-auto mt-14 grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-4">

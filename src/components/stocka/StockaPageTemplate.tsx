@@ -8,11 +8,9 @@ import { CtaButton, Eyebrow, Reveal, SectionHeading, Serif } from "@/components/
 import { FAQ } from "@/components/landing/FAQ";
 import { StickyCTA } from "@/components/landing/FinalCTA";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { ComingSoonBadge } from "@/components/stocka/ComingSoonBadge";
 import { DemoVideo } from "@/components/stocka/Demos";
 import { Plans } from "@/components/stocka/Plans";
 import { TrialCta, TrialLink } from "@/components/stocka/TrialCta";
-import { WaitlistForm } from "@/components/stocka/WaitlistForm";
 
 const tones = { neg: "text-rose-400", pos: "text-lime", warn: "text-amber-300" };
 
@@ -76,28 +74,16 @@ export function StockaPageTemplate({ page }: { page: StockaPage }) {
                     </h1>
                     <p className="mt-4 text-balance text-[44px] font-semibold leading-[0.98] tracking-[-0.045em] sm:text-6xl md:text-7xl">
                         <BrandIA text={page.headline} />
-                        {page.comingSoon && <ComingSoonBadge className="ml-3 translate-y-[-0.35em] align-middle text-xs md:text-sm" />}
                     </p>
                     <p className="mx-auto mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground md:text-xl">{page.intro}</p>
 
                     <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                        {page.waitlist ? (
-                            <>
-                                <CtaButton href="#lista-de-espera" className="h-14 w-full px-8 text-base sm:w-auto">
-                                    Anotarme en la lista de espera
-                                </CtaButton>
-                                <TrialCta ubicacion={`${page.slug}_hero`} variant="ghost" arrow={false} className="h-14 w-full px-8 text-base sm:w-auto" />
-                            </>
-                        ) : (
-                            <>
-                                <TrialCta ubicacion={`${page.slug}_hero`} className="h-14 w-full px-8 text-base sm:w-auto" />
-                                <CtaButton href="#planes" variant="ghost" arrow={false} className="h-14 w-full px-8 text-base sm:w-auto">
-                                    Ver planes
-                                </CtaButton>
-                            </>
-                        )}
+                        <TrialCta ubicacion={`${page.slug}_hero`} className="h-14 w-full px-8 text-base sm:w-auto" />
+                        <CtaButton href="#planes" variant="ghost" arrow={false} className="h-14 w-full px-8 text-base sm:w-auto">
+                            Ver planes
+                        </CtaButton>
                     </div>
-                    <p className="mt-5 text-sm text-muted-foreground">14 días gratis · Sin tarjeta · Hasta 3 sucursales</p>
+                    <p className="mt-5 text-sm text-muted-foreground">{site.stocka.trialDays} días gratis · Sin tarjeta · Hasta 3 sucursales</p>
                 </div>
             </section>
 
@@ -183,7 +169,6 @@ export function StockaPageTemplate({ page }: { page: StockaPage }) {
                     {page.note && (
                         <Reveal delay={0.1} className="mx-auto mt-12 max-w-6xl">
                             <p className="flex flex-col items-start gap-3 rounded-2xl border border-white/[0.08] bg-surface px-5 py-4 text-sm leading-relaxed text-white/80 sm:flex-row sm:items-center">
-                                {page.note.comingSoon && <ComingSoonBadge />}
                                 <span>{page.note.text}</span>
                             </p>
                         </Reveal>
@@ -191,8 +176,8 @@ export function StockaPageTemplate({ page }: { page: StockaPage }) {
                 </div>
             </section>
 
-            {/* CTA: lista de espera o prueba gratis, y link a la agenda */}
-            <section id={page.waitlist ? "lista-de-espera" : undefined} className="relative scroll-mt-24 px-4 py-16 md:py-24">
+            {/* CTA: prueba gratis y link a la agenda */}
+            <section className="relative scroll-mt-24 px-4 py-16 md:py-24">
                 <Reveal className="relative mx-auto max-w-5xl overflow-hidden rounded-[36px] border border-white/10 bg-surface px-6 py-14 md:px-14 md:py-20">
                     <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(139,92,246,0.3),transparent_60%)]" />
                     <div className="relative mx-auto max-w-2xl text-center">
@@ -201,21 +186,9 @@ export function StockaPageTemplate({ page }: { page: StockaPage }) {
                         </h2>
                         <p className="mt-4 text-lg text-muted-foreground">{page.cta.text}</p>
 
-                        {page.waitlist ? (
-                            <>
-                                <WaitlistForm className="mt-10 text-left" />
-                                <div className="mt-10 border-t border-white/[0.08] pt-8">
-                                    <p className="text-[15px] text-white/80">Mientras tanto, empezá hoy con stock, caja y punto de venta.</p>
-                                    <div className="mt-5 flex justify-center">
-                                        <TrialCta ubicacion={`${page.slug}_cta`} variant="ghost" className="h-12 w-full px-7 sm:w-auto" />
-                                    </div>
-                                </div>
-                            </>
-                        ) : (
-                            <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                                <TrialCta ubicacion={`${page.slug}_cta`} className="h-14 w-full px-8 text-base sm:w-auto" />
-                            </div>
-                        )}
+                        <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                            <TrialCta ubicacion={`${page.slug}_cta`} className="h-14 w-full px-8 text-base sm:w-auto" />
+                        </div>
 
                         <p className="mt-8 flex items-center justify-center gap-2 text-sm text-muted-foreground">
                             <CalendarDays className="h-4 w-4 text-cyan" aria-hidden />
@@ -236,7 +209,7 @@ export function StockaPageTemplate({ page }: { page: StockaPage }) {
                 summary={
                     <>
                         <span className="font-semibold">Stocka ERP</span>
-                        <span className="text-muted-foreground"> · 14 días</span>
+                        <span className="text-muted-foreground"> · {site.stocka.trialDays} días gratis</span>
                     </>
                 }
                 whatsappMessage={site.stocka.whatsappMessage}

@@ -15,8 +15,7 @@ export type AnalyticsEvent =
     | "plan_toggle"
     | "video_play"
     | "faq_open"
-    | "calendly_booked"
-    | "facturacion_waitlist_submit";
+    | "calendly_booked";
 
 export function track(event: AnalyticsEvent, params: Record<string, string | number | boolean | undefined> = {}) {
     if (typeof window === "undefined") return;

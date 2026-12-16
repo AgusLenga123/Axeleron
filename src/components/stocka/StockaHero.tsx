@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { Check, ScanLine, ShieldAlert } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { site } from "@/lib/site";
 import { CtaButton, Serif } from "@/components/landing/ui";
 import { TrialCta } from "@/components/stocka/TrialCta";
 
@@ -18,7 +19,7 @@ function enter(delay: number, duration: number, opts: { name?: string; y?: numbe
     } as CSSProperties;
 }
 
-const perks = ["14 días gratis", "Sin tarjeta", "Todas las funcionalidades", "Hasta 3 sucursales"];
+const perks = [`${site.stocka.trialDays} días gratis`, "Sin tarjeta", "Todas las funciones", "Hasta 3 sucursales"];
 
 export function StockaHero() {
     return (

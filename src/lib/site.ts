@@ -50,44 +50,71 @@ export const site = {
         // (salvo que NEXT_PUBLIC_APP_REGISTER_URL indique otra URL, ver src/lib/trial.ts).
         erpUrl: "https://erp.stocka.axeliron.com/",
         posUrl: "https://pos.stocka.axeliron.com/",
-        // Planes: se paga por sucursal. monthly/annual en US$ por mes (annual = precio mensual pagando por año).
-        // null = "A convenir". credits = créditos mensuales de Stocky (IA).
+        // Prueba gratis: todas las funciones, sin tarjeta. Cupos de la prueba en `trial`.
+        trialDays: 30,
+        trial: {
+            branches: 3,
+            registers: 3,
+            users: 10,
+            skus: "5.000",
+            priceLists: 7,
+            tokens: "1.000",
+        },
+        // Descuento pagando por año (sobre el precio mensual).
+        annualDiscountPercent: 30,
+        // Recargas de Tokens Stocka (Stocky IA): sin vencimiento, desde US$ 1 cada 1.000 tokens.
+        tokenTopUpFrom: 1,
+        // Planes vigentes de Stocka v1.4.
+        // Precios de referencia en USD (se abonan en ARS vía Mercado Pago a cotización DólarHoy).
+        // `monthly: null` identifica a Enterprise (100 % personalizado, sin números ni cupos fijos).
         plans: [
             {
+                code: "starter",
                 name: "Starter",
                 branches: "1 sucursal",
-                monthly: 39 as number | null,
-                annual: 32 as number | null,
-                credits: "100",
+                monthly: 35 as number | null,
+                annual: 25 as number | null,
+                tokensLabel: "2.500 tokens/mes" as string | null,
+                quotasSummary: "1 caja simultánea · 2 usuarios · 5.000 productos" as string | null,
                 featured: false,
-                profile: "Negocio barrial o ferretería de mostrador único que digitaliza ventas, stock e IA operativa.",
+                profile:
+                    "Comercio de mostrador único que digitaliza ventas, stock, ARCA básico, promociones, gastos simples y Stocky IA.",
             },
             {
+                code: "pro",
                 name: "Pro",
-                branches: "Hasta 3 sucursales",
-                monthly: 95 as number | null,
-                annual: 79 as number | null,
-                credits: "250",
+                branches: "Hasta 2 sucursales",
+                monthly: 70 as number | null,
+                annual: 49 as number | null,
+                tokensLabel: "10.000 tokens/mes" as string | null,
+                quotasSummary: "2 cajas simultáneas · 6 usuarios · 10.000 productos" as string | null,
                 featured: true,
-                profile: "Local comercial con depósito o negocio con hasta 3 sucursales. Control formal de compras y egresos.",
+                profile:
+                    "Negocio con depósito o hasta 2 locales: suma arqueo ciego, compras, transferencias, Mercado Pago en POS, pedidos y ARCA avanzado.",
             },
             {
+                code: "ultra",
                 name: "Ultra",
-                branches: "Hasta 10 sucursales",
-                monthly: 199 as number | null,
-                annual: 165 as number | null,
-                credits: "500",
+                branches: "Hasta 5 sucursales",
+                monthly: 150 as number | null,
+                annual: 105 as number | null,
+                tokensLabel: "25.000 tokens/mes" as string | null,
+                quotasSummary: "5 cajas simultáneas · 20 usuarios · 20.000 productos" as string | null,
                 featured: false,
-                profile: "Cadenas medianas o distribuidoras con mandos medios, auditoría estricta y roles específicos.",
+                profile:
+                    "Cadenas medianas o distribuidoras con hasta 5 locales, mandos medios, roles a medida reutilizables, SMTP propio y auditoría ilimitada.",
             },
             {
+                code: "enterprise",
                 name: "Enterprise",
-                branches: "+10 sucursales",
+                branches: "A medida",
                 monthly: null as number | null,
                 annual: null as number | null,
-                credits: "1.500+",
+                tokensLabel: null as string | null,
+                quotasSummary: null as string | null,
                 featured: false,
-                profile: "Grandes redes comerciales o franquicias. Contratación asistida mediante contacto comercial.",
+                profile:
+                    "Definimos sucursales, cajas, usuarios, integraciones, tokens Stocky y soporte 100 % adaptados a tu empresa.",
             },
         ],
     },

@@ -45,7 +45,6 @@ jobs:
         env:
           NEXT_PUBLIC_GTM_ID: ${{ vars.NEXT_PUBLIC_GTM_ID }}
           NEXT_PUBLIC_APP_REGISTER_URL: ${{ vars.NEXT_PUBLIC_APP_REGISTER_URL }}
-          NEXT_PUBLIC_WAITLIST_ENDPOINT: ${{ vars.NEXT_PUBLIC_WAITLIST_ENDPOINT }}
 
       # Historia lineal en `deploy` (sin force-push) para que DonWeb pueda hacer `git pull` sin conflictos
       - name: Publicar el sitio en la rama deploy

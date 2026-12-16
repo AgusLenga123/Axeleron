@@ -168,7 +168,7 @@ export function DemoVideo() {
                                 </span>
                                 <div>
                                     <p className="text-lg font-semibold tracking-tight md:text-xl">Mirá Stocka en acción</p>
-                                    <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">Video demo · próximamente</p>
+                                    <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">Video demo · en preparación</p>
                                 </div>
                             </div>
                         </div>

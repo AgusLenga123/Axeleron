@@ -5,8 +5,7 @@ import { Check, HelpCircle, Minus, Sparkles } from "lucide-react";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { track } from "@/lib/analytics";
-import { facturacionCopy, facturacionDisponible } from "@/content/facturacion";
-import { ComingSoonBadge } from "@/components/stocka/ComingSoonBadge";
+import { facturacionCopy } from "@/content/facturacion";
 import { usePathname } from "next/navigation";
 import { demoHrefFor } from "@/lib/trial";
 import { CtaButton, Reveal, SectionHeading, Serif } from "@/components/landing/ui";
@@ -14,103 +13,115 @@ import { TrialCta } from "@/components/stocka/TrialCta";
 
 type Billing = "monthly" | "annual";
 
-/** Celda de la comparativa: true = incluido, false = no incluido, "proximamente" = badge, texto = valor. */
+/** Celda de la comparativa: true = incluido, false = no incluido, texto = valor. */
 type Cell = boolean | string;
 
-// Facturación electrónica: badge "Próximamente" en cada plan hasta que FEATURES la marque como disponible.
-// TODO: confirmar si al lanzarse va en todos los planes o solo en algunos (hoy se muestra en los 4).
-const facturacionCell: Cell = facturacionDisponible ? true : "proximamente";
-
-const capabilities: { name: string; help: string; values: [Cell, Cell, Cell, Cell] }[] = [
+// Valores de Starter, Pro y Ultra. La columna Enterprise no lleva números ni tildes: siempre dice "A medida".
+const capabilities: { name: string; help: string; values: [Cell, Cell, Cell] }[] = [
     {
-        name: "Sucursales y depósitos permitidos",
-        help: "Cantidad máxima de locales físicos o depósitos que podés operar con inventario y cajas independientes.",
-        values: ["1 sucursal", "Hasta 3", "Hasta 10", "+10"],
+        name: "Sucursales y depósitos",
+        help: "Cantidad de locales o depósitos con stock propio. Starter es un solo local sin depósito; Pro permite 2 (por ejemplo, 1 local y 1 depósito).",
+        values: ["1 (sin depósito)", "Hasta 2", "Hasta 5"],
     },
     {
-        name: "Cajas, productos, clientes y ventas",
-        help: "Sin tope en la cantidad de puestos de cobro, artículos del catálogo, clientes, proveedores ni comprobantes emitidos.",
-        values: ["Ilimitados", "Ilimitados", "Ilimitados", "Ilimitados"],
+        name: "Cajas abiertas a la vez",
+        help: "Cajas con turno abierto en simultáneo. Podés registrar todas las cajas que quieras: el plan define cuántas operan al mismo tiempo.",
+        values: ["1", "2", "5"],
     },
     {
-        name: "Punto de venta (POS) y emisión de tickets",
-        help: "Pantalla de mostrador rápida con lector de códigos de barras, varios carritos simultáneos y emisión de Ticket X.",
-        values: [true, true, true, true],
+        name: "Usuarios activos",
+        help: "Personas con acceso al sistema (cajeros, supervisores, depósito y administración).",
+        values: ["2", "6", "20"],
     },
     {
-        name: "Facturación electrónica AFIP/ARCA",
+        name: "Productos / SKUs",
+        help: "Artículos que podés tener cargados en el catálogo unificado de la empresa.",
+        values: ["5.000", "10.000", "20.000"],
+    },
+    {
+        name: "Listas de precios",
+        help: "Listas con porcentaje general y excepciones por producto o sucursal. Cada lista se asigna directamente al cliente.",
+        values: ["2", "7", "20"],
+    },
+    {
+        name: "Ventas, clientes y cajas registradas",
+        help: "Sin tope en comprobantes emitidos, clientes con cuenta corriente ni cajas dadas de alta, en todos los planes.",
+        values: ["Ilimitados", "Ilimitados", "Ilimitados"],
+    },
+    {
+        name: "Punto de venta (POS) e inventario por sucursal",
+        help: "Mostrador rápido con lector de códigos de barras, varios carritos simultáneos y Ticket X, con stock aislado por sucursal, cantidades decimales y alertas de stock mínimo.",
+        values: [true, true, true],
+    },
+    {
+        name: "Facturación electrónica ARCA (ex-AFIP)",
         help: facturacionCopy.planRowHelp,
-        values: [facturacionCell, facturacionCell, facturacionCell, facturacionCell],
+        values: ["ARCA básico", "ARCA avanzado", "ARCA avanzado"],
     },
     {
-        name: "Control de inventario por producto",
-        help: "Stock aislado por sucursal con soporte para cantidades decimales (kilos, metros) y alertas de stock mínimo.",
-        values: [true, true, true, true],
+        name: "Cuentas de fondos y Mercado Pago en el POS",
+        help: "Seguimiento de en qué caja, banco o billetera entra y sale cada pago. Desde Pro cobrás con Mercado Pago directamente desde el punto de venta.",
+        values: ["Cuentas de fondos", "+ Mercado Pago en POS", "+ Mercado Pago en POS"],
     },
     {
-        name: "Cuentas de fondos (cajas, bancos, billeteras)",
-        help: "Seguimiento en tiempo real de en qué caja física, cuenta bancaria o billetera digital entra y sale cada pago.",
-        values: [true, true, true, true],
+        name: "Promociones y presupuestos",
+        help: "Armá promociones que el POS aplica solo y emití presupuestos que después se convierten en venta.",
+        values: [true, true, true],
     },
     {
-        name: "Control de turnos de caja",
+        name: "Turnos de caja",
         help: "Apertura y cierre de cada turno heredando el efectivo dejado en el cajón y registrando retiros con motivo obligatorio.",
-        values: ["Turno estándar", "Turno avanzado", "Turno avanzado", "Turno avanzado"],
+        values: ["Turno estándar", "Turno avanzado", "Turno avanzado"],
     },
     {
         name: "Arqueo ciego contra fraudes",
         help: "Al cerrar el turno, el cajero declara el efectivo contado sin ver cuánto esperaba el sistema; cualquier faltante o sobrante alerta al dueño.",
-        values: [false, true, true, true],
+        values: [false, true, true],
     },
     {
         name: "Cuenta corriente de clientes",
-        help: "Llevá saldos y cobros de clientes recurrentes. Desde Pro sumás segmentos con listas de precios automáticas y límites de crédito por sucursal.",
-        values: ["Saldo y pagos simples", "Límites y segmentos", "Límites y segmentos", "Límites y segmentos"],
+        help: "Saldos y cobros de clientes recurrentes, con su lista de precios asignada. Desde Pro sumás límites de crédito por sucursal.",
+        values: ["Saldo y pagos simples", "Límites de crédito por sucursal", "Límites de crédito por sucursal"],
     },
     {
-        name: "Órdenes de compra, proveedores y garantías a $ 0",
-        help: "Registrá pedidos y recepciones de proveedores actualizando el costo de reposición, y reingresá reposiciones por garantía de fábrica a $ 0.",
-        values: [false, true, true, true],
+        name: "Proveedores, órdenes de compra y garantías a $ 0",
+        help: "Proveedores y compras ilimitados: registrá pedidos y recepciones actualizando el costo de reposición, y reingresá reposiciones por garantía de fábrica a $ 0.",
+        values: [false, true, true],
     },
     {
-        name: "Transferencias entre sucursales y en tránsito",
-        help: "Enviá mercadería entre sucursales con seguimiento en tránsito, recepción parcial y reintegro automático al origen si llega mercadería dañada.",
-        values: [false, true, true, true],
+        name: "Transferencias, pedidos y depósito",
+        help: "Enviá mercadería entre sucursales con seguimiento en tránsito y recepción parcial, y gestioná pedidos con el rol de Depósito.",
+        values: [false, true, true],
     },
     {
-        name: "Gastos operativos del negocio",
-        help: "Registrá y categorizá egresos como alquileres, luz, sueldos o fletes, descontándolos directamente de la cuenta de fondos que paga.",
-        values: [false, true, true, true],
+        name: "Gastos del negocio",
+        help: "Registrá egresos como alquileres, luz o fletes descontándolos de la cuenta que paga. Desde Pro programás gastos recurrentes.",
+        values: ["Gastos simples", "+ Gastos recurrentes", "+ Gastos recurrentes"],
     },
     {
-        name: "Roles del sistema (Admin, Supervisor, Cajero)",
-        help: "Tres perfiles predefinidos que separan quién vende en caja, quién autoriza anulaciones y quién administra todo el negocio.",
-        values: [true, true, true, true],
-    },
-    {
-        name: "Roles a medida (permisos personalizados)",
-        help: "Creá roles específicos para cada puesto (por ejemplo, comprador o encargado de depósito) eligiendo exactamente qué permisos asignar.",
-        values: [false, false, true, true],
+        name: "Roles y permisos",
+        help: "4 roles del sistema (Admin, Supervisor, Cajero y Depósito) en todos los planes. Pro suma permisos a medida por empleado y Ultra, roles a medida reutilizables.",
+        values: ["4 roles del sistema", "+ Permisos por empleado", "+ Roles reutilizables"],
     },
     {
         name: "Retención del historial de auditoría",
         help: "Antigüedad disponible en el registro inmutable de anulaciones, ajustes de stock, cierres forzosos y cambios sensibles.",
-        values: ["Últimos 30 días", "Último año", "Ilimitada", "Ilimitada"],
+        values: ["Últimos 30 días", "Último año", "Ilimitada"],
     },
     {
-        name: "Servidor SMTP propio",
-        help: "Enviá comprobantes y Ticket X desde la dirección de correo propia de tu comercio usando tu servidor SMTP.",
-        values: [false, true, true, true],
+        name: "Comprobantes PDF/email y SMTP propio",
+        help: "Personalizá tus comprobantes PDF y emails. En Ultra los enviás desde la dirección de correo de tu comercio con tu propio servidor SMTP.",
+        values: ["Personalización", "Personalización", "+ SMTP propio"],
     },
     {
-        name: "Stocky — Agente IA operativo",
-        help: "Incluido en todos los planes. Responde dudas sobre el sistema y propone operaciones del ERP según tus permisos y sucursales, siempre con tu confirmación en un clic. Los créditos extra por recarga nunca vencen.",
-        values: ["100 créditos/mes", "250 créditos/mes", "500 créditos/mes", "1.500+ créditos/mes"],
+        name: "Stocky — Agente IA (Tokens Stocka)",
+        help: "Misma potencia en todos los planes: responde dudas y propone operaciones del ERP según tus permisos, siempre con tu confirmación. Recargas sin vencimiento desde US$ 1 cada 1.000 tokens.",
+        values: ["2.500 tokens/mes", "10.000 tokens/mes", "25.000 tokens/mes"],
     },
     {
-        name: "Canal de soporte",
-        help: "Medio de atención incluido en tu plan para consultas técnicas y acompañamiento de tu equipo.",
-        values: ["Mesa de ayuda / email", "Email preferencial", "WhatsApp dedicado", "Gerente de cuenta y SLA"],
+        name: "Soporte",
+        help: "Soporte por WhatsApp dedicado y tickets desde el mismo sistema, en todos los planes.",
+        values: ["WhatsApp + tickets", "WhatsApp + tickets", "WhatsApp + tickets"],
     },
 ];
 
@@ -159,7 +170,7 @@ export function Plans() {
                             </button>
                         ))}
                     </div>
-                    <p className="text-sm text-muted-foreground">El anual sale más barato por mes</p>
+                    <p className="text-sm text-muted-foreground">{site.stocka.annualDiscountPercent} % OFF pagando por año</p>
                 </Reveal>
 
                 <div className="mx-auto mt-10 grid max-w-6xl gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -184,7 +195,9 @@ export function Plans() {
                                             </span>
                                         )}
                                     </div>
-                                    <p className="mt-1 text-sm font-medium">{plan.branches}</p>
+                                    <p className="mt-1 text-sm font-medium">
+                                        {enterprise ? "A medida para redes y operaciones especiales" : plan.branches}
+                                    </p>
 
                                     <div className="mt-5 flex min-h-[60px] items-baseline gap-2">
                                         {enterprise ? (
@@ -198,9 +211,7 @@ export function Plans() {
                                         )}
                                     </div>
                                     <div className="mt-2 min-h-[26px] text-[13px] text-muted-foreground">
-                                        {enterprise ? (
-                                            "Contrato anual"
-                                        ) : billing === "annual" && saving ? (
+                                        {enterprise ? null : billing === "annual" && saving ? (
                                             <span className="inline-block rounded-lg bg-lime/15 px-2.5 py-1 font-medium leading-snug text-lime">
                                                 Ahorrás US$ {saving} por mes pagando por año
                                             </span>
@@ -209,10 +220,15 @@ export function Plans() {
                                         )}
                                     </div>
 
-                                    <p className="mt-4 flex items-center gap-2 text-sm text-cyan">
-                                        <Sparkles className="h-4 w-4 shrink-0" />
-                                        Stocky incluido · {plan.credits} créditos/mes
-                                    </p>
+                                    {!enterprise && (
+                                        <>
+                                            <p className="mt-4 flex items-center gap-2 text-sm text-cyan">
+                                                <Sparkles className="h-4 w-4 shrink-0" />
+                                                Stocky incluido · {plan.tokensLabel}
+                                            </p>
+                                            <p className="mt-2 text-[13px] text-muted-foreground">{plan.quotasSummary}</p>
+                                        </>
+                                    )}
 
                                     <p className="mt-5 border-t border-white/[0.06] pt-5 text-sm leading-relaxed text-muted-foreground">{plan.profile}</p>
 
@@ -229,7 +245,7 @@ export function Plans() {
                                             </CtaButton>
                                         ) : (
                                             <TrialCta
-                                                ubicacion={`planes_${plan.name.toLowerCase()}`}
+                                                ubicacion={`planes_${plan.code}`}
                                                 variant={plan.featured ? "primary" : "ghost"}
                                                 arrow={plan.featured}
                                                 className="h-12 w-full"
@@ -244,9 +260,10 @@ export function Plans() {
 
                 <Reveal delay={0.15}>
                     <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-relaxed text-muted-foreground">
-                        Cajas, productos, clientes, proveedores y ventas son ilimitados en todos los planes.{" "}
-                        <span className="font-medium text-foreground">Stocky (IA)</span> viene incluido con cuota mensual de créditos y recargas sin
-                        vencimiento desde US$ 24.
+                        Ventas, clientes y cajas registradas son ilimitados en todos los planes (y proveedores y compras, desde Pro).{" "}
+                        <span className="font-medium text-foreground">Stocky (IA)</span> viene incluido con Tokens Stocka mensuales y recargas sin
+                        vencimiento desde US$ {site.stocka.tokenTopUpFrom}: packs de 10K, 25K y 50K tokens por US$ 10, 25 y 50, o Custom de 1K a 500K.
+                        Precios de referencia en USD, cobrados en pesos (ARS) vía Mercado Pago a la cotización vigente de DólarHoy.
                     </p>
                 </Reveal>
 
@@ -259,7 +276,6 @@ export function Plans() {
 function CellValue({ value }: { value: Cell }) {
     if (value === true) return <Check className="mx-auto h-4 w-4 text-lime" strokeWidth={3} aria-label="Incluido" />;
     if (value === false) return <Minus className="mx-auto h-4 w-4 text-white/25" aria-label="No incluido" />;
-    if (value === "proximamente") return <ComingSoonBadge />;
     return <span className="text-white/85">{value}</span>;
 }
 
@@ -315,12 +331,16 @@ function Comparison() {
                                                 />
                                             </button>
                                         </td>
-                                        {cap.values.map((v, j) => (
+                                        {[...cap.values, "A medida"].map((v, j) => (
                                             <td
                                                 key={j}
-                                                className={cn("px-3 py-3.5 text-center", site.stocka.plans[j].featured && "bg-white/[0.025]")}
+                                                className={cn(
+                                                    "px-3 py-3.5 text-center",
+                                                    site.stocka.plans[j].featured && "bg-white/[0.025]",
+                                                    j === 3 && "text-muted-foreground"
+                                                )}
                                             >
-                                                <CellValue value={v} />
+                                                {j === 3 ? <span className="text-[13px] text-muted-foreground">{v}</span> : <CellValue value={v} />}
                                             </td>
                                         ))}
                                     </tr>

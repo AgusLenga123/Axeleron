@@ -64,6 +64,20 @@ const features: {
     },
 ];
 
+/** Otros módulos incluidos (ver la comparativa de planes para el detalle por plan). */
+const moreModules = [
+    "Facturación ARCA",
+    "Mercado Pago en el POS",
+    "Pedidos y depósito",
+    "Promociones",
+    "Presupuestos",
+    "Compras y proveedores",
+    "Gastos simples y recurrentes",
+    "Roles y permisos a medida",
+    "PDF y emails personalizados",
+    "Stocky IA",
+];
+
 const tones = {
     neg: "text-rose-400",
     pos: "text-lime",
@@ -144,6 +158,19 @@ export function Features() {
                             {facturacionCopy.homeBlock.cta}
                             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                         </Link>
+                    </div>
+                </Reveal>
+
+                <Reveal delay={0.12} className="mx-auto mt-4 max-w-6xl">
+                    <div className="rounded-3xl border border-white/[0.08] bg-surface p-6 md:p-7">
+                        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">También incluye</p>
+                        <ul className="mt-4 flex flex-wrap gap-2">
+                            {moreModules.map((m) => (
+                                <li key={m} className="rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-sm text-white/85">
+                                    {m}
+                                </li>
+                            ))}
+                        </ul>
                     </div>
                 </Reveal>
 

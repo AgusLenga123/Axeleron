@@ -1,7 +1,7 @@
 // Páginas de Stocka por intención de búsqueda (/stocka/<slug>/).
 // Para sumar una página: agregá un objeto a `stockaPages`. Sale sola en el sitemap, el footer y los links de la home.
 import { site } from "@/lib/site";
-import { FACTURACION_LANZAMIENTO, facturacionDisponible, facturacionFaq } from "@/content/facturacion";
+import { facturacionFaq } from "@/content/facturacion";
 
 export type StockaPage = {
     slug: string;
@@ -13,8 +13,6 @@ export type StockaPage = {
     h1: string;
     /** Titular grande y corto. La palabra "IA" sale con el estilo de marca (cursiva + gradiente). */
     headline: string;
-    /** Muestra el badge "Próximamente" al lado del titular. */
-    comingSoon?: boolean;
     /** Subtítulo: una o dos frases cortas. */
     intro: string;
     /** Hasta 4: con 4 se arma una grilla de 2 x 2. */
@@ -28,96 +26,28 @@ export type StockaPage = {
         footnote?: string;
     };
     /** Línea destacada con el estado de una funcionalidad (ej. facturación). */
-    note?: { text: string; comingSoon: boolean };
+    note?: { text: string };
     cta: { heading: string; text: string };
-    /** Formulario de lista de espera en lugar del CTA principal. */
-    waitlist?: boolean;
     /** Preguntas con `a: null` esperan respuesta (TODO): no se publican ni en la página ni en el JSON-LD. */
     faqs: { q: string; a: string | null }[];
 };
 
 const [starter, pro, ultra] = site.stocka.plans;
-const cuando = FACTURACION_LANZAMIENTO ? `Sale ${FACTURACION_LANZAMIENTO}` : "Sale próximamente";
+const { trialDays } = site.stocka;
 
 /* ------------------------------------------------------------------ */
-/* Facturación electrónica: dos versiones, según FEATURES             */
+/* Facturación electrónica ARCA                                       */
 /* ------------------------------------------------------------------ */
 
-const facturacionProximamente: StockaPage = {
+const facturacion: StockaPage = {
     slug: "facturacion-electronica",
-    navLabel: "Facturación electrónica AFIP/ARCA",
-    title: "Facturación electrónica AFIP para comercios (próximamente) | Stocka",
+    navLabel: "Facturación electrónica ARCA",
+    title: "Facturación electrónica ARCA (ex-AFIP) para comercios | Stocka",
     description:
-        "Próximamente: Facturas A, B y C de AFIP/ARCA desde el punto de venta de Stocka. Hoy ya podés empezar con stock, caja y POS. Sumate a la lista de espera.",
-    h1: "Facturación electrónica AFIP/ARCA en tu punto de venta",
+        "Emití Facturas A, B y C de ARCA (ex-AFIP) desde el punto de venta de Stocka, sin cargar dos veces la venta. Incluida en todos los planes. Probalo 30 días gratis.",
+    h1: "Facturación electrónica ARCA (ex-AFIP) en tu punto de venta",
     headline: "Cobrá y facturá en un clic, con IA.",
-    comingSoon: true,
-    intro: "Facturas A, B y C de ARCA desde el mismo cobro, sin cargar la venta dos veces. Mientras sale, ya podés ordenar tu stock y tu caja.",
-    painsHeading: "Lo que va a cambiar en tu mostrador",
-    pains: [
-        {
-            title: "Una sola carga por venta",
-            pain: "Hoy cobrás en un sistema y después volvés a cargar la misma venta en el facturador.",
-            solution: "Con la integración, la factura sale del mismo cobro del POS: los ítems y el importe ya están ahí.",
-        },
-        {
-            title: "Menos errores de tipeo",
-            pain: "Copiar importes y datos del cliente a mano entre dos pantallas es donde aparecen las diferencias.",
-            solution: "La factura toma los datos de la venta registrada en Stocka, sin copiarlos de un lado a otro.",
-        },
-        {
-            title: "Arrancar hoy, sin esperar",
-            pain: "No querés frenar el orden de tu stock y tus cajas hasta que salga la facturación.",
-            solution: "Podés empezar ya con stock, caja y POS: Stocka emite Ticket X interno y seguís facturando con tu sistema actual hasta el lanzamiento.",
-        },
-    ],
-    example: {
-        heading: "Cómo es hoy y cómo va a ser",
-        text: "Una venta de mostrador cobrada en la Caja 2. Hoy Stocka registra la venta, descuenta el stock y emite el Ticket X; la factura la hacés aparte. Con la integración, ese mismo cobro va a emitir la factura.",
-        sheetTitle: "Venta #4822 · Caja 2",
-        rows: [
-            { label: "Stock y caja", value: "Se actualizan al cobrar", tone: "pos" },
-            { label: "Comprobante hoy", value: "Ticket X interno" },
-            { label: "Factura A, B o C", value: "Próximamente", tone: "warn" },
-        ],
-        // TODO: sumar detalles técnicos confirmados (CAE, puntos de venta, notas de crédito, contingencias, etc.).
-    },
-    cta: {
-        heading: "Avisame cuando salga",
-        text: "Dejanos tus datos y te avisamos apenas esté disponible. Sin compromiso.",
-    },
-    waitlist: true,
-    faqs: [
-        facturacionFaq,
-        {
-            q: "¿Cuándo sale la facturación electrónica?",
-            a: `${cuando}. Si te anotás en la lista de espera, te avisamos apenas esté disponible.`,
-        },
-        {
-            q: "¿Puedo usar Stocka mientras tanto?",
-            a: "Sí. Podés empezar hoy con stock por sucursal, cajas con arqueo ciego y el punto de venta. Stocka emite Ticket X interno y seguís facturando con tu sistema actual hasta el lanzamiento.",
-        },
-        {
-            q: "¿Qué comprobantes va a emitir?",
-            // TODO: confirmar si incluye notas de crédito/débito y otros comprobantes.
-            a: "Facturas A, B y C de AFIP/ARCA, emitidas desde el mismo cobro del punto de venta.",
-        },
-        {
-            // TODO: completar si la facturación electrónica tiene costo extra o viene incluida (y en qué planes).
-            q: "¿La facturación electrónica tiene costo extra?",
-            a: null,
-        },
-    ],
-};
-
-// TODO: revisar esta versión el día del lanzamiento (detalles técnicos, planes, condiciones).
-const facturacionDisponiblePage: StockaPage = {
-    ...facturacionProximamente,
-    title: "Facturación electrónica AFIP para comercios | Stocka",
-    description:
-        "Emití Facturas A, B y C de AFIP/ARCA desde el punto de venta de Stocka, sin cargar dos veces la venta. Con stock por sucursal y cajas con arqueo ciego.",
-    comingSoon: false,
-    intro: "Facturas A, B y C de ARCA desde el mismo cobro, sin cargar la venta dos veces. Venta, stock, caja y factura en un solo sistema.",
+    intro: "Facturas A, B y C de ARCA desde el mismo cobro, sin cargar la venta dos veces. Incluida en todos los planes.",
     painsHeading: "Lo que cambia en tu mostrador",
     pains: [
         {
@@ -126,9 +56,14 @@ const facturacionDisponiblePage: StockaPage = {
             solution: "La factura sale del mismo cobro del POS: los ítems y el importe ya están ahí.",
         },
         {
-            title: "Menos errores de tipeo",
-            pain: "Copiar importes y datos del cliente a mano entre dos pantallas genera diferencias.",
-            solution: "La factura toma los datos de la venta registrada en Stocka, sin copiarlos de un lado a otro.",
+            title: "Datos del cliente sin tipeo",
+            pain: "Copiar CUIT, razón social y condición frente al IVA a mano es donde aparecen los errores.",
+            solution: "Desde Pro, Stocka consulta el Padrón de ARCA por CUIT o DNI y completa los datos del cliente solo.",
+        },
+        {
+            title: "Tickets del día, facturados juntos",
+            pain: "Al final del día quedan Ticket X que hay que pasar a factura uno por uno.",
+            solution: "Desde Pro facturás en lote los Ticket X pendientes, y llevás el Libro IVA Compras en el mismo sistema.",
         },
         {
             title: "Todo en el mismo sistema",
@@ -138,29 +73,27 @@ const facturacionDisponiblePage: StockaPage = {
     ],
     example: {
         heading: "Cómo funciona",
-        text: "Una venta de mostrador cobrada en la Caja 2: Stocka registra la venta, descuenta el stock, mueve la caja y emite la factura en el mismo paso.",
+        text: "Una venta de mostrador cobrada en la Caja 2: Stocka registra la venta, descuenta el stock, mueve la caja y emite la factura de ARCA en el mismo paso.",
         sheetTitle: "Venta #4822 · Caja 2",
         rows: [
             { label: "Stock y caja", value: "Se actualizan al cobrar", tone: "pos" },
+            { label: "Datos del cliente", value: "Padrón ARCA (desde Pro)" },
             { label: "Factura A, B o C", value: "Emitida desde el POS", tone: "pos" },
         ],
     },
     cta: {
         heading: "Facturá desde tu punto de venta",
-        text: "Probá Stocka con todas las funcionalidades y hasta 3 sucursales, sin cargar tarjeta.",
+        text: `${trialDays} días gratis con todas las funciones, sin cargar tarjeta.`,
     },
-    waitlist: false,
     faqs: [
         facturacionFaq,
         {
             q: "¿Qué comprobantes emite?",
-            // TODO: confirmar el listado de comprobantes al lanzar.
-            a: "Facturas A, B y C de AFIP/ARCA, emitidas desde el mismo cobro del punto de venta.",
+            a: "Facturas A, B y C de ARCA (ex-AFIP), emitidas desde el mismo cobro del punto de venta. Para ventas internas también emite Ticket X.",
         },
         {
-            // TODO: completar si la facturación electrónica tiene costo extra o viene incluida (y en qué planes).
             q: "¿La facturación electrónica tiene costo extra?",
-            a: null,
+            a: `No. Viene incluida en todos los planes: ${starter.name} trae ARCA básico y desde ${pro.name} sumás ARCA avanzado con Padrón CUIT/DNI, facturación en lote de Ticket X y Libro IVA Compras.`,
         },
     ],
 };
@@ -174,7 +107,7 @@ const ferreterias: StockaPage = {
     navLabel: "Sistema para ferreterías",
     title: "Sistema para ferretería: stock, caja y precios | Stocka",
     description:
-        "Sistema para ferretería con venta por metro y por kilo, precio gremio y consumidor final, recargo con tarjeta y cuenta corriente. Probalo 14 días gratis.",
+        "Sistema para ferretería con venta por metro y por kilo, precio gremio y consumidor final, recargo con tarjeta, cuenta corriente y factura ARCA. Probalo 30 días gratis.",
     h1: "Sistema para ferreterías con stock, precios y caja",
     headline: "Tu ferretería, en orden y con IA.",
     intro: "Cable por metro, clavos por kilo, precio gremio y cuenta corriente. Un mostrador que cobra rápido y no pierde un tornillo.",
@@ -193,12 +126,12 @@ const ferreterias: StockaPage = {
         {
             title: "Fiado y cuenta corriente para constructores",
             pain: "Los constructores y plomeros llevan mercadería a cuenta y el cuaderno del fiado no avisa cuándo alguien se pasó.",
-            solution: "Cada cliente tiene su cuenta corriente con saldos y pagos. Desde el plan Pro sumás límites de crédito y listas de precios automáticas por segmento.",
+            solution: "Cada cliente tiene su cuenta corriente con saldos y pagos, y su lista de precios asignada. Desde el plan Pro sumás límites de crédito por sucursal.",
         },
         {
             title: "Varios cajeros en hora pico",
             pain: "Un sábado a la mañana cobran tres personas a la vez y al cierre nadie sabe de dónde salió la diferencia.",
-            solution: "Abrís todas las cajas que necesites sin pagar licencias por usuario. Cada turno cierra con arqueo ciego y cualquier faltante le llega como alerta al dueño.",
+            solution: "Registrás todas las cajas que quieras y abrís varias a la vez según tu plan. Desde Pro cada turno cierra con arqueo ciego y cualquier faltante le llega como alerta al dueño.",
         },
     ],
     example: {
@@ -214,15 +147,10 @@ const ferreterias: StockaPage = {
         ],
         footnote: "Los porcentajes son de ejemplo: cada ferretería configura los suyos.",
     },
-    note: facturacionDisponible
-        ? { text: "Facturación electrónica AFIP/ARCA: emitís Facturas A, B y C desde el mismo cobro del POS.", comingSoon: false }
-        : {
-              text: "Facturación electrónica AFIP/ARCA: está en desarrollo. Hoy Stocka emite Ticket X interno y seguís con tu facturador actual.",
-              comingSoon: true,
-          },
+    note: { text: "Facturación electrónica ARCA (ex-AFIP) incluida en todos los planes: emitís Facturas A, B y C desde el mismo cobro del POS." },
     cta: {
         heading: "Ordená tu ferretería esta semana",
-        text: "14 días gratis con todas las funcionalidades y hasta 3 sucursales, sin cargar tarjeta.",
+        text: `${trialDays} días gratis con todas las funciones y hasta 3 sucursales, sin cargar tarjeta.`,
     },
     faqs: [
         {
@@ -235,11 +163,11 @@ const ferreterias: StockaPage = {
         },
         {
             q: "¿Cuántos artículos puedo cargar?",
-            a: "Los que necesites: productos, clientes, proveedores, cajas y ventas son ilimitados en todos los planes. Para cambiar precios de muchos artículos a la vez tenés actualización masiva por categoría.",
+            a: `Depende del plan: ${starter.name} incluye hasta 5.000 productos, ${pro.name} 10.000 y ${ultra.name} 20.000. Ventas, clientes y cajas registradas son ilimitados en todos los planes, y para cambiar precios de muchos artículos a la vez tenés actualización masiva por categoría.`,
         },
         {
             q: "¿Cuánto cuesta para una ferretería?",
-            a: `Se paga por cantidad de sucursales: ${starter.name} (${starter.branches.toLowerCase()}) US$ ${starter.monthly}/mes, ${pro.name} (${pro.branches.toLowerCase()}) US$ ${pro.monthly}/mes y ${ultra.name} (${ultra.branches.toLowerCase()}) US$ ${ultra.monthly}/mes, o menos pagando por año. Los límites de crédito en cuenta corriente vienen desde el plan Pro.`,
+            a: `Se paga por cantidad de sucursales: ${starter.name} (${starter.branches.toLowerCase()}) US$ ${starter.monthly}/mes, ${pro.name} (${pro.branches.toLowerCase()}) US$ ${pro.monthly}/mes y ${ultra.name} (${ultra.branches.toLowerCase()}) US$ ${ultra.monthly}/mes, o un 30 % menos pagando por año. Los límites de crédito en cuenta corriente vienen desde el plan Pro.`,
         },
         facturacionFaq,
     ],
@@ -254,7 +182,7 @@ const distribuidoras: StockaPage = {
     navLabel: "Sistema para distribuidoras",
     title: "Sistema para distribuidoras: depósito y precios | Stocka",
     description:
-        "Software para distribuidoras con depósito y sucursales: listas de precios por cliente, cuenta corriente con límites, compras a proveedores y transferencias.",
+        "Software para distribuidoras con depósito y sucursales: listas de precios por cliente, cuenta corriente con límites, compras, pedidos y transferencias.",
     h1: "Sistema para distribuidoras con depósito y cuenta corriente",
     headline: "Tu distribuidora, ordenada con IA.",
     intro: "Depósito, listas de precios por cliente y cuenta corriente en un solo sistema. Y costos que se actualizan con cada compra.",
@@ -263,7 +191,7 @@ const distribuidoras: StockaPage = {
         {
             title: "Un precio distinto para cada tipo de cliente",
             pain: "El almacén de barrio, el mayorista grande y el cliente de mostrador pagan distinto, y mantener esas tablas a mano termina en errores.",
-            solution: "Agrupás a tus clientes en segmentos con su lista de precios automática (desde el plan Pro). Cada venta toma la lista del cliente sin que nadie la elija.",
+            solution: "Le asignás a cada cliente su lista de precios. Cada venta toma la lista del cliente sin que nadie la elija.",
         },
         {
             title: "Clientes comerciales que compran a cuenta",
@@ -292,32 +220,27 @@ const distribuidoras: StockaPage = {
             { label: "Bultos dañados", value: "Reintegrados al origen", tone: "neg" },
         ],
     },
-    note: facturacionDisponible
-        ? { text: "Las ventas a tus clientes comerciales pueden salir con Factura A, B o C de AFIP/ARCA desde el mismo cobro.", comingSoon: false }
-        : {
-              text: "¿Necesitás facturar a tus clientes comerciales? La facturación electrónica AFIP/ARCA está en desarrollo; mientras tanto Stocka emite Ticket X interno y seguís con tu facturador.",
-              comingSoon: true,
-          },
+    note: { text: "Las ventas a tus clientes comerciales salen con Factura A, B o C de ARCA (ex-AFIP) desde el mismo cobro, y desde Pro completás sus datos con el Padrón por CUIT." },
     cta: {
         heading: "Poné en orden tu distribuidora",
-        text: "Probá Stocka con depósito y hasta 3 sucursales durante 14 días, sin cargar tarjeta.",
+        text: `Probá Stocka con depósito y hasta 3 sucursales durante ${trialDays} días, sin cargar tarjeta.`,
     },
     faqs: [
         {
             q: "¿Puedo tener un depósito además de los locales?",
-            a: "Sí. Cada depósito o local cuenta como sucursal, con su propio stock y sus propias cajas, y movés mercadería entre ellos con transferencias que se confirman en destino.",
+            a: `Sí. Cada depósito o local cuenta como sucursal, con su propio stock, y movés mercadería entre ellos con transferencias que se confirman en destino. ${pro.name} cubre un local más un depósito.`,
         },
         {
             q: "¿Puedo asignarle una lista de precios a cada cliente?",
-            a: "Sí. Desde el plan Pro agrupás clientes en segmentos con su lista de precios automática, y cada venta toma la lista que corresponde a ese cliente.",
+            a: "Sí. Le asignás a cada cliente su lista de precios y cada venta toma la que le corresponde, sin que el cajero la elija.",
         },
         {
             q: "¿Cómo registro las compras a proveedores?",
-            a: "Con órdenes de compra y recepciones. Al recibir la mercadería se suma el stock y se actualiza el costo de reposición del producto.",
+            a: `Con órdenes de compra y recepciones (desde ${pro.name}). Al recibir la mercadería se suma el stock y se actualiza el costo de reposición del producto.`,
         },
         {
             q: "¿Qué plan me conviene si tengo depósito y dos locales?",
-            a: `Contás tres sucursales, así que entra en ${pro.name}: US$ ${pro.monthly}/mes, o US$ ${pro.annual}/mes pagando por año. Incluye transferencias, órdenes de compra y límites de crédito.`,
+            a: `Contás tres sucursales, así que entra en ${ultra.name} (${ultra.branches.toLowerCase()}): US$ ${ultra.monthly}/mes, o US$ ${ultra.annual}/mes pagando por año. Si tenés un local y un depósito, alcanza con ${pro.name}: US$ ${pro.monthly}/mes, o US$ ${pro.annual}/mes pagando por año.`,
         },
     ],
 };
@@ -355,7 +278,7 @@ const corralones: StockaPage = {
         {
             title: "Plata que sale de la caja para fletes y gastos",
             pain: "Del cajón sale efectivo para el flete, el combustible o una compra chica, y a la noche nadie se acuerda de qué fue.",
-            solution: "Cada retiro de caja exige un motivo, y desde el plan Pro los gastos operativos se registran y se descuentan de la caja o cuenta que los paga.",
+            solution: "Cada retiro de caja exige un motivo y los gastos se registran y se descuentan de la caja o cuenta que los paga. Desde el plan Pro sumás gastos recurrentes.",
         },
     ],
     example: {
@@ -369,15 +292,10 @@ const corralones: StockaPage = {
             { label: "Límite de crédito", value: "Dentro del límite", tone: "pos" },
         ],
     },
-    note: facturacionDisponible
-        ? { text: "Las ventas del corralón pueden salir con Factura A, B o C de AFIP/ARCA desde el mismo cobro.", comingSoon: false }
-        : {
-              text: "La factura electrónica AFIP/ARCA para las obras está en camino. Hasta el lanzamiento, Stocka emite Ticket X interno y facturás como hoy.",
-              comingSoon: true,
-          },
+    note: { text: "Las ventas del corralón salen con Factura A, B o C de ARCA (ex-AFIP) desde el mismo cobro, incluida en todos los planes." },
     cta: {
         heading: "Ordená el patio y la caja de tu corralón",
-        text: "14 días de prueba con todas las funcionalidades, sin cargar tarjeta.",
+        text: `${trialDays} días de prueba con todas las funciones, sin cargar tarjeta.`,
     },
     faqs: [
         {
@@ -404,7 +322,7 @@ const multiSucursal: StockaPage = {
     navLabel: "Control de stock multi-sucursal",
     title: "Control de stock multi-sucursal para comercios | Stocka",
     description:
-        "Control de stock multi-sucursal: catálogo único, stock separado por local, transferencias con confirmación y precios por sucursal. Desde 1 hasta +10 locales.",
+        "Control de stock multi-sucursal: catálogo único, stock separado por local, transferencias con confirmación y precios por sucursal. De 1 a 5 locales, o a medida.",
     h1: "Control de stock multi-sucursal",
     headline: "Todas tus sucursales, con IA.",
     intro: "Un solo catálogo, con stock, cajas y precios separados por local. Sin planillas ni llamadas para saber cuánto hay.",
@@ -445,12 +363,12 @@ const multiSucursal: StockaPage = {
     },
     cta: {
         heading: "Sumá sucursales sin perder el control",
-        text: "La prueba gratis incluye hasta 3 sucursales durante 14 días, sin tarjeta.",
+        text: `La prueba gratis incluye hasta 3 sucursales durante ${trialDays} días, sin tarjeta.`,
     },
     faqs: [
         {
             q: "¿Cómo se cobra si tengo varias sucursales?",
-            a: `Por cantidad de sucursales y depósitos, no por usuarios ni ventas: ${starter.name} cubre ${starter.branches.toLowerCase()}, ${pro.name} ${pro.branches.toLowerCase()}, ${ultra.name} ${ultra.branches.toLowerCase()} y Enterprise más de 10, con precio a convenir.`,
+            a: `Por cantidad de sucursales y depósitos, no por ventas: ${starter.name} cubre ${starter.branches.toLowerCase()}, ${pro.name} ${pro.branches.toLowerCase()} (por ejemplo, un local y un depósito) y ${ultra.name} ${ultra.branches.toLowerCase()}. Si necesitás más, Enterprise se arma a medida.`,
         },
         {
             q: "¿Un depósito cuenta como sucursal?",
@@ -513,7 +431,7 @@ const controlDeCaja: StockaPage = {
     },
     cta: {
         heading: "Cerrá la caja sin sorpresas",
-        text: "Probá los turnos con arqueo ciego durante 14 días, sin cargar tarjeta.",
+        text: `Probá los turnos con arqueo ciego durante ${trialDays} días, sin cargar tarjeta.`,
     },
     faqs: [
         {
@@ -526,7 +444,7 @@ const controlDeCaja: StockaPage = {
         },
         {
             q: "¿Cuántas cajas puedo abrir?",
-            a: "Todas las que necesites: las cajas y los cajeros son ilimitados en todos los planes, sin licencias por usuario.",
+            a: `Podés registrar todas las cajas que quieras. Lo que define el plan es cuántas están abiertas a la vez: 1 en ${starter.name}, 2 en ${pro.name} y 5 en ${ultra.name}.`,
         },
     ],
 };
@@ -540,7 +458,7 @@ const cuentaCorriente: StockaPage = {
     navLabel: "Cuenta corriente de clientes",
     title: "Cuenta corriente de clientes con límite de crédito | Stocka",
     description:
-        "Cuenta corriente de clientes integrada al punto de venta: saldos y pagos al día, límites de crédito por sucursal y listas de precios por segmento.",
+        "Cuenta corriente de clientes integrada al punto de venta: saldos y pagos al día, límites de crédito por sucursal y lista de precios asignada a cada cliente.",
     h1: "Cuenta corriente de clientes en tu punto de venta",
     headline: "El fiado, bajo control con IA.",
     intro: "Cada venta a cuenta y cada pago impactan en el saldo al instante. Chau cuaderno.",
@@ -559,32 +477,31 @@ const cuentaCorriente: StockaPage = {
         {
             title: "Precios especiales difíciles de sostener",
             pain: "Los clientes frecuentes tienen su precio, pero depende de que el cajero se acuerde de aplicarlo.",
-            solution: "Agrupás clientes en segmentos con una lista de precios automática (desde Pro): el precio sale solo al elegir el cliente.",
+            solution: "Le asignás a cada cliente su lista de precios: el precio sale solo al elegir el cliente.",
         },
     ],
     example: {
         heading: "Un cliente frecuente",
-        text: "Un cliente del segmento Gremio compra a cuenta durante el mes y paga una parte por transferencia. Stocka le aplica su lista de precios, lleva su saldo frente al límite asignado y registra el pago en la cuenta bancaria donde entró.",
+        text: "Un cliente con la lista Gremio compra a cuenta durante el mes y paga una parte por transferencia. Stocka le aplica su lista de precios, lleva su saldo frente al límite asignado y registra el pago en la cuenta bancaria donde entró.",
         sheetTitle: "Cuenta corriente · Cliente Gremio",
         rows: [
-            { label: "Segmento", value: "Gremio" },
-            { label: "Lista de precios", value: "Automática" },
+            { label: "Lista de precios", value: "Gremio (asignada)" },
             { label: "Pago recibido", value: "Transferencia → Banco", tone: "pos" },
             { label: "Saldo", value: "Dentro del límite", tone: "pos" },
         ],
     },
     cta: {
         heading: "Ordená tus cuentas corrientes",
-        text: "Clientes ilimitados en todos los planes. Probalo 14 días gratis, sin tarjeta.",
+        text: `Clientes ilimitados en todos los planes. Probalo ${trialDays} días gratis, sin tarjeta.`,
     },
     faqs: [
         {
             q: "¿Qué incluye la cuenta corriente en cada plan?",
-            a: `${starter.name} lleva saldos y pagos simples. Desde ${pro.name} sumás límites de crédito por sucursal y segmentos de clientes con listas de precios automáticas.`,
+            a: `${starter.name} lleva saldos y pagos simples. Desde ${pro.name} sumás límites de crédito por sucursal. En todos los planes le asignás a cada cliente su lista de precios.`,
         },
         {
             q: "¿Hay un límite de clientes?",
-            a: "No. Los clientes y proveedores son ilimitados en todos los planes.",
+            a: `No. Los clientes y sus cuentas corrientes son ilimitados en todos los planes, igual que los proveedores desde ${pro.name}.`,
         },
         {
             q: "¿Puedo borrar una venta a cuenta cargada por error?",
@@ -594,7 +511,7 @@ const cuentaCorriente: StockaPage = {
 };
 
 export const stockaPages: StockaPage[] = [
-    facturacionDisponible ? facturacionDisponiblePage : facturacionProximamente,
+    facturacion,
     ferreterias,
     distribuidoras,
     corralones,
