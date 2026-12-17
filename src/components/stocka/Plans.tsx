@@ -246,8 +246,8 @@ export function Plans() {
                                         ) : (
                                             <TrialCta
                                                 ubicacion={`planes_${plan.code}`}
-                                                variant={plan.featured ? "primary" : "ghost"}
-                                                arrow={plan.featured}
+                                                variant="ghost"
+                                                arrow={false}
                                                 className="h-12 w-full"
                                             />
                                         )}
